@@ -5,7 +5,6 @@ import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 
 import { createPageUrl } from "@/utils/routes";
 import Hero from "@/sections/Hero";
-import CapabilityMarquee from "@/sections/CapabilityMarquee";
 
 const EASE = [0.22, 1, 0.36, 1];
 import { FEATURED_EXPERIENCE } from "@/data/site";
@@ -231,31 +230,11 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#FFEDDA] font-body text-[#401216]">
       <Hero />
-      <CapabilityMarquee />
-
-      {/* Introduction */}
-      <section className="bg-[#FFEDDA] py-[clamp(72px,12vw,140px)]">
-        <div className={SHELL}>
-          <Reveal className="max-w-4xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#BC7821]">
-              Introduction
-            </p>
-            <h2 className="mt-5 font-display text-[clamp(2rem,5.5vw,3.75rem)] font-semibold leading-[1.12] tracking-tight text-[#401216]">
-              I create technology that is technically thoughtful, visually
-              intentional, and grounded in real human needs.
-            </h2>
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-[#401216]/75 sm:text-lg">
-              Emmanuella brings together software engineering, ML/AI, research,
-              and product design - building work that is rigorous in craft and
-              generous in who it serves.
-            </p>
-          </Reveal>
-        </div>
-      </section>
 
       {/* Selected Work */}
       <section
         id="selected-work"
+        style={{ scrollMarginTop: "var(--site-header-height)" }}
         className="border-t border-[#D5BCAD]/50 bg-[#FFEDDA] py-[clamp(88px,14vw,160px)]"
       >
         <div className={SHELL}>
@@ -287,40 +266,6 @@ export default function Home() {
               <ArrowUpRight size={16} aria-hidden />
             </Link>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Capabilities */}
-      <section className="bg-[#1C0A08] py-[clamp(72px,12vw,140px)] text-[#FFEDAD]">
-        <div className={SHELL}>
-          <Reveal className="mb-14 max-w-2xl sm:mb-20">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E0A13A]">
-              Capabilities
-            </p>
-            <h2 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-none tracking-tight">
-              What I Bring
-            </h2>
-          </Reveal>
-
-          <div className="divide-y divide-[#FFEDAD]/15 border-y border-[#FFEDAD]/15">
-            {capabilities.map((cap, i) => (
-              <Reveal key={cap.title} delay={i * 0.03}>
-                <div className="grid gap-3 py-8 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)] sm:items-baseline sm:gap-10 sm:py-10">
-                  <h3 className="font-display text-2xl font-semibold tracking-tight text-[#FFEDAD] sm:text-3xl">
-                    {cap.title}
-                  </h3>
-                  <p className="font-body text-sm leading-relaxed text-[#FFEDAD]/65 sm:text-base">
-                    {cap.line}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <p className="mt-12 max-w-3xl font-mono text-[11px] uppercase leading-relaxed tracking-[0.14em] text-[#FFEDAD]/45">
-            Tools · Figma · React · Python · TypeScript · AWS · User Research ·
-            Prototyping
-          </p>
         </div>
       </section>
 

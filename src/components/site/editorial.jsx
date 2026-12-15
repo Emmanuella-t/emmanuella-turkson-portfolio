@@ -30,11 +30,11 @@ const TONES = {
 
 export const tone = (t = "light") => TONES[t] ?? TONES.light;
 
-/** A word set in one of the two voices. */
-export function Track({ kind, children, className = "" }) {
+/** A word set in one of the two voices. `wrap` lets a long engineering line break. */
+export function Track({ kind, children, className = "", wrap = false }) {
   if (kind === "eng") {
     return (
-      <span className={`whitespace-nowrap font-mono font-normal not-italic tracking-[-0.01em] ${className}`}>
+      <span className={`${wrap ? "" : "whitespace-nowrap "}font-mono font-normal not-italic tracking-[-0.01em] ${className}`}>
         <span aria-hidden="true" className="text-brand-gold">{"{\u202F"}</span>
         {children}
         <span aria-hidden="true" className="text-brand-gold">{"\u202F}"}</span>

@@ -568,8 +568,11 @@ button:focus-visible {
   }
 }
 
-/* Homepage hero: sizes depend on both width and height so the name, portrait
-   and copy keep their places on short and tall screens. */
+/*
+ * Homepage hero story. Without the `is-pinned` class (phones, tablets,
+ * reduced motion, no JS) the beats are normal sections. With it (1024px+,
+ * motion allowed, set by JS) they become layers in one pinned stage.
+ */
 @layer components {
   .hero-name {
     font-size: min(13.2vw, 24svh);
@@ -582,6 +585,93 @@ button:focus-visible {
   .hero-portrait {
     width: min(86vw, 26rem);
   }
+
+  .story-beat-0 {
+    min-height: calc(100svh - var(--site-header-height) - 44px);
+  }
+  .story-beat-0 > div {
+    min-height: inherit;
+  }
+  .story-text-beat {
+    padding-block: clamp(4.5rem, 14vw, 8rem);
+    border-top: 1px solid rgb(255 237 173 / 0.1);
+  }
+  .story-copy {
+    max-width: 40rem;
+  }
+  .story-proof {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand-gold-lit);
+  }
+  .story-glow {
+    display: none;
+    opacity: 0;
+    background: radial-gradient(55% 65% at 26% 52%, rgb(255 237 218 / 0.16), transparent 72%);
+  }
+  .story:not(.is-pinned) .story-beat-2 {
+    background: radial-gradient(70% 80% at 30% 50%, rgb(255 237 218 / 0.12), transparent 75%);
+  }
+  .story-progress {
+    display: none;
+  }
+  .story-progress-bar {
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(255 237 173 / 0.25);
+    transition: background-color 200ms ease;
+  }
+  .story-progress-bar.is-on {
+    background: var(--brand-gold-lit);
+  }
+
+  .story-doors {
+    padding-top: clamp(4rem, 12vw, 7rem);
+  }
+  .story-doors-line {
+    padding-bottom: 2rem;
+  }
+  .door {
+    position: relative;
+    display: flex;
+    min-height: 38svh;
+    outline-offset: -6px;
+    transition: background-color 200ms ease;
+  }
+  /* As sections, the Espresso door needs an edge against the Espresso page. */
+  .story:not(.is-pinned) .door-eng {
+    border-top: 1px solid rgb(255 237 173 / 0.18);
+  }
+  .door-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    padding: 3rem clamp(1rem, 4vw, 4rem);
+  }
+  .door-title {
+    display: block;
+    line-height: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .door-eng:hover {
+      background-color: #240e08;
+    }
+    .door-design:hover {
+      background-color: #ffe6cc;
+    }
+    .door-arrow {
+      transition: transform 240ms var(--ease-out);
+    }
+    .door:hover .door-arrow {
+      transform: translateX(6px);
+    }
+  }
+
   @media (min-width: 768px) {
     .hero-portrait {
       width: min(70vw, 30rem);
@@ -589,7 +679,6 @@ button:focus-visible {
   }
   @media (min-width: 1024px) {
     .hero-name {
-      /* Same content edges as the shell (lg padding). */
       left: 2rem;
       right: 2rem;
       top: calc(4.5rem + 2svh);
@@ -598,5 +687,60 @@ button:focus-visible {
     .hero-portrait {
       width: min(100%, 40rem, calc((100svh - var(--site-header-height)) * 0.78 * 544 / 467));
     }
+    .story-copy {
+      max-width: min(46%, 40rem);
+    }
+    .door-inner {
+      padding-inline: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
+    }
+    .door-design .door-inner {
+      padding-inline: 4rem;
+    }
+  }
+
+  /* ---- Pinned story (desktop, motion allowed) ---- */
+  .story.is-pinned .story-stage {
+    height: calc(100svh - var(--site-header-height));
+    overflow: hidden;
+  }
+  .story.is-pinned .story-glow {
+    display: block;
+  }
+  .story.is-pinned .story-controls {
+    position: absolute;
+    inset: 0 0 auto 0;
+  }
+  .story.is-pinned .story-progress {
+    display: flex;
+  }
+  .story.is-pinned .story-beat {
+    position: absolute;
+    inset: 0;
+  }
+  .story.is-pinned .story-beat-0 {
+    min-height: 0;
+  }
+  .story.is-pinned .story-text-beat {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+  }
+  .story.is-pinned .story-doors {
+    display: flex;
+    flex-direction: column;
+    padding-top: 4.5rem;
+  }
+  .story.is-pinned .story-doors-grid {
+    flex: 1;
+  }
+  .story.is-pinned .door {
+    min-height: 0;
+  }
+  .story.is-pinned:not(.doors-live) .story-doors {
+    pointer-events: none;
+  }
+  .story.is-pinned .story-doors {
+    z-index: 30;
   }
 }
