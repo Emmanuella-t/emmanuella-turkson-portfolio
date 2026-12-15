@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import heroPortrait from "../assets/images/hero-portrait.png";
 import { SHELL } from "@/components/site/basics";
 import { Track } from "@/components/site/editorial";
+import { jumpTo } from "@/components/site/SmoothScroll";
 import { ROUTES } from "@/data/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -186,7 +187,7 @@ export default function Hero() {
   // A keyboard user can reach the doors before Beat 5: jump the story to its end.
   const revealDoors = () => {
     const st = story.current;
-    if (st && window.scrollY < st.end - 2) window.scrollTo({ top: st.end, behavior: "instant" });
+    if (st && window.scrollY < st.end - 2) jumpTo(st.end);
   };
 
   return (
@@ -215,6 +216,7 @@ export default function Hero() {
           </ol>
           <a
             href={SKIP_TARGET}
+            data-scroll-instant
             className="link-draw ml-auto inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-brand-goldlit transition-colors duration-200 hover:text-brand-vellum"
           >
             Skip intro <ArrowDown size={13} aria-hidden />

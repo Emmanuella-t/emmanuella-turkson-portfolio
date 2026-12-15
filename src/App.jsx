@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-d
 import Layout from '@/components/Layout';
 import PageNotFound from '@/components/PageNotFound';
 import ScrollToTop from '@/components/ScrollToTop';
+import SmoothScroll from '@/components/site/SmoothScroll';
 
 import Home from '@/sections/pages/Home';
 import Experience from '@/sections/pages/Experience';
@@ -23,6 +24,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
+      <SmoothScroll />
       <Layout>
         <Routes>
           <Route path={ROUTES.home} element={<Home />} />

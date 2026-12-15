@@ -1,121 +1,93 @@
-import React from 'react';
-import { Briefcase, Github, Linkedin, Mail } from 'lucide-react';
-import ContactForm from '@/components/ContactForm';
+import { useRef } from "react";
+
+import { ResumeLinks, SHELL } from "@/components/site/basics";
+import { Eyebrow, SectionHeading, TextLink } from "@/components/site/editorial";
+import useSectionMotion from "@/components/site/useSectionMotion";
+import { PERSON } from "@/data/site";
+
+// The old page had a form that only pretended to send (it showed "Thanks for
+// reaching out!" without sending anything). Until there is a real endpoint,
+// contact goes straight to email and the profiles below.
+const OPEN_TO = [
+  "Full-time & internship opportunities",
+  "Design collaborations",
+  "Freelance projects",
+  "Speaking engagements",
+];
+
+const PROFILES = [
+  ["LinkedIn", PERSON.linkedin],
+  ["GitHub", PERSON.github],
+  ["Fiverr", "https://www.fiverr.com/ella_turkson/buying?source=avatar_menu_profile"],
+];
 
 export default function Contact() {
-  const opportunities = [
-    'Freelance projects',
-    'Design collaborations',
-    'Full-time & Internship opportunities',
-    'Speaking engagements',
-  ];
-
-  const socialLinks = [
-    {
-      name: 'LinkedIn',
-      icon: Linkedin,
-      url: 'https://www.linkedin.com/in/emmanuella-turkson',
-      color: 'hover:bg-[#0077B5]',
-    },
-    {
-      name: 'Fiverr',
-      icon: Briefcase,
-      url: 'https://www.fiverr.com/ella_turkson/buying?source=avatar_menu_profile',
-      color: 'hover:bg-[#1DBF73]',
-    },
-    {
-      name: 'GitHub',
-      icon: Github,
-      url: 'https://github.com/Emmanuella-t',
-      color: 'hover:bg-[#401216]',
-    },
-  ];
+  const scope = useRef(null);
+  useSectionMotion(scope);
 
   return (
-    <div className="min-h-screen">
-      <section className="pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-[#FFEDDA]">
-        <div className="max-w-4xl mx-auto text-center min-w-0">
-          <h1 className="text-[clamp(2.25rem,7vw,3.75rem)] font-bold text-[#401216] mb-6 sm:mb-8">Let's Work Together</h1>
-
-          <p className="text-base sm:text-lg md:text-xl text-[#401216]/70 mb-6 sm:mb-8 px-2">I'm currently open to:</p>
-
-          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 px-2">
-            {opportunities.map((opportunity, idx) => (
-              <div
-                key={idx}
-                className="px-6 py-3 bg-white rounded-full shadow-sm border border-[#D5BCAD]/30"
-              >
-                <span className="text-[#63333A] font-medium">{opportunity}</span>
-              </div>
+    <div ref={scope} className="bg-brand-cream text-brand-ink">
+      <section className="pb-16 pt-20 sm:pb-24 sm:pt-28">
+        <div className={SHELL}>
+          <Eyebrow>Contact</Eyebrow>
+          <h1 className="mt-4 font-display text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.02em]">
+            Let&apos;s work <span className="italic text-brand-wine">together</span>
+          </h1>
+          <p className="mt-8 font-body text-[17px] text-brand-ink/80 sm:text-lg">I&apos;m currently open to:</p>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
+            {OPEN_TO.map((o) => (
+              <li key={o} className="rounded-full border border-brand-ink/20 px-4 py-2 font-body text-[15px] text-brand-wine">
+                {o}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto min-w-0">
-          <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 shadow-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#401216] mb-2">Send me a message</h2>
-            <p className="text-[#401216]/70 mb-8">
-              Fill out the form below and I'll get back to you within 24 hours
-            </p>
-
-            <ContactForm />
-          </div>
-        </div>
-      </section>
-
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-2xl mx-auto text-center min-w-0">
-          <h3 className="text-xl sm:text-2xl font-bold text-[#401216] mb-4">Prefer email?</h3>
-
+      <section aria-labelledby="email-title" className="bg-brand-espresso py-[clamp(72px,10vw,128px)] text-brand-vellum">
+        <div className={SHELL}>
+          <SectionHeading t="dark" eyebrow="The quickest way" id="email-title">
+            Email me
+          </SectionHeading>
           <a
-            href="mailto:imturkson@gmail.com"
-            className="inline-flex items-center gap-3 text-base sm:text-lg md:text-xl text-[#63333A] hover:text-[#D5BCAD] transition-colors font-medium break-all"
+            href={`mailto:${PERSON.email}`}
+            className="link-draw mt-8 inline-block break-all font-display text-[clamp(2rem,6vw,4.5rem)] font-medium leading-none text-brand-goldlit transition-colors hover:text-brand-vellum"
           >
-            <Mail size={24} />
-            imturkson@gmail.com
+            {PERSON.email}
           </a>
+          <p data-rise className="mt-8 max-w-[56ch] font-body text-[16px] text-brand-vellum/80">
+            Based in {PERSON.location}. Available for remote work and collaborations worldwide.
+          </p>
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto min-w-0">
-          <h3 className="text-xl sm:text-2xl font-bold text-[#401216] mb-6 sm:mb-8 text-center">Connect with me</h3>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-            {socialLinks.map((social, idx) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={idx}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`flex flex-col items-center justify-center gap-3 p-6 sm:p-8 bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all group min-w-0 ${social.color}`}
-                >
-                  <Icon size={32} className="text-[#63333A] group-hover:text-white transition-colors" />
-                  <span className="text-sm font-medium text-[#401216] group-hover:text-white transition-colors">
-                    {social.name}
-                  </span>
-                </a>
-              );
-            })}
+      <section aria-labelledby="profiles-title" className="py-[clamp(72px,10vw,128px)]">
+        <div className={`${SHELL} grid gap-12 md:grid-cols-2`}>
+          <div data-rise>
+            <SectionHeading eyebrow="Profiles" id="profiles-title">
+              Connect with me
+            </SectionHeading>
+            <ul className="mt-8 divide-y divide-brand-ink/12 border-y border-brand-ink/12">
+              {PROFILES.map(([name, url]) => (
+                <li key={name}>
+                  <TextLink href={url} className="min-h-[56px] w-full text-[17px]">
+                    {name}
+                  </TextLink>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
-
-      <section className="py-16 px-6 bg-[#FFEDDA]">
-        <div className="max-w-2xl mx-auto text-center">
-          <div className="inline-block px-6 py-3 bg-white rounded-full shadow-sm mb-4">
-            <p className="text-[#401216]/70">
-              📍 Based in <span className="font-semibold text-[#63333A]">Little Rock, Arkansas</span>
-            </p>
+          <div data-rise>
+            <SectionHeading eyebrow="Résumés" id="resumes-title">
+              Download
+            </SectionHeading>
+            <div className="mt-8 flex flex-col gap-4">
+              <ResumeLinks which="swe" />
+              <ResumeLinks which="ux" />
+            </div>
           </div>
-          <p className="text-[#401216]/60">Available for remote work and collaborations worldwide</p>
         </div>
       </section>
     </div>
   );
 }
-

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
+import { isLinkScrolling } from "./SmoothScroll";
 
 /*
  * Floating pill nav at the bottom of the homepage (brief, section 9).
@@ -23,7 +24,8 @@ export default function SectionPill({ sections, showAfter, hideOver = "footer-li
       const y = window.scrollY;
       const delta = y - lastY;
       // A jump (a pill or anchor link) is not reading direction: keep the pill as it was.
-      if (Math.abs(delta) > window.innerHeight * 0.8) lastY = y;
+      // So is a smooth glide started by a link (desktop).
+      if (Math.abs(delta) > window.innerHeight * 0.8 || isLinkScrolling()) lastY = y;
       else if (Math.abs(delta) > 4) {
         goingDown = delta > 0;
         lastY = y;

@@ -341,12 +341,14 @@ export const SKILLS = {
 
 export const CERTIFICATES = [
   // Order set by Emmanuella (2026-12-15). Images: public/certificates/<slug>.webp and
-  // <slug>-card.webp, made from .claude/docs/Supporting-documents with every certificate
-  // number, credential ID and verification link painted out. `home` = shown on the homepage.
+  // <slug>-card.webp, made from .claude/docs/Supporting-documents, unaltered
+  // (IDs and verify links left visible, as Emmanuella asked 2026-12-15). `home` = on the homepage.
   { name: "Building RAG Agents with LLMs", issuer: "NVIDIA Deep Learning Institute", date: "Oct 7, 2026", slug: "nvidia-rag-agents", card: [640, 528], full: [802, 662], home: true },
   { name: "Generative AI Essentials: Using LLMs to Work with Data", issuer: "IBM SkillsBuild", date: "Oct 8, 2026", slug: "ibm-genai-essentials", card: [640, 501], full: [698, 546], home: true },
   { name: "Build an AI Agent", issuer: "IBM SkillsBuild", date: "Jul 9, 2026", slug: "ibm-build-ai-agent", card: [640, 489], full: [816, 624], home: true },
   // Not in Supporting-documents yet: hidden until the file is added and converted.
+  // (Downloads has two "AI Fundamentals: Foundations for Understanding AI" PDFs; not used,
+  // because Emmanuella asked for one titled exactly "AI Fundamentals".)
   { name: "AI Fundamentals", issuer: "IBM SkillsBuild", date: null, slug: "ibm-ai-fundamentals", card: null, full: null, home: true, pending: true },
   { name: "CI/CD for Machine Learning", issuer: "DataCamp", date: "Apr 1, 2024", slug: "cicd-for-ml", card: [640, 369], full: [1600, 923], home: true },
   { name: "Introduction to Deep Learning in Python", issuer: "DataCamp", date: "May 1, 2024", slug: "deep-learning-python", card: [640, 369], full: [1600, 923], home: true },
