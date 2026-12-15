@@ -38,7 +38,7 @@ export default function About() {
                 Hi, I'm <span className="text-[#63333A]">Emmanuella</span>
               </h1>
               <p className="text-lg sm:text-xl md:text-2xl text-[#401216]/80 leading-relaxed">
-                A designer who believes technology should empower everyone.
+                I design products and build them.
               </p>
             </div>
 
@@ -62,21 +62,25 @@ export default function About() {
           <h2 className="text-[clamp(1.75rem,5vw,2.5rem)] font-bold text-[#401216] mb-6 sm:mb-8">From curiosity to commitment</h2>
 
           <div className="space-y-5 sm:space-y-6 text-base sm:text-lg text-[#401216]/80 leading-relaxed">
-            <p>I've always been fascinated by how design shapes the way we interact with the world.</p>
-
             <p>
-              What started as an interest in visual aesthetics evolved into a passion for solving real
-              problems - especially for people who are often overlooked.
+              I've always been fascinated by how design shapes the way we interact with the world. What started
+              as an interest in visual aesthetics became a commitment to solving real problems, especially for
+              people who are often overlooked.
             </p>
 
             <p>
-              I'm currently studying Computer Science at Philander Smith University, where I'm learning to
-              bridge design and development.
+              I'm a Ghanaian technologist studying Computer Science at Philander Smith University (expected May
+              2027). My design work centers on accessibility, healthcare and money: a Zoom redesign for Deaf and
+              hard-of-hearing users, MedEdge, a concept for AI-assisted clinical review, and Rise, a student
+              credit experience that won first place at the 2026 Synchrony Bank Pitch Competition.
             </p>
 
             <p>
-              My work focuses on accessibility, healthcare, and creating inclusive digital experiences that make
-              a real difference in people's lives.
+              I also build what I design. At Dell, I built Python and LangChain evaluation pipelines for
+              command-injection vulnerabilities across 10,000+ enterprise CLI sessions. At Berkeley Lab, I worked
+              with scientists to build a machine-learning pipeline for molecular selectivity prediction. In my own
+              projects, Career Match and Decision Debt Tracker, I ship test suites and honest evaluations alongside
+              the interface.
             </p>
           </div>
         </div>

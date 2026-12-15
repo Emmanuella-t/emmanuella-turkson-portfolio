@@ -48,6 +48,8 @@ export default function ProjectPage({ id }) {
             <h2 className="font-display text-3xl font-semibold">{title}</h2>
             {title === "Stack" ? (
               <p className="mt-4 font-mono text-sm">{p.stack.join(" · ")}</p>
+            ) : title === "Testing / evaluation" && p.tests ? (
+              <p className="mt-4 font-mono text-sm">{p.tests}</p>
             ) : title === "Results" && p.result ? (
               <p className="mt-4 font-mono text-sm">{p.result}</p>
             ) : (

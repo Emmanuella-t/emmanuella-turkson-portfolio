@@ -160,12 +160,13 @@ export const PROJECTS = {
     caseStudy: ROUTES.caseStudies.careerMatch,
     // Repo: Next.js + TypeScript frontend, FastAPI service, Python ML package
     // (scikit-learn TF-IDF, sentence-transformers MiniLM), Postgres via SQLAlchemy.
-    stack: ["Next.js", "TypeScript", "Python", "FastAPI", "scikit-learn", "MiniLM"],
+    stack: ["Next.js", "TypeScript", "Python", "FastAPI", "Postgres", "scikit-learn", "MiniLM"],
     summary:
       "Full-stack résumé-to-job matching app with lexical, semantic and hybrid ranking, plus safeguards against keyword stuffing and misleading résumé signals.",
     // reports/semantic_matcher_v0_1_evaluation.md: Semantic Matcher v0.1 on the
     // v0.2 development benchmark (8 jobs x 7 résumés = 56 pairs).
-    result: "0.900 NDCG@3 and 1.000 Precision@1 across 56 candidate-role pairs (development evaluation)",
+    result: "0.900 NDCG@3 and 1.000 Precision@1 across 56 candidate-role pairs (development set, synthetic labels)",
+    tests: "252 pytest tests",
     repo: "https://github.com/Emmanuella-t/career-match",
     live: null, // README: "Live deployment: in progress"
   },
@@ -235,7 +236,7 @@ export const CASE_STUDIES = {
     to: ROUTES.caseStudies.careerMatch,
     project: ROUTES.projects.careerMatch,
     context: "Personal project · AI product · Ongoing · Product Designer & full-stack builder · [TODO: team]",
-    outcome: "0.900 NDCG@3 in a development evaluation",
+    outcome: "0.900 NDCG@3 on a development set with synthetic labels",
   },
 };
 
@@ -298,19 +299,15 @@ export const SKILLS = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Certificates (brief section 9) - NOT published until approved       */
+/* Certificates (brief section 9) - list approved at Checkpoint 1       */
 /* ------------------------------------------------------------------ */
 
-export const CERTIFICATES_PENDING_APPROVAL = [
+export const CERTIFICATES = [
   { name: "Building RAG Agents with LLMs", issuer: "NVIDIA Deep Learning Institute", date: "Oct 2026", file: "nvidiapost.png" },
   { name: "Generative AI Essentials: Using LLMs to Work with Data", issuer: "IBM SkillsBuild", date: "Oct 2026", file: "genAi.png" },
   { name: "Build an AI Agent", issuer: "IBM SkillsBuild", date: "Jul 2026", file: "ibm ai agent.png" },
-  { name: "Introduction to Deep Learning in Python", issuer: "[TODO: confirm issuer - DataCamp format]", date: "May 2024", file: "Deep Learning certificate.pdf" },
-  { name: "Introduction to Data Science in Python", issuer: "[TODO: confirm issuer - DataCamp format]", date: "Apr 2024", file: "Data science certificate.pdf" },
-  { name: "Introduction to Object-Oriented Programming in Python", issuer: "[TODO: confirm issuer - DataCamp format]", date: "Apr 2024", file: "OOP certificate.pdf" },
-  { name: "Introduction to Python", issuer: "[TODO: confirm issuer - DataCamp format]", date: "Apr 2024", file: "Intro to Python certificate.pdf" },
-  { name: "CI/CD for Machine Learning", issuer: "[TODO: confirm issuer - DataCamp format]", date: "Apr 2024", file: "ML certificate.pdf" },
-  { name: "Intermediate Python", issuer: "[TODO: confirm issuer - DataCamp format]", date: "Feb 2024", file: "Intermediate Python certificate.pdf" },
   { name: "Arkansas Summer Research Institute - Certificate of Completion", issuer: "Arkansas NSF EPSCoR", date: "Jun 2023", file: "ASRI 2023 CERT Turkson.pdf.pdf" },
-  { name: "Advancing Catalyst Design through Generative Modeling and Machine Learning (research poster)", issuer: "Lawrence Berkeley National Laboratory", date: "2024", file: "Advancing Catalyst Design through Generative Modeling and Machine Learning.pdf" },
+  // Issuer left off until Emmanuella confirms it.
+  { name: "Introduction to Deep Learning in Python", issuer: null, date: "May 2024", file: "Deep Learning certificate.pdf" },
+  { name: "CI/CD for Machine Learning", issuer: null, date: "Apr 2024", file: "ML certificate.pdf" },
 ];

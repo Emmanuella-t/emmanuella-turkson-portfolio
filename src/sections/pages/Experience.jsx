@@ -38,7 +38,7 @@ export default function Experience() {
       type: 'Project',
       description: [
         "Led the redesign of Zoom's accessibility features for hearing-impaired users",
-        'Designed and implemented AI sign language avatar feature',
+        'Designed AI sign language avatar feature',
         'Conducted user research and usability testing with deaf community',
         'Created comprehensive design system and documentation',
       ],
@@ -54,6 +54,13 @@ export default function Experience() {
         'Designed safety features for college campus communities',
         'Developed user flows and interactive prototypes',
       ],
+    },
+    {
+      title: 'Resident Assistant',
+      company: 'Philander Smith University',
+      date: 'Aug 2026 - Present',
+      type: 'Leadership',
+      description: [],
     },
     {
       title: 'Social Media Coordinator',

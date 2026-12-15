@@ -37,6 +37,7 @@ export default function Engineering() {
                 <div>
                   <p className="font-body leading-relaxed text-[#401216]/80">{p.summary}</p>
                   {p.result && <p className="mt-3 font-mono text-sm text-[#7A4A12]">{p.result}</p>}
+                  {p.tests && <p className="mt-1 font-mono text-sm text-[#7A4A12]">{p.tests}</p>}
                   <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-body text-sm font-semibold">
                     {p.to && (
                       <Link to={p.to} className="inline-flex items-center gap-1.5 hover:text-[#BC7821]">
