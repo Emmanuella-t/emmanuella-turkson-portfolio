@@ -3,7 +3,7 @@ import mededge from './mededge';
 import rise from './rise';
 import careerMatch from './careerMatch';
 
-export const caseStudies = [zoom, mededge, rise, careerMatch];
+export const caseStudies = [zoom, rise, mededge, careerMatch];
 
 export const caseStudyById = {
   zoom,

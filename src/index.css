@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+SC:wght@400;600&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Love+Ya+Like+A+Sister&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -113,10 +112,8 @@ button:focus-visible {
     --sidebar-ring: #bc7821;
 
     --font-display: 'Cormorant Garamond', serif;
-    --font-display-sc: 'Cormorant SC', serif;
     --font-body: 'DM Sans', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
-    --font-hero-name: 'Love Ya Like A Sister', cursive;
   }
   .dark {
     --background: #1c0a08;
@@ -153,10 +150,8 @@ button:focus-visible {
     --sidebar-ring: #bc7821;
 
     --font-display: 'Cormorant Garamond', serif;
-    --font-display-sc: 'Cormorant SC', serif;
     --font-body: 'DM Sans', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
-    --font-hero-name: 'Love Ya Like A Sister', cursive;
   }
 }
 
@@ -465,5 +460,110 @@ button:focus-visible {
   video {
     max-width: 100%;
     height: auto;
+  }
+}
+
+/*
+ * Portfolio brand tokens (design plan, Phase 2). Six colours, all taken from
+ * the existing code. Gold on Cream is 3.1:1, so on Cream gold is used only for
+ * type 24px and up or for lines; small labels on Cream use Wine.
+ */
+@layer base {
+  :root {
+    --brand-espresso: #1c0a08; /* dark grounds */
+    --brand-cream: #ffedda;    /* light grounds */
+    --brand-vellum: #ffedad;   /* text on Espresso, 16.4:1 */
+    --brand-ink: #401216;      /* text on Cream, 14:1 */
+    --brand-wine: #63333a;     /* secondary text on Cream, 8.9:1 */
+    --brand-gold: #bc7821;     /* name, lines, diagrams, focus */
+    --brand-gold-lit: #e0a13a; /* small gold text on Espresso, 8.5:1 */
+
+    --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  ::selection {
+    background: var(--brand-gold);
+    color: var(--brand-espresso);
+  }
+
+  /* One visible focus ring everywhere; case studies may restyle their own. */
+  :focus-visible {
+    outline: 2px solid var(--brand-gold);
+    outline-offset: 3px;
+  }
+}
+
+/*
+ * Interaction layer (Emil Kowalski: press 0.97, strong ease-out, named
+ * properties only, hover gated to fine pointers, nothing over 300ms).
+ */
+@layer base {
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+}
+
+@layer components {
+  /* Anything pressable: instant feedback on press. */
+  .press {
+    transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease,
+      border-color 200ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+
+  /* Text link whose underline draws in from the left on hover and out to the right. */
+  .link-draw {
+    position: relative;
+    text-decoration: none;
+  }
+  .link-draw::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 240ms var(--ease-out);
+  }
+  .link-draw:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-draw:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+    /* Trailing arrow nudges with the underline. */
+    .link-draw .link-arrow,
+    .press .link-arrow {
+      transition: transform 200ms var(--ease-out);
+    }
+    .link-draw:hover .link-arrow,
+    .press:hover .link-arrow {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .press:active {
+      transform: none;
+    }
+    .link-draw::after {
+      transition: none;
+    }
+    .link-draw .link-arrow,
+    .press .link-arrow {
+      transition: none;
+      transform: none !important;
+    }
   }
 }

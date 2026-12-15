@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { PageIntro, ResumeLinks, SHELL, Todo } from "@/components/site/basics";
 import { EXPERIENCE, PROJECTS } from "@/data/site";
+import { Track } from "@/components/site/editorial";
 
 const PROJECT_ORDER = [PROJECTS.careerMatch, PROJECTS.decisionDebtTracker, PROJECTS.safeguard];
 const EXPERIENCE_ORDER = [EXPERIENCE.dell, EXPERIENCE.berkeleyLab];
@@ -11,13 +12,13 @@ const EXPERIENCE_ORDER = [EXPERIENCE.dell, EXPERIENCE.berkeleyLab];
 export default function Engineering() {
   return (
     <div className="min-h-screen bg-[#FFEDDA] text-[#401216]">
-      <PageIntro eyebrow="Software engineering · ML/AI · Data" title="Engineering">
+      <PageIntro eyebrow="Software engineering · ML/AI · Data" t="dark" title={<Track kind="eng" className="text-[0.72em]">Engineering</Track>}>
         <p>
           I build full-stack applications and ML systems, and I test them as if they'll fail. At Dell, I
           benchmarked four LLMs for command-injection detection across 10,000+ CLI sessions. My own projects
           ship with test suites and honest evaluations.
         </p>
-        <ResumeLinks which="swe" className="mt-8" />
+        <ResumeLinks which="swe" tone="dark" className="mt-8" />
       </PageIntro>
 
       <section aria-labelledby="projects-heading" className="border-t border-[#D5BCAD]/60 py-16 sm:py-24">
@@ -36,8 +37,8 @@ export default function Engineering() {
                 </div>
                 <div>
                   <p className="font-body leading-relaxed text-[#401216]/80">{p.summary}</p>
-                  {p.result && <p className="mt-3 font-mono text-sm text-[#7A4A12]">{p.result}</p>}
-                  {p.tests && <p className="mt-1 font-mono text-sm text-[#7A4A12]">{p.tests}</p>}
+                  {p.result && <p className="mt-3 font-mono text-sm text-[#63333A]">{p.result}</p>}
+                  {p.tests && <p className="mt-1 font-mono text-sm text-[#63333A]">{p.tests}</p>}
                   <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-body text-sm font-semibold">
                     {p.to && (
                       <Link to={p.to} className="inline-flex items-center gap-1.5 hover:text-[#BC7821]">

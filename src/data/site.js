@@ -209,26 +209,32 @@ export const ENGINEERING_ITEMS = [
 /* ------------------------------------------------------------------ */
 
 export const CASE_STUDIES = {
-  mededge: {
-    id: "mededge",
-    title: "MedEdge",
-    to: ROUTES.caseStudies.mededge,
-    context: "Concept project · Healthcare AI · Six-person team · May - Dec 2024 · Product Designer",
-    outcome: "Projected 35% fewer prescription errors (target for future clinical validation)",
-  },
   zoom: {
     id: "zoom",
     title: "Zoom Accessibility Redesign",
     to: ROUTES.caseStudies.zoom,
     context: "Concept redesign · Accessibility · Three-person team · November 2024 · UI/UX Designer",
-    outcome: null,
+    strip: { role: "UI/UX Designer", project: "Accessibility redesign · Concept", outcome: null },
+    outcome: null, // [TODO: verified Zoom outcome, if any]
   },
   rise: {
     id: "rise",
     title: "Rise by Synchrony",
     to: ROUTES.caseStudies.rise,
     context: "Pitch competition · Fintech · Three-person team · 2026 · UX/UI Designer",
+    strip: { role: "UX/UI Designer", project: "Student credit · Synchrony Bank Pitch Competition", outcome: "1st place, 2026" },
     outcome: "1st place, 2026 Synchrony Bank Pitch Competition",
+  },
+  mededge: {
+    id: "mededge",
+    title: "MedEdge",
+    to: ROUTES.caseStudies.mededge,
+    // Created for TMCF The Pitch; no placement to show. Projected figures stay
+    // on the case study page only (in its "Projected outcomes" section).
+    context: "Pitch competition project · TMCF The Pitch · Healthcare AI",
+    strip: { role: "Product Designer", project: "TMCF The Pitch", outcome: "Clinical AI" },
+    outcome: "Clinical AI",
+    showOutcomeInContext: false, // repeats "Healthcare AI" on the case study strip
   },
   careerMatch: {
     id: "career-match",
@@ -236,14 +242,20 @@ export const CASE_STUDIES = {
     to: ROUTES.caseStudies.careerMatch,
     project: ROUTES.projects.careerMatch,
     context: "Personal project · AI product · Ongoing · Product Designer & full-stack builder · [TODO: team]",
-    outcome: "0.900 NDCG@3 on a development set with synthetic labels",
+    strip: {
+      role: "Product Designer & builder",
+      project: "AI career matching",
+      outcome: "Designed & built · 0.900 NDCG@3 (development set, synthetic labels)",
+    },
+    outcome: "Designed & built · 0.900 NDCG@3 (development set, synthetic labels)",
   },
 };
 
+/** Homepage featured work and /design use this order. Case studies only. */
 export const DESIGN_ORDER = [
-  CASE_STUDIES.mededge,
   CASE_STUDIES.zoom,
   CASE_STUDIES.rise,
+  CASE_STUDIES.mededge,
   CASE_STUDIES.careerMatch,
 ];
 

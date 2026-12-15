@@ -60,6 +60,16 @@ module.exports = {
   				border: 'var(--sidebar-border)',
   				ring: 'var(--sidebar-ring)'
   			},
+  			// Brand tokens; same values as --brand-* in index.css.
+  			brand: {
+  				espresso: '#1C0A08',
+  				cream: '#FFEDDA',
+  				vellum: '#FFEDAD',
+  				ink: '#401216',
+  				wine: '#63333A',
+  				gold: '#BC7821',
+  				goldlit: '#E0A13A'
+  			},
   			gold: '#BC7821',
   			cream: '#FFEDAD',
   			burgundy: '#1C0A08',
@@ -80,10 +90,8 @@ module.exports = {
   		},
   		fontFamily: {
   			display: ['Cormorant Garamond', 'serif'],
-  			displaySc: ['Cormorant SC', 'serif'],
   			body: ['DM Sans', 'sans-serif'],
   			mono: ['JetBrains Mono', 'monospace'],
-  			heroName: ['Love Ya Like A Sister', 'cursive'],
   		},
   		keyframes: {
   			'accordion-down': {

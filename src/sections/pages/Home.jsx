@@ -15,20 +15,6 @@ const SHELL = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
 const projects = [
   {
     number: "01",
-    title: "MedEdge",
-    category: "Concept project · Healthcare AI",
-    description:
-      "An AI-assisted clinical workspace that helps clinicians review patient context, spot risk, and evaluate guidance without losing control of care decisions.",
-    impacts: [
-      "Designed connected review flows for patient context, safety, and recommendations",
-      "Clarified hierarchy between urgent risk and routine clinical information",
-      "Kept clinician judgment visible at every decision point",
-    ],
-    image: "/case-studies/mededge-thumbnail.png",
-    link: "MEDEdge",
-  },
-  {
-    number: "02",
     title: "Zoom Accessibility Redesign",
     category: "UX Design · Accessibility",
     description:
@@ -42,7 +28,7 @@ const projects = [
     link: "ZoomRedesign",
   },
   {
-    number: "03",
+    number: "02",
     title: "Rise by Synchrony",
     category: "UX / Product · Student credit",
     description:
@@ -56,6 +42,20 @@ const projects = [
     image:
       "/case-studies/synchrony_rise_case_stucy/assets/01_hero/rise-hero-three-phone.jpg",
     link: "case-studies/rise-by-synchrony",
+  },
+  {
+    number: "03",
+    title: "MedEdge",
+    category: "Pitch competition project · TMCF The Pitch · Healthcare AI",
+    description:
+      "An AI-assisted clinical workspace that helps clinicians review patient context, spot risk, and evaluate guidance without losing control of care decisions.",
+    impacts: [
+      "Designed connected review flows for patient context, safety, and recommendations",
+      "Clarified hierarchy between urgent risk and routine clinical information",
+      "Kept clinician judgment visible at every decision point",
+    ],
+    image: "/case-studies/mededge-thumbnail.png",
+    link: "MEDEdge",
   },
   {
     number: "04",
@@ -360,7 +360,7 @@ export default function Home() {
                   <p className="font-body text-sm leading-relaxed text-[#401216]/70 sm:text-base">
                     {item.impact}
                   </p>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9C7961] sm:text-right">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#63333A] sm:text-right">
                     {item.year}
                   </p>
                 </li>

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { PageIntro, ResumeLinks, SHELL, Todo } from "@/components/site/basics";
 import { DESIGN_ORDER } from "@/data/site";
+import { Track } from "@/components/site/editorial";
 
 const IMAGES = {
   mededge: { src: "/case-studies/mededge-thumbnail.png", alt: "MedEdge clinical workspace screens" },
@@ -21,7 +22,7 @@ const IMAGES = {
 export default function Design() {
   return (
     <div className="min-h-screen bg-[#FFEDDA] text-[#401216]">
-      <PageIntro eyebrow="Product design · UX research" title="Design">
+      <PageIntro eyebrow="Product design · UX research" title={<Track kind="design">Design</Track>}>
         <p>
           I design for high-stakes decisions in clinical care, accessibility and money, where clarity and user
           control matter most. My process runs from research to tested prototypes.
@@ -49,7 +50,7 @@ export default function Design() {
                     </p>
                     {todo && <Todo className="mt-2">{todo[0]}</Todo>}
                     <h3 className="mt-4 font-display text-4xl font-semibold">{cs.title}</h3>
-                    {cs.outcome && <p className="mt-4 font-body font-semibold text-[#7A4A12]">{cs.outcome}</p>}
+                    {cs.outcome && <p className="mt-4 font-body font-semibold text-[#63333A]">{cs.outcome}</p>}
                     <Link to={cs.to} className="mt-6 inline-flex items-center gap-1.5 font-body text-sm font-semibold hover:text-[#BC7821]">
                       Read the case study <ArrowRight size={15} aria-hidden />
                     </Link>
