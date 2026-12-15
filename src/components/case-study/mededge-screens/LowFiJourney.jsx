@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/lib/motion";
 import { EASE, LOW_FI_JOURNEY, ME } from "./screenData";
 import ScreenImage from "./ScreenImage";
 import ProgressNav from "./ProgressNav";

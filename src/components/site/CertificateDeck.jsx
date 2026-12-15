@@ -110,7 +110,7 @@ export default function CertificateDeck() {
                   <span className="line-clamp-2 block min-h-[2.5em] font-body text-[13px] font-semibold leading-[1.25] text-brand-ink">
                     {c.name}
                   </span>
-                  <span className="mt-1 block font-mono text-[10px] uppercase leading-[1.4] tracking-[0.1em] text-brand-wine">
+                  <span className="mt-1 block font-mono text-[11px] uppercase leading-[1.4] tracking-[0.1em] text-brand-wine">
                     {issuerLine(c)}
                   </span>
                   <span className="sr-only"> (open larger)</span>

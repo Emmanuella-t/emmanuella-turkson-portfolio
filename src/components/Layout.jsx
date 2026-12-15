@@ -151,6 +151,10 @@ export default function Layout({ children }) {
       `}</style>
 
       <div className="fixed left-0 right-0 top-0 z-50">
+        {/* First thing Tab reaches: jumps past the header to the page content. */}
+        <a href="#main" data-scroll-instant className="skip-link">
+          Skip to content
+        </a>
         <header
           style={{ height: "var(--site-header-height)" }}
           className={`box-border border-b transition-[background-color,backdrop-filter,border-color] duration-300 ${headerBg}`}
@@ -188,7 +192,7 @@ export default function Layout({ children }) {
                     isActive(item.path)
                       ? dark
                         ? "text-[#E0A13A]"
-                        : "text-[#BC7821]"
+                        : "text-[#63333A]"
                       : dark
                         ? "text-[#FFEDDA]/80 hover:text-[#FFEDDA]"
                         : "text-[#401216]/75 hover:text-[#401216]"
@@ -230,7 +234,7 @@ export default function Layout({ children }) {
                       isActive(item.path)
                         ? dark
                           ? "bg-[#63333A]/40 text-[#E0A13A]"
-                          : "bg-[#BC7821]/15 text-[#BC7821]"
+                          : "bg-[#BC7821]/15 text-[#63333A]"
                         : dark
                           ? "text-[#FFEDDA]/90 hover:bg-white/5"
                           : "text-[#401216]/90 hover:bg-black/5"
@@ -245,7 +249,7 @@ export default function Layout({ children }) {
         </header>
       </div>
 
-      <main className="min-w-0" style={{ paddingTop: "var(--site-header-height)" }}>
+      <main id="main" tabIndex={-1} className="min-w-0 outline-none" style={{ paddingTop: "var(--site-header-height)" }}>
         {children}
       </main>
 

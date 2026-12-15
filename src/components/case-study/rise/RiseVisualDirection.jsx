@@ -1,11 +1,12 @@
 import { useCallback, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/lib/motion";
 import Lightbox from "../mededge-screens/Lightbox";
 
 const EASE = [0.22, 1, 0.36, 1];
 
 const R = {
   yellow: "#FFC500",
+  yellowText: "#7F6200", // yellow on light grounds fails contrast; text uses this dark gold
   ink: "#14181F",
   charcoal: "#14161A",
   ivory: "#F7F3EA",
@@ -51,7 +52,7 @@ function Canvas({ children, className = "", wide = false }) {
 function Eyebrow({ children, light = false }) {
   return (
     <p
-      className="font-mono text-[10px] uppercase tracking-[0.2em]"
+      className="font-mono text-[11px] uppercase tracking-[0.2em]"
       style={{ color: light ? R.yellow : R.ink }}
     >
       {children}
@@ -279,8 +280,8 @@ function StyleFrames() {
                   }}
                 >
                   <span
-                    className="font-mono text-[10px] tracking-[0.2em]"
-                    style={{ color: selected ? R.yellow : R.mute }}
+                    className="font-mono text-[11px] tracking-[0.2em]"
+                    style={{ color: selected ? R.yellowText : R.mute }}
                   >
                     {item.number}
                   </span>
@@ -301,7 +302,7 @@ function StyleFrames() {
               type="button"
               onClick={() => goTo(active - 1)}
               disabled={active === 0}
-              className="font-mono text-[10px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
+              className="font-mono text-[11px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
               style={{ color: R.ink }}
             >
               Previous
@@ -310,7 +311,7 @@ function StyleFrames() {
               type="button"
               onClick={() => goTo(active + 1)}
               disabled={active === FRAMES.length - 1}
-              className="font-mono text-[10px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
+              className="font-mono text-[11px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
               style={{ color: R.ink }}
             >
               Next
@@ -398,7 +399,7 @@ export default function RiseVisualDirection() {
             <button
               type="button"
               onClick={() => setMasterOpen(true)}
-              className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
+              className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
               style={{ color: R.ink }}
             >
               <span className="border-b pb-0.5" style={{ borderColor: R.yellow }}>
@@ -540,7 +541,7 @@ export default function RiseVisualDirection() {
       <section className="py-12 sm:py-16" style={{ backgroundColor: R.yellow, color: R.ink }}>
         <Canvas>
           <Reveal>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em]">Closing</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em]">Closing</p>
             <p className="mt-4 font-display text-[clamp(1.85rem,4.4vw,3.4rem)] font-semibold leading-[0.98] tracking-tight">
               THE AI EXPLAINS.
               <br />
@@ -564,7 +565,7 @@ export default function RiseVisualDirection() {
             <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
               {PROOF.map(([title, body], index) => (
                 <li key={title} className="border-t pt-3" style={{ borderColor: R.line }}>
-                  <p className="font-mono text-[10px] tracking-[0.18em]" style={{ color: R.mute }}>
+                  <p className="font-mono text-[11px] tracking-[0.18em]" style={{ color: R.mute }}>
                     {String(index + 1).padStart(2, "0")}
                   </p>
                   <h4 className="mt-1 font-display text-lg font-semibold">{title}</h4>

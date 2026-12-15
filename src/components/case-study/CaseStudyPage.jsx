@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { createPageUrl } from "@/utils/routes";
 import { getNextCaseStudy } from "@/data/caseStudies";
@@ -592,7 +592,7 @@ export default function CaseStudyPage({ study }) {
                           className="absolute inset-y-0 left-0 w-[3px] bg-cs-accent/80 transition-opacity group-hover:opacity-100"
                           style={{ opacity: 0.55 + index * 0.1 }}
                         />
-                        <span className="block pl-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cs-muted/80">
+                        <span className="block pl-2 font-mono text-[11px] uppercase tracking-[0.16em] text-cs-muted/80">
                           0{index + 1}
                         </span>
                         <span className="mt-1 block pl-2 text-sm font-medium leading-snug text-cs-ink">

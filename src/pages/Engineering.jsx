@@ -10,8 +10,8 @@ import { EXPERIENCE, PROJECTS, ROUTES } from "@/data/site";
 /* Brief, section 4: projects first ("View my work"), then experience. No other items. */
 const PROJECTS_SHOWN = [
   { project: PROJECTS.careerMatch, kicker: "Full-stack ML product · March 2026", image: { src: "/home/career-match.webp", w: 1448, h: 1086 } },
-  { project: PROJECTS.decisionDebtTracker, kicker: "Web app + Python CLI · October 2026", image: { src: "/engineering/decision-debt-tracker.webp", w: 1440, h: 900 } },
-  { project: PROJECTS.safeguard, kicker: "Educational website", image: { src: "/engineering/safeguard.webp", w: 1440, h: 900 } },
+  { project: PROJECTS.decisionDebtTracker, kicker: "Web app + Python CLI · October 2026", image: { src: "/project-shots/decision-debt-tracker.webp", w: 1440, h: 900 } },
+  { project: PROJECTS.safeguard, kicker: "Educational website", image: { src: "/project-shots/safeguard.webp", w: 1440, h: 900 } },
 ];
 // CFPB restored at Emmanuella's request (2026-12-15), shown with its acronym.
 const EXPERIENCE_SHOWN = [

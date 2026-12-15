@@ -346,10 +346,8 @@ export const CERTIFICATES = [
   { name: "Building RAG Agents with LLMs", issuer: "NVIDIA Deep Learning Institute", date: "Oct 7, 2026", slug: "nvidia-rag-agents", card: [640, 528], full: [802, 662], home: true },
   { name: "Generative AI Essentials: Using LLMs to Work with Data", issuer: "IBM SkillsBuild", date: "Oct 8, 2026", slug: "ibm-genai-essentials", card: [640, 501], full: [698, 546], home: true },
   { name: "Build an AI Agent", issuer: "IBM SkillsBuild", date: "Jul 9, 2026", slug: "ibm-build-ai-agent", card: [640, 489], full: [816, 624], home: true },
-  // Not in Supporting-documents yet: hidden until the file is added and converted.
-  // (Downloads has two "AI Fundamentals: Foundations for Understanding AI" PDFs; not used,
-  // because Emmanuella asked for one titled exactly "AI Fundamentals".)
-  { name: "AI Fundamentals", issuer: "IBM SkillsBuild", date: null, slug: "ibm-ai-fundamentals", card: null, full: null, home: true, pending: true },
+  // From the Oct 7 download (Supporting-documents/IBM AI Fundamentals certificate.pdf); the certificate itself reads "Issued on: 09 JUL 2026".
+  { name: "AI Fundamentals: Foundations for Understanding AI", issuer: "IBM SkillsBuild", date: "Jul 9, 2026", slug: "ibm-ai-fundamentals", card: [640, 495], full: [1600, 1236], home: true },
   { name: "CI/CD for Machine Learning", issuer: "DataCamp", date: "Apr 1, 2024", slug: "cicd-for-ml", card: [640, 369], full: [1600, 923], home: true },
   { name: "Introduction to Deep Learning in Python", issuer: "DataCamp", date: "May 1, 2024", slug: "deep-learning-python", card: [640, 369], full: [1600, 923], home: true },
   { name: "Introduction to Data Science in Python", issuer: "DataCamp", date: "Apr 30, 2024", slug: "data-science-python", card: [640, 369], full: [1600, 923] },
@@ -357,6 +355,6 @@ export const CERTIFICATES = [
   { name: "Introduction to Python", issuer: "DataCamp", date: "Apr 17, 2024", slug: "intro-python", card: [640, 369], full: [1600, 923] },
   { name: "Intermediate Python", issuer: "DataCamp", date: "Feb 29, 2024", slug: "intermediate-python", card: [640, 369], full: [1600, 923] },
   { name: "Arkansas Summer Research Institute - Certificate of Completion", issuer: "Arkansas NSF EPSCoR", date: "Jun 2023", slug: "asri-2023", card: [640, 495], full: [1600, 1236] },
-].filter((c) => !c.pending);
+];
 
 export const HOME_CERTIFICATES = CERTIFICATES.filter((c) => c.home);

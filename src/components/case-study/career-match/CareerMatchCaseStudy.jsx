@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { createPageUrl } from "@/utils/routes";
 import { getNextCaseStudy } from "@/data/caseStudies";
@@ -13,7 +13,7 @@ const CM = {
   pale: "#D8DEE6",
   paper: "#F4F1EC",
   white: "#FFFFFF",
-  accent: "#BC7821",
+  accent: "#96601A", // antique gold darkened from #BC7821 for 4.5:1 text contrast on light grounds
   accentSoft: "#E8C48A",
   deep: "#0E1218",
 };
@@ -140,7 +140,7 @@ export default function CareerMatchCaseStudy() {
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt
-                    className="font-mono text-[10px] uppercase tracking-[0.16em]"
+                    className="font-mono text-[11px] uppercase tracking-[0.16em]"
                     style={{ color: CM.accentSoft }}
                   >
                     {k}
@@ -241,7 +241,7 @@ export default function CareerMatchCaseStudy() {
               {APPROACH.map((step, i) => (
                 <li key={step} className="list-none border-t pt-4" style={{ borderColor: CM.pale }}>
                   <span
-                    className="font-mono text-[10px] tabular-nums tracking-[0.16em]"
+                    className="font-mono text-[11px] tabular-nums tracking-[0.16em]"
                     style={{ color: CM.accent }}
                   >
                     {String(i + 1).padStart(2, "0")}

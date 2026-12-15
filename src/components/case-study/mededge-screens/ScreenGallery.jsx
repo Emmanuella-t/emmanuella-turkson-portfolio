@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import { EASE, GALLERY, ME } from "./screenData";
 import ScreenImage from "./ScreenImage";
 import Lightbox from "./Lightbox";
@@ -106,7 +106,7 @@ export default function ScreenGallery() {
                 </div>
                 <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span
-                    className="font-mono text-[10px] uppercase tracking-[0.16em]"
+                    className="font-mono text-[11px] uppercase tracking-[0.16em]"
                     style={{ color: ME.teal }}
                   >
                     {item.category}

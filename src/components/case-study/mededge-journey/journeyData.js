@@ -7,7 +7,7 @@ export const ME = {
   softTeal: "#7FCFCD",
   coral: "#F76C5E",
   amber: "#FFB347",
-  slate: "#6B8190",
+  slate: "#607481", // darkened from #6B8190 for 4.5:1 text contrast
   pale: "#DCE8EB",
   bg: "#F7FAFA",
   white: "#FFFFFF",

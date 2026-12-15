@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -103,7 +103,7 @@ function Phone({ file, alt, label, delay = 0, shift = false, priority = false })
       className={`${PHONE} shrink-0 ${shift ? PHONE_STAGGER : ""}`}
     >
       <p
-        className={`${LABEL_GAP} text-left font-mono text-[10px] uppercase tracking-[0.18em]`}
+        className={`${LABEL_GAP} text-left font-mono text-[11px] uppercase tracking-[0.18em]`}
         style={{ color: R.mute }}
       >
         {label}

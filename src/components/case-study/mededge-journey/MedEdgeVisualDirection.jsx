@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import {
   EASE,
   ME,
@@ -38,7 +38,7 @@ export default function MedEdgeVisualDirection() {
       >
         <p
           className="font-mono text-[12px] uppercase tracking-[0.2em]"
-          style={{ color: ME.teal }}
+          style={{ color: "#0A7E7D" /* teal darkened for 4.5:1 on light grounds */ }}
         >
           {VISUAL_DIRECTION_COPY.eyebrow}
         </p>

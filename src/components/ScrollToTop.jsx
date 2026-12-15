@@ -1,4 +1,4 @@
-import { useLayoutEffect, useEffect } from "react";
+import { useLayoutEffect as useClientLayoutEffect, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 function disableBrowserScrollRestoration() {
@@ -35,6 +35,9 @@ function scrollToHash(hash) {
   el.scrollIntoView();
   return true;
 }
+
+// useLayoutEffect on the client, useEffect while prerendering (no server warning).
+const useLayoutEffect = typeof window === "undefined" ? useEffect : useClientLayoutEffect;
 
 // Run as early as this module loads so the browser does not restore mid-page
 // scroll before the first React effect.

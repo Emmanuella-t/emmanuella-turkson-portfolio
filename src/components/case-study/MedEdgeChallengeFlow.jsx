@@ -5,7 +5,7 @@ import {
   useReducedMotion,
   useSpring,
   useTransform,
-} from "framer-motion";
+} from "@/lib/motion";
 import { Clock, EyeOff, Layers, ShieldAlert } from "lucide-react";
 
 const ICONS = {
@@ -223,7 +223,7 @@ function FlipCard({
                   {stage.description}
                 </p>
                 <p
-                  className={`mt-4 font-mono text-[10px] uppercase tracking-[0.16em] ${
+                  className={`mt-4 font-mono text-[11px] uppercase tracking-[0.16em] ${
                     isFinal ? "text-[#7FCFCD]/75" : "text-cs-muted/80"
                   }`}
                 >

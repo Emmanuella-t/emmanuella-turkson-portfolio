@@ -1,5 +1,5 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import { Activity, Heart, HeartPulse } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1];

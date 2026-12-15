@@ -147,7 +147,7 @@ export function MetaStrip({ items, t = "light", className = "" }) {
     <dl className={`grid gap-x-8 gap-y-4 border-t pt-5 ${cols} ${tone(t).rule} ${className}`}>
       {shown.map((i) => (
         <div key={i.label}>
-          <dt className={`font-mono text-[10.5px] uppercase tracking-[0.18em] ${tone(t).label}`}>{i.label}</dt>
+          <dt className={`font-mono text-[11px] uppercase tracking-[0.18em] ${tone(t).label}`}>{i.label}</dt>
           <dd className="mt-1.5 font-body text-[15px] leading-snug">{i.value}</dd>
         </div>
       ))}

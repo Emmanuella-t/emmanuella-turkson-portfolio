@@ -1,11 +1,12 @@
 import { useCallback, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/lib/motion";
 import Lightbox from "../mededge-screens/Lightbox";
 
 const EASE = [0.22, 1, 0.36, 1];
 
 const R = {
   yellow: "#FFC500",
+  yellowText: "#7F6200", // yellow on light grounds fails contrast; text uses this dark gold
   ink: "#14181F",
   mute: "#5C6570",
   line: "#D9D2C8",
@@ -166,7 +167,7 @@ export default function RiseUserFlows() {
     <div className="min-w-0">
       <div className="max-w-xl">
         <p
-          className="font-mono text-[10px] uppercase tracking-[0.2em]"
+          className="font-mono text-[11px] uppercase tracking-[0.2em]"
           style={{ color: R.mute }}
         >
           How to read
@@ -226,8 +227,8 @@ export default function RiseUserFlows() {
                   }}
                 >
                   <span
-                    className="font-mono text-[10px] tracking-[0.2em]"
-                    style={{ color: selected ? R.yellow : R.mute }}
+                    className="font-mono text-[11px] tracking-[0.2em]"
+                    style={{ color: selected ? R.yellowText : R.mute }}
                   >
                     {item.number}
                   </span>
@@ -248,7 +249,7 @@ export default function RiseUserFlows() {
               type="button"
               onClick={() => goTo(active - 1)}
               disabled={active === 0}
-              className="font-mono text-[10px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
+              className="font-mono text-[11px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
               style={{ color: R.ink }}
             >
               Previous
@@ -257,7 +258,7 @@ export default function RiseUserFlows() {
               type="button"
               onClick={() => goTo(active + 1)}
               disabled={active === FLOWS.length - 1}
-              className="font-mono text-[10px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
+              className="font-mono text-[11px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
               style={{ color: R.ink }}
             >
               Next

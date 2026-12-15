@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import Lightbox from "../mededge-screens/Lightbox";
 
 const EASE = [0.22, 1, 0.36, 1];

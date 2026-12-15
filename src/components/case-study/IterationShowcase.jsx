@@ -1,5 +1,5 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 
 function Chip({ label, tone = "before" }) {
   const styles =
@@ -8,7 +8,7 @@ function Chip({ label, tone = "before" }) {
       : "bg-cs-border/70 text-cs-soft ring-1 ring-inset ring-white/70";
   return (
     <span
-      className={`pointer-events-none absolute left-3 top-3 z-10 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] shadow-sm ${styles}`}
+      className={`pointer-events-none absolute left-3 top-3 z-10 rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] shadow-sm ${styles}`}
     >
       {label}
     </span>

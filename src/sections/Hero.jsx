@@ -204,7 +204,7 @@ export default function Hero() {
         {/* Progress and Skip intro: always visible while the story runs. */}
         <div className={`story-controls ${SHELL} relative z-40 pt-3`}>
           {/* Fixed lines: visible on load, not part of the beats. */}
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pt-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-brand-goldlit sm:text-[11px]">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pt-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-brand-goldlit sm:text-[11px]">
             <p>Open to 2027 new-grad roles</p>
             <p>Full-stack · ML/AI · UX research</p>
           </div>
@@ -340,8 +340,6 @@ export default function Hero() {
               to={ROUTES.engineering}
               data-door="eng"
               onFocus={revealDoors}
-              aria-labelledby="door-eng-name"
-              aria-describedby="door-eng-desc"
               className="door door-eng group bg-brand-espresso text-brand-vellum"
             >
               <span data-door-content className="door-inner">
@@ -359,8 +357,6 @@ export default function Hero() {
               to={ROUTES.design}
               data-door="design"
               onFocus={revealDoors}
-              aria-labelledby="door-design-name"
-              aria-describedby="door-design-desc"
               className="door door-design group bg-brand-cream text-brand-ink"
             >
               <span data-door-content className="door-inner">

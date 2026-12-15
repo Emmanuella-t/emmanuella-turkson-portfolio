@@ -1,5 +1,5 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import { EASE, EVOLUTION, ME } from "./screenData";
 import ScreenImage from "./ScreenImage";
 import Annotation from "./Annotation";

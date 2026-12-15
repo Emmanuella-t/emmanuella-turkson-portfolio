@@ -1,22 +1,8 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from '@/App.jsx'
-import '@/index.css'
+import { ViteReactSSG } from "vite-react-ssg";
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  // <React.StrictMode>
-  <App />
-  // </React.StrictMode>,
-)
+import { routes } from "@/routes";
+import "@/index.css";
 
-if (import.meta.hot) {
-  import.meta.hot.on('vite:beforeUpdate', () => {
-    window.parent?.postMessage({ type: 'sandbox:beforeUpdate' }, '*');
-  });
-  import.meta.hot.on('vite:afterUpdate', () => {
-    window.parent?.postMessage({ type: 'sandbox:afterUpdate' }, '*');
-  });
-}
-
-
-
+// Prerendered at build time (vite-react-ssg): every page ships as static HTML,
+// then React hydrates it in the browser.
+export const createRoot = ViteReactSSG({ routes });

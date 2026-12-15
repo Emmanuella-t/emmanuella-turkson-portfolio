@@ -3,6 +3,7 @@ import Lightbox from "../mededge-screens/Lightbox";
 
 const R = {
   yellow: "#FFC500",
+  yellowText: "#7F6200", // yellow on light grounds fails contrast; text uses this dark gold
   ink: "#14181F",
   paper: "#F6F3EE",
   mute: "#5C6570",
@@ -155,7 +156,7 @@ export default function RiseUserJourney() {
               className="h-auto w-full object-contain"
             />
           </button>
-          <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: R.mute }}>
+          <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: R.mute }}>
             Overview - tap to inspect the full map
           </figcaption>
         </figure>
@@ -205,8 +206,8 @@ export default function RiseUserJourney() {
                   }}
                 >
                   <span
-                    className="font-mono text-[10px] tracking-[0.2em]"
-                    style={{ color: selected ? R.yellow : R.mute }}
+                    className="font-mono text-[11px] tracking-[0.2em]"
+                    style={{ color: selected ? R.yellowText : R.mute }}
                   >
                     {item.number}
                   </span>
@@ -227,7 +228,7 @@ export default function RiseUserJourney() {
               type="button"
               onClick={() => goTo(active - 1)}
               disabled={active === 0}
-              className="font-mono text-[10px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
+              className="font-mono text-[11px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
               style={{ color: R.ink }}
             >
               Previous
@@ -236,7 +237,7 @@ export default function RiseUserJourney() {
               type="button"
               onClick={() => goTo(active + 1)}
               disabled={active === STAGES.length - 1}
-              className="font-mono text-[10px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
+              className="font-mono text-[11px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
               style={{ color: R.ink }}
             >
               Next
@@ -251,8 +252,8 @@ export default function RiseUserJourney() {
           aria-labelledby={`rise-journey-tab-${stage.id}`}
         >
           <p
-            className="font-mono text-[10px] tracking-[0.2em]"
-            style={{ color: R.yellow }}
+            className="font-mono text-[11px] tracking-[0.2em]"
+            style={{ color: R.yellowText }}
           >
             {stage.number}
           </p>

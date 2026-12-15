@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import { EASE, ME, cardShadow } from "./palette";
 
 const ACTIONS = [
@@ -70,7 +70,7 @@ export default function ClinicalControlOpportunity({ title, description }) {
           viewport={{ once: true }}
           transition={{ duration: 0.45, ease: EASE }}
         >
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] sm:text-[11px]">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] sm:text-[11px]">
             Clinician remains the decision maker
           </p>
         </motion.div>

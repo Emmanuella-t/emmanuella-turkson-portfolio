@@ -169,7 +169,7 @@ button:focus-visible {
     --cs-alt: 255 237 218;      /* #FFEDDA cream */
     --cs-ink: 64 18 22;         /* #401216 */
     --cs-soft: 99 51 58;        /* #63333A */
-    --cs-muted: 156 121 97;     /* #9C7961 */
+    --cs-muted: 132 102 82;     /* #846652, darkened from #9C7961 for 4.5:1 text contrast */
     --cs-border: 213 188 173;   /* #D5BCAD */
     --cs-accent: 45 140 255;    /* #2D8CFF */
     --cs-ink-bg: 64 18 22;      /* #401216 */
@@ -194,8 +194,8 @@ button:focus-visible {
     --cs-bg: 247 250 250;       /* Soft Background #F7FAFA */
     --cs-alt: 255 255 255;      /* White section rhythm */
     --cs-ink: 9 38 58;          /* Deep Navy #09263A */
-    --cs-soft: 107 129 144;     /* Slate Blue-Gray #6B8190 */
-    --cs-muted: 107 129 144;    /* Slate — metadata / labels */
+    --cs-soft: 96 116 129;      /* Slate Blue-Gray, darkened from #6B8190 to #607481 for 4.5:1 text contrast */
+    --cs-muted: 96 116 129;     /* Slate — metadata / labels (same) */
     --cs-border: 220 232 235;   /* Pale Blue-Gray #DCE8EB */
     --cs-accent: 14 168 167;    /* Clinical Teal #0EA8A7 */
     --cs-ink-bg: 9 38 58;       /* Deep Navy panels */
@@ -942,3 +942,21 @@ html.lenis, html.lenis body { height: auto; }
 .lenis [data-lenis-prevent], .lenis [data-lenis-prevent-wheel], .lenis [data-lenis-prevent-touch] { overscroll-behavior: contain; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 .lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
+
+/* Skip link: hidden until focused, then a gold tab at the top left, above the header. */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  border-radius: 6px;
+  background: #E0A13A;
+  color: #1C0A08;
+  font: 600 15px/1 "DM Sans", system-ui, sans-serif;
+  transform: translateY(-160%);
+}
+.skip-link:focus-visible { transform: none; outline: 2px solid #FFEDDA; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .skip-link { transition: transform 0.2s var(--ease-out, ease-out); }
+}

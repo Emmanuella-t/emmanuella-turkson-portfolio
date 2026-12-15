@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { createPageUrl } from "@/utils/routes";
 import { getNextCaseStudy } from "@/data/caseStudies";
@@ -77,7 +77,7 @@ function Shot({
       height={height}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
-      fetchPriority={priority ? "high" : undefined}
+      {...(priority ? { fetchpriority: "high" } : {})} // React 18 only knows the lowercase attribute
       className={`h-auto w-full object-contain ${className}`}
       style={{ maxWidth: Math.round(width / 2) }}
     />
@@ -139,9 +139,11 @@ function DemoPlayer() {
         height={2160}
         muted
         playsInline
-        preload={reduceMotion ? "none" : "auto"}
+        // Metadata only until it plays (it starts when scrolled into view), so the 28 MB demo
+        // doesn't download with the page.
+        preload="metadata"
         controls
-        onLoadedData={() => setReady(true)}
+        onLoadedMetadata={() => setReady(true)}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       >
@@ -157,7 +159,7 @@ function DemoPlayer() {
           {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
           {playing ? "Pause demo" : "Play demo"}
         </button>
-        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
           Muted
         </p>
       </div>
@@ -200,6 +202,7 @@ export default function RiseCaseStudy() {
           </Reveal>
         </Shell>
         <Shell className="grid gap-8 border-t border-[#E6E0D8] py-10 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="contents">
           {[
             ["Role", "Product Designer / UX Designer"],
             ["Project", "Student credit-building experience · Synchrony Bank Pitch Competition"],
@@ -207,12 +210,13 @@ export default function RiseCaseStudy() {
             ["Focus", "UX strategy, interaction design, AI experience design, visual design, prototyping"],
           ].map(([label, value]) => (
             <div key={label}>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: R.mute }}>
+              <dt className="font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: R.mute }}>
                 {label}
               </dt>
               <dd className="mt-2 text-sm leading-relaxed">{value}</dd>
             </div>
           ))}
+          </dl>
         </Shell>
       </section>
 

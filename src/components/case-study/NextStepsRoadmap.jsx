@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "@/lib/motion";
 
 const EASE = [0.22, 1, 0.36, 1];
 const CONNECTOR = "rgba(107, 129, 144, 0.5)";

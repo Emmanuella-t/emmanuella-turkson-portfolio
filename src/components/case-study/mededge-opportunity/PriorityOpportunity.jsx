@@ -1,5 +1,5 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import { EASE, ME, cardShadow } from "./palette";
 
 const LAYERS = [
@@ -135,7 +135,7 @@ export default function PriorityOpportunity({ title, description }) {
                 }}
               />
               <span
-                className="shrink-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.12em] sm:text-[11px]"
+                className="shrink-0 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.12em] sm:text-[11px]"
                 style={{
                   color: layer.muted ? ME.slate : ME.navy,
                   fontWeight: layer.muted ? 400 : 600,

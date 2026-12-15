@@ -130,7 +130,7 @@ export default function ProjectPage({ id }) {
           </p>
           <p className="mt-3">{page.results.headline.note}</p>
           {page.results.table && (
-            <div className="mt-8 overflow-x-auto">
+            <div className="mt-8 overflow-x-auto bg-brand-cream">
               <table className="w-full min-w-[30rem] border-collapse text-left font-mono text-[14px]">
                 <caption className="mb-3 text-left font-mono text-[11px] uppercase tracking-[0.16em] text-brand-wine">
                   {page.results.table.caption}

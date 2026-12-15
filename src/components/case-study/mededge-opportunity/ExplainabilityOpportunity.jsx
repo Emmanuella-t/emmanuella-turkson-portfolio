@@ -1,5 +1,5 @@
 import React, { useId, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import { EASE, ME, cardShadow } from "./palette";
 
 const EVIDENCE = [
@@ -71,7 +71,7 @@ export default function ExplainabilityOpportunity({ title, description }) {
           transition={{ duration: 0.5, ease: EASE }}
         >
           <p
-            className="font-mono text-[10px] uppercase tracking-[0.16em]"
+            className="font-mono text-[11px] uppercase tracking-[0.16em]"
             style={{ color: ME.softTeal }}
           >
             AI-assisted suggestion
@@ -134,7 +134,7 @@ export default function ExplainabilityOpportunity({ title, description }) {
                 }}
                 aria-pressed={isActive}
               >
-                <span className="block font-mono text-[9px] uppercase leading-snug tracking-[0.1em] sm:text-[10px]">
+                <span className="block font-mono text-[11px] uppercase leading-snug tracking-[0.1em] sm:text-[11px]">
                   {item.label}
                 </span>
               </motion.button>

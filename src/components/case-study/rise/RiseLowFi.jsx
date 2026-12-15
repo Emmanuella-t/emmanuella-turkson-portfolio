@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/lib/motion";
 import Lightbox from "../mededge-screens/Lightbox";
 
 const EASE = [0.22, 1, 0.36, 1];
 
 const R = {
   yellow: "#FFC500",
+  yellowText: "#7F6200", // yellow on light grounds fails contrast; text uses this dark gold
   ink: "#14181F",
   mute: "#5C6570",
   line: "#E6E0D8",
@@ -109,9 +110,9 @@ const DEFAULT_FLOW = 1;
 const LG_QUERY = "(min-width: 1024px)";
 
 function useIsDesktop() {
-  const [desktop, setDesktop] = useState(() =>
-    typeof window !== "undefined" ? window.matchMedia(LG_QUERY).matches : true
-  );
+  // Start as desktop on both the server and the first client render (so the
+  // prerendered HTML hydrates cleanly), then sync to the real width.
+  const [desktop, setDesktop] = useState(true);
 
   useEffect(() => {
     const mq = window.matchMedia(LG_QUERY);
@@ -201,8 +202,8 @@ export default function RiseLowFi() {
                   }}
                 >
                   <span
-                    className="font-mono text-[10px] tracking-[0.2em]"
-                    style={{ color: selected ? R.yellow : R.mute }}
+                    className="font-mono text-[11px] tracking-[0.2em]"
+                    style={{ color: selected ? R.yellowText : R.mute }}
                   >
                     {item.number}
                   </span>
@@ -223,7 +224,7 @@ export default function RiseLowFi() {
               type="button"
               onClick={() => goTo(active - 1)}
               disabled={active === 0}
-              className="font-mono text-[10px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
+              className="font-mono text-[11px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
               style={{ color: R.ink }}
             >
               Previous
@@ -232,7 +233,7 @@ export default function RiseLowFi() {
               type="button"
               onClick={() => goTo(active + 1)}
               disabled={active === FLOWS.length - 1}
-              className="font-mono text-[10px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
+              className="font-mono text-[11px] uppercase tracking-[0.18em] disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
               style={{ color: R.ink }}
             >
               Next
@@ -240,7 +241,7 @@ export default function RiseLowFi() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="font-mono text-[10px] uppercase tracking-[0.18em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
+              className="font-mono text-[11px] uppercase tracking-[0.18em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
               style={{ color: R.ink }}
             >
               <span className="border-b pb-0.5" style={{ borderColor: R.yellow }}>
