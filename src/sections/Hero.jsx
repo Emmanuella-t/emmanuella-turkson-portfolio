@@ -139,7 +139,7 @@ export default function Hero() {
         >
           <span data-name-line className="block will-change-transform">
             Emmanuella
-          </span>
+          </span>{" "}
           <span data-name-line className="block text-right will-change-transform">
             Turkson
           </span>
