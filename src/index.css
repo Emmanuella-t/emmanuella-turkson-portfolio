@@ -670,6 +670,9 @@ button:focus-visible {
     .door:hover .door-arrow {
       transform: translateX(6px);
     }
+    .door:hover .door-arrow-left {
+      transform: translateX(-6px);
+    }
   }
 
   @media (min-width: 768px) {
@@ -681,8 +684,9 @@ button:focus-visible {
     .hero-name {
       left: 2rem;
       right: 2rem;
-      top: calc(4.5rem + 2svh);
-      font-size: min(12.4vw, 25svh);
+      top: calc(6.25rem + 1svh);
+      /* Capped so TURKSON always ends left of the portrait (pixel-tested 1024-1920). */
+      font-size: min(12.4vw, 25svh, 10.2rem);
     }
     .hero-portrait {
       width: min(100%, 40rem, calc((100svh - var(--site-header-height)) * 0.78 * 544 / 467));
@@ -729,7 +733,7 @@ button:focus-visible {
   .story.is-pinned .story-doors {
     display: flex;
     flex-direction: column;
-    padding-top: 4.5rem;
+    padding-top: 6.5rem;
   }
   .story.is-pinned .story-doors-grid {
     flex: 1;

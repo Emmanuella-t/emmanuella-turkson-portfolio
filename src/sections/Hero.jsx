@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -133,7 +133,7 @@ export default function Hero() {
 
           // Beat 0 -> 1: the name splits, the portrait shifts aside.
           tl.to(first, { xPercent: -38, opacity: 0.2, duration: 0.7 }, 0.15)
-            .to(last, { xPercent: 38, opacity: 0.2, duration: 0.7 }, 0.15)
+            .to(last, { xPercent: 38, opacity: 0.2, duration: 0.7 }, 0.15) // slides right, behind the portrait
             .to(portrait, { xPercent: 12, scale: 0.82, transformOrigin: "100% 100%", duration: 0.7 }, 0.15)
             .to(q("[data-role-line]"), { opacity: 0, y: -16 }, 0.15)
             .to(beat(1), { opacity: 1, y: 0 }, 0.4)
@@ -201,7 +201,13 @@ export default function Hero() {
         <div data-glow aria-hidden="true" className="story-glow pointer-events-none absolute inset-0" />
 
         {/* Progress and Skip intro: always visible while the story runs. */}
-        <div className={`story-controls ${SHELL} relative z-40 flex items-center justify-between gap-6 pt-3`}>
+        <div className={`story-controls ${SHELL} relative z-40 pt-3`}>
+          {/* Fixed lines: visible on load, not part of the beats. */}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pt-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-brand-goldlit sm:text-[11px]">
+            <p>Open to 2027 new-grad roles</p>
+            <p>Full-stack · ML/AI · UX research</p>
+          </div>
+          <div className="flex items-center justify-between gap-6">
           <ol aria-hidden="true" className="story-progress items-center gap-1.5">
             {Array.from({ length: BEATS }, (_, i) => (
               <li key={i} data-progress-fill className="story-progress-bar" />
@@ -213,6 +219,7 @@ export default function Hero() {
           >
             Skip intro <ArrowDown size={13} aria-hidden />
           </a>
+          </div>
         </div>
 
         {/* Beat 0: the name behind the real portrait, and the role line. */}
@@ -226,7 +233,7 @@ export default function Hero() {
               <span data-name-line className="block will-change-transform">
                 Emmanuella
               </span>{" "}
-              <span data-name-line className="block text-right will-change-transform">
+              <span data-name-line className="block text-right will-change-transform lg:text-left">
                 Turkson
               </span>
             </h1>
@@ -331,29 +338,34 @@ export default function Hero() {
               to={ROUTES.engineering}
               data-door="eng"
               onFocus={revealDoors}
+              aria-labelledby="door-eng-name"
+              aria-describedby="door-eng-desc"
               className="door door-eng group bg-brand-espresso text-brand-vellum"
             >
               <span data-door-content className="door-inner">
-                <span className="door-title text-[clamp(2.25rem,min(4.6vw,9svh),4.5rem)]">
+                <span id="door-eng-name" className="door-title text-[clamp(2.25rem,min(4.6vw,9svh),4.5rem)]">
                   <Track kind="eng" className="text-[0.8em]">Engineering</Track>
                 </span>
-                <span className="mt-4 block font-mono text-[12px] uppercase tracking-[0.16em] text-brand-goldlit">
+                <span id="door-eng-desc" className="mt-4 block font-mono text-[12px] uppercase tracking-[0.16em] text-brand-goldlit">
                   Full-stack, data and ML work
                 </span>
-                <ArrowRight aria-hidden className="door-arrow mt-8 text-brand-goldlit" size={28} />
+                {/* Engineering is the left half, so its arrow points left. */}
+                <ArrowLeft aria-hidden className="door-arrow door-arrow-left mt-8 text-brand-goldlit" size={28} />
               </span>
             </Link>
             <Link
               to={ROUTES.design}
               data-door="design"
               onFocus={revealDoors}
+              aria-labelledby="door-design-name"
+              aria-describedby="door-design-desc"
               className="door door-design group bg-brand-cream text-brand-ink"
             >
               <span data-door-content className="door-inner">
-                <span className="door-title text-[clamp(2.75rem,min(5.6vw,11svh),5.5rem)]">
+                <span id="door-design-name" className="door-title text-[clamp(2.75rem,min(5.6vw,11svh),5.5rem)]">
                   <Track kind="design">Design</Track>
                 </span>
-                <span className="mt-4 block font-mono text-[12px] uppercase tracking-[0.16em] text-brand-wine">
+                <span id="door-design-desc" className="mt-4 block font-mono text-[12px] uppercase tracking-[0.16em] text-brand-wine">
                   Product and UX case studies
                 </span>
                 <ArrowRight aria-hidden className="door-arrow mt-8 text-brand-wine" size={28} />
