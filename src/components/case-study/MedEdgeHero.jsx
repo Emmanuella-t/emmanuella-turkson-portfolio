@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "@/lib/motion";
+import Img, { MotionImg } from "@/components/site/Img";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -92,9 +93,12 @@ function FloatingDevice({ config, delay, reduceMotion }) {
         if (!reduceMotion && !floating) setFloating(true);
       }}
     >
-      <img
+      <Img
         src={config.src}
         alt={config.alt}
+        // Above the fold: the desktop device is the one preloaded image; the rest load eagerly.
+        loading="eager"
+        priority={config === DEVICES.desktop}
         draggable={false}
         className="pointer-events-none block h-auto w-full select-none object-contain"
         style={{ filter: config.shadow }}
@@ -204,7 +208,8 @@ export default function MedEdgeHero({
 
           {/* Mobile: stacked, readable */}
           <div className="flex flex-col items-center gap-6 md:hidden">
-            <motion.img
+            <MotionImg
+              loading="eager"
               src={DEVICES.desktop.src}
               alt={DEVICES.desktop.alt}
               className="w-full max-w-md object-contain"
@@ -214,7 +219,8 @@ export default function MedEdgeHero({
               transition={{ duration: 0.8, ease: EASE }}
             />
             <div className="grid w-full max-w-md grid-cols-2 gap-3">
-              <motion.img
+              <MotionImg
+                loading="eager"
                 src={DEVICES.tabletAi.src}
                 alt={DEVICES.tabletAi.alt}
                 className="w-full object-contain"
@@ -223,7 +229,8 @@ export default function MedEdgeHero({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
               />
-              <motion.img
+              <MotionImg
+                loading="eager"
                 src={DEVICES.tabletPatient.src}
                 alt={DEVICES.tabletPatient.alt}
                 className="w-full object-contain"

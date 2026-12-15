@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "@/lib/motion";
 import Lightbox from "../mededge-screens/Lightbox";
+import Img from "@/components/site/Img";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -278,7 +279,7 @@ export default function RiseLowFi() {
                     className="flex min-h-[min(78vh,52rem)] w-full items-center justify-center overflow-hidden border px-3 py-5 text-left sm:px-5 sm:py-7 lg:px-6 lg:py-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
                     style={{ borderColor: R.line, backgroundColor: R.cream }}
                   >
-                    <img
+                    <Img
                       src={flow.board.src}
                       alt={flow.board.title}
                       width={flow.board.width}
@@ -310,7 +311,7 @@ export default function RiseLowFi() {
                         className="overflow-hidden border"
                         style={{ borderColor: R.line, backgroundColor: R.cream }}
                       >
-                        <img
+                        <Img
                           src={item.src}
                           alt={item.label}
                           width={item.width}
@@ -319,7 +320,7 @@ export default function RiseLowFi() {
                           decoding="async"
                           className="mx-auto h-auto w-full object-contain"
                         />
-                        <img
+                        <Img
                           src={item.annotation}
                           alt=""
                           width={780}

@@ -11,6 +11,7 @@ import RiseUserFlows from "@/components/case-study/rise/RiseUserFlows";
 import RiseHighFi from "@/components/case-study/rise/RiseHighFi";
 import RiseDesignProcess from "@/components/case-study/rise/RiseDesignProcess";
 import RiseVisualDirection from "@/components/case-study/rise/RiseVisualDirection";
+import Img from "@/components/site/Img";
 
 const EASE = [0.22, 1, 0.36, 1];
 const R = {
@@ -70,14 +71,12 @@ function Shot({
   className = "",
 }) {
   return (
-    <img
+    <Img
       src={`${ASSETS}/${file}`}
       alt={alt}
       width={width}
       height={height}
-      loading={priority ? "eager" : "lazy"}
-      decoding="async"
-      {...(priority ? { fetchpriority: "high" } : {})} // React 18 only knows the lowercase attribute
+      priority={priority}
       className={`h-auto w-full object-contain ${className}`}
       style={{ maxWidth: Math.round(width / 2) }}
     />
@@ -225,7 +224,7 @@ export default function RiseCaseStudy() {
         <Shell className="grid items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-8 xl:gap-10">
           <Reveal className="order-2 lg:order-1 lg:col-span-5 lg:self-center lg:pt-2 xl:-mt-1" delay={0.06}>
             <figure className="m-0 mx-auto w-full max-w-[22rem] sm:max-w-[26rem] lg:mx-0 lg:max-w-none">
-              <img
+              <Img
                 src={`${ASSETS}/02_student_problem/new_problem_image.png`}
                 alt="Student weighing a credit decision - phone, card, and the choices that follow"
                 width={1122}
@@ -295,7 +294,7 @@ export default function RiseCaseStudy() {
             </p>
           </Reveal>
           <div className="pointer-events-none hidden lg:col-span-4 lg:block" aria-hidden>
-            <img
+            <Img
               src={`${ASSETS}/08_reusable_cutouts/rise-cutout-foundation-card.png`}
               alt=""
               width={3072}
@@ -461,7 +460,7 @@ export default function RiseCaseStudy() {
             </p>
           </Reveal>
           <Reveal className="relative lg:col-span-7" delay={0.06}>
-            <img
+            <Img
               src={`${ASSETS}/05_ai_guidance/rise-ai-intervention.jpg`}
               alt="Rise purchase review showing context, an alternative, Pip, and the student's final choice"
               width={3072}
@@ -470,7 +469,7 @@ export default function RiseCaseStudy() {
               decoding="async"
               className="h-auto w-full object-contain"
             />
-            <img
+            <Img
               src={`${ASSETS}/08_reusable_cutouts/rise-cutout-phone-angled.png`}
               alt=""
               width={2048}
@@ -505,7 +504,7 @@ export default function RiseCaseStudy() {
         </Reveal>
         <Shell className="mt-16 grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="hidden lg:col-span-4 lg:block">
-            <img
+            <Img
               src={`${ASSETS}/08_reusable_cutouts/rise-cutout-phone-front.png`}
               alt=""
               width={2048}
@@ -753,7 +752,7 @@ export default function RiseCaseStudy() {
             </p>
           </Reveal>
           <Reveal className="lg:col-span-6">
-            <img
+            <Img
               src={`${ASSETS}/08_reusable_cutouts/rise-cutout-phone-foundation-card.png`}
               alt=""
               width={2748}
@@ -784,7 +783,7 @@ export default function RiseCaseStudy() {
                 className="overflow-hidden border bg-[#F3EFE8] lg:w-[58%] lg:shrink-0"
                 style={{ borderColor: R.line, borderRadius: 2 }}
               >
-                <img
+                <Img
                   src="/case-studies/synchrony_rise_case_stucy/competition_evidence/64fdf5c2-ee5c-43fb-a032-7cd8f6dd47da.jpeg"
                   alt="Rise team presenting the pitch, with the Five Components slide on screen"
                   width={5120}
@@ -820,7 +819,7 @@ export default function RiseCaseStudy() {
                     className="overflow-hidden border bg-[#F3EFE8]"
                     style={{ borderColor: R.line, borderRadius: 2 }}
                   >
-                    <img
+                    <Img
                       src={`/case-studies/synchrony_rise_case_stucy/competition_evidence/${shot.src}`}
                       alt={shot.alt}
                       width={shot.w}
@@ -848,7 +847,7 @@ export default function RiseCaseStudy() {
             </Reveal>
             <Reveal className="lg:col-span-7" delay={0.05}>
               <figure>
-                <img
+                <Img
                   src={TEAM_SLIDE}
                   alt="Team slide naming James-Owolabi Olaoluwa, Benedicta Nzekwe, and Emmanuella Turkson as UX/UI Designer"
                   width={1920}
@@ -902,7 +901,7 @@ export default function RiseCaseStudy() {
       {/* 21 Reflection */}
       <section style={{ backgroundColor: R.charcoal, color: R.paper }}>
         <div className="mx-auto w-full max-w-[1672px]">
-          <img
+          <Img
             src={`${ASSETS}/01_hero/rise-hero-dark-cinematic.jpg`}
             alt="Rise phone, Foundation Card, and Pip against a charcoal studio background"
             width={3344}
@@ -957,7 +956,7 @@ export default function RiseCaseStudy() {
                 </span>
               </div>
               <div className="lg:col-span-6">
-                <img
+                <Img
                   src={next.heroImage?.src}
                   alt=""
                   width={next.heroImage?.width || 1448}

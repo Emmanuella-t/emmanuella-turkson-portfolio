@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef } from "react";
 import ScreenImage from "./ScreenImage";
+import Img from "@/components/site/Img";
 
 /**
  * Accessible full-screen lightbox for gallery screens and SVG artifacts.
@@ -102,7 +103,7 @@ export default function Lightbox({
           } ${isRise ? "bg-[#14161A]" : "bg-[#09263A]/40"}`}
         >
           {isSvg ? (
-            <img
+            <Img
               src={item.src}
               alt={item.title}
               width={item.width}

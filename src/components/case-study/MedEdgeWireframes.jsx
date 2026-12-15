@@ -1,5 +1,6 @@
 import React from "react";
 import { motion, useReducedMotion } from "@/lib/motion";
+import Img from "@/components/site/Img";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -29,7 +30,7 @@ function WirePlate({ children, className = "" }) {
 
 function WireImage({ item, priority = false, className = "" }) {
   return (
-    <img
+    <Img
       src={item.src}
       alt={item.alt || item.title}
       width={item.width}

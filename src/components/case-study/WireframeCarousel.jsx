@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "@/lib/motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Img from "@/components/site/Img";
 
 const AUTO_MS = 2750;
 const RESUME_MS = 4500;
@@ -263,7 +264,7 @@ export default function WireframeCarousel({
                         : "none",
                   }}
                 >
-                  <img
+                  <Img
                     src={slide.src}
                     alt={slide.alt || slide.label}
                     className="pointer-events-none mx-auto block w-auto max-w-full object-contain"

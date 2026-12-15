@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "@/lib/motion";
+import Img from "@/components/site/Img";
 
 const EASE = [0.22, 1, 0.36, 1];
 const CONNECTOR = "rgba(107, 129, 144, 0.5)";
@@ -110,7 +111,7 @@ function Connector({ kind }) {
 function IconImg({ step }) {
   const scale = ICON_SCALE[step.id] ?? 1;
   return (
-    <img
+    <Img
       src={step.icon.src}
       alt={step.icon.alt}
       draggable={false}

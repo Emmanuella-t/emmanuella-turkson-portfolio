@@ -9,6 +9,7 @@ import {
   expandButtonStyle,
 } from "./journeyData";
 import Lightbox from "../mededge-screens/Lightbox";
+import Img from "@/components/site/Img";
 
 function LegendSwatch({ tone }) {
   if (tone === "diamond") {
@@ -139,7 +140,7 @@ export default function MedEdgeUserFlows() {
         viewport={{ once: true, amount: 0.05 }}
         transition={{ duration: 0.5, ease: EASE }}
       >
-        <img
+        <Img
           src={FLOWS_SVG.src}
           alt="MedEdge user flows - clinical review, medication safety, and AI recommendation review"
           width={FLOWS_SVG.width}

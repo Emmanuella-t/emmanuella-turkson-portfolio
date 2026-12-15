@@ -960,3 +960,8 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: no-preference) {
   .skip-link { transition: transform 0.2s var(--ease-out, ease-out); }
 }
+
+/* Optimised case-study images (<Img>) carry their natural width/height so srcset and
+   sizes="auto" work. Those attributes must not fix the height: keep it auto, as it was
+   before, unless a class or inline style sets one (:where keeps specificity at zero). */
+:where(img[data-opt]) { height: auto; }

@@ -8,6 +8,7 @@ import {
   expandButtonStyle,
 } from "./journeyData";
 import Lightbox from "../mededge-screens/Lightbox";
+import Img from "@/components/site/Img";
 
 /**
  * 08 — User Journey
@@ -80,7 +81,7 @@ export default function MedEdgeUserJourney() {
         </div>
 
         <div className="w-full min-w-0 overflow-x-clip">
-          <img
+          <Img
             src={JOURNEY_SVG.previewSrc}
             alt="MedEdge user journey - early stages from patient access through clinical context"
             width={JOURNEY_SVG.previewWidth}

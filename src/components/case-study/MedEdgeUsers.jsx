@@ -1,6 +1,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "@/lib/motion";
 import { Activity, Heart, HeartPulse } from "lucide-react";
+import Img from "@/components/site/Img";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -50,7 +51,7 @@ function PersonaBlock({ persona, index, reduceMotion }) {
         }`}
       >
         <figure className="m-0 overflow-hidden rounded-[1.35rem] bg-cs-card shadow-[0_22px_50px_-34px_rgba(6,16,42,0.4)]">
-          <img
+          <Img
             src={persona.image.src}
             alt={persona.image.alt}
             width={819}

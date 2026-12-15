@@ -20,6 +20,7 @@ import MedEdgeRole from "./MedEdgeRole";
 import MedEdgeStethoscopeBand from "./MedEdgeStethoscopeBand";
 import MedEdgeUsers from "./MedEdgeUsers";
 import MedEdgeFraming from "./MedEdgeFraming";
+import Img from "@/components/site/Img";
 
 const fadeUp = {
   initial: { opacity: 0, y: 28 },
@@ -214,7 +215,7 @@ function MediaBlock({
             borderRadius: "inherit",
           }}
         >
-          <img
+          <Img
             src={src}
             alt={alt || ""}
             className="bg-transparent"
@@ -244,7 +245,7 @@ function MediaBlock({
           boxShadow: "var(--cs-shadow)",
         }}
       >
-        <img
+        <Img
           src={src}
           alt={alt || ""}
           className="rounded-2xl"

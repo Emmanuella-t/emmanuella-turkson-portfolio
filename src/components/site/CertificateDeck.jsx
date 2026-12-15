@@ -20,7 +20,8 @@ const DECK_TILT = [-1.5, 2, -3, 3.5, -4.5, 5];
  * stacked on the first card's spot and scrubs them out one by one (NVIDIA first)
  * as the row scrolls into view; scrolling back gathers them again. No pinning.
  * Once fanned, each card floats gently at its own pace. Hover or focus lifts,
- * straightens and raises a card (CSS); click opens the lightbox.
+ * straightens and raises a card (CSS); click opens the lightbox. Until the row has
+ * fanned out the cards are inert (see setFanned).
  */
 export default function CertificateDeck() {
   const deck = useRef(null);
@@ -50,8 +51,17 @@ export default function CertificateDeck() {
             { y: -7, duration: 2.3 + ((i * 0.53) % 1.4), ease: "sine.inOut", yoyo: true, repeat: -1, paused: true, delay: i * 0.21 },
           ),
         );
+        // While the cards overlap (stacked or mid-fan) the deck is inert: no taps, no Tab
+        // stops, hidden from assistive tech, so there are never overlapping targets.
+        // Fanned, it is an ordinary row of buttons again.
+        const setFanned = (on) => {
+          deck.current.inert = !on;
+        };
+        setFanned(false);
+
         let floating = false;
         const setFloating = (on) => {
+          setFanned(on);
           if (on === floating) return;
           floating = on;
           drift.forEach((t, i) => {
@@ -83,6 +93,10 @@ export default function CertificateDeck() {
             i * 0.38,
           );
         });
+
+        return () => {
+          if (deck.current) deck.current.inert = false;
+        };
       });
     },
     { scope: deck },

@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import Lightbox from "../mededge-screens/Lightbox";
+import Img from "@/components/site/Img";
 
 const R = {
   yellow: "#FFC500",
@@ -113,7 +114,7 @@ export default function RiseUserJourney() {
   return (
     <div className="min-w-0">
       <div className="grid items-start gap-8 lg:grid-cols-12">
-        <img
+        <Img
           src={asset("Maya/Identity.svg")}
           alt="Designed scenario identity card from the journey source"
           width={1540}
@@ -123,7 +124,7 @@ export default function RiseUserJourney() {
           className="h-auto w-full object-contain lg:col-span-5"
         />
         <div className="lg:col-span-7">
-          <img
+          <Img
             src={asset("Maya/Context.svg")}
             alt="Designed scenario context from the journey source"
             width={2960}
@@ -146,7 +147,7 @@ export default function RiseUserJourney() {
             className="block w-full overflow-hidden border text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
             style={{ borderColor: R.line, backgroundColor: "#F3EFE8" }}
           >
-            <img
+            <Img
               src={MASTER.src}
               alt="Overview of the Rise user journey master board"
               width={MASTER.width}
@@ -261,7 +262,7 @@ export default function RiseUserJourney() {
             {stage.title}
           </h3>
           <div className="mt-6 overflow-x-auto">
-            <img
+            <Img
               src={stage.src}
               alt={`Stage ${stage.number} - ${stage.title}`}
               width={stage.width}
@@ -273,7 +274,7 @@ export default function RiseUserJourney() {
           </div>
           {active === 3 && (
             <figure className="mx-auto mt-12 max-w-sm">
-              <img
+              <Img
                 src={asset("Journey/Key Insight Bridge.svg")}
                 alt="The most valuable moment is not after the statement arrives. It is while the decision can still change."
                 width={400}
@@ -288,7 +289,7 @@ export default function RiseUserJourney() {
       </div>
 
       <div className="mt-16 grid gap-8 border-t pt-10" style={{ borderColor: R.line }}>
-        <img
+        <Img
           src={asset("Journey/Validation Legend.svg")}
           alt=""
           width={1980}
@@ -297,7 +298,7 @@ export default function RiseUserJourney() {
           decoding="async"
           className="h-auto w-full max-w-xl object-contain opacity-80"
         />
-        <img
+        <Img
           src={asset("Validation Footer.svg")}
           alt=""
           width={6560}

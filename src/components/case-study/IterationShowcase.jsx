@@ -1,5 +1,6 @@
 import React from "react";
 import { motion, useReducedMotion } from "@/lib/motion";
+import Img from "@/components/site/Img";
 
 function Chip({ label, tone = "before" }) {
   const styles =
@@ -59,7 +60,7 @@ export default function IterationShowcase({ items = [] }) {
                 >
                   <div className="relative overflow-hidden rounded-2xl border-2 border-white bg-white shadow-[0_14px_34px_-22px_rgba(9,38,58,0.28)] ring-1 ring-black/5 transition-all duration-300 group-hover/iter:shadow-[0_20px_44px_-24px_rgba(9,38,58,0.36)]">
                     <Chip label="Before" tone="before" />
-                    <img
+                    <Img
                       src={item.before.src}
                       alt={item.before.alt || "Before"}
                       className="block h-auto w-full object-contain"
@@ -80,7 +81,7 @@ export default function IterationShowcase({ items = [] }) {
                 >
                   <div className="relative overflow-hidden rounded-2xl border-2 border-white bg-white shadow-[0_26px_58px_-24px_rgb(var(--cs-accent)/0.35),0_12px_26px_-16px_rgba(9,38,58,0.28)] ring-1 ring-cs-accent/15 transition-all duration-300 group-hover/iter:shadow-[0_36px_72px_-22px_rgb(var(--cs-accent)/0.42),0_16px_32px_-16px_rgba(9,38,58,0.32)]">
                     <Chip label="After" tone="after" />
-                    <img
+                    <Img
                       src={item.after.src}
                       alt={item.after.alt || "After"}
                       className="block h-auto w-full object-contain"

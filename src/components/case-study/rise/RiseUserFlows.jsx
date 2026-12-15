@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "@/lib/motion";
 import Lightbox from "../mededge-screens/Lightbox";
+import Img from "@/components/site/Img";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -173,7 +174,7 @@ export default function RiseUserFlows() {
           How to read
         </p>
         <div className="mt-4 space-y-1.5 opacity-80">
-          <img
+          <Img
             src={LEGEND.notation.src}
             alt={LEGEND.notation.alt}
             width={LEGEND.notation.width}
@@ -182,7 +183,7 @@ export default function RiseUserFlows() {
             decoding="async"
             className="h-auto w-full object-contain"
           />
-          <img
+          <Img
             src={LEGEND.path.src}
             alt={LEGEND.path.alt}
             width={LEGEND.path.width}
@@ -289,7 +290,7 @@ export default function RiseUserFlows() {
                 className="flex items-center justify-center overflow-hidden border px-3 py-5 sm:px-5 sm:py-7 lg:px-6 lg:py-8"
                 style={{ backgroundColor: R.cream, borderColor: R.line }}
               >
-                <img
+                <Img
                   src={flow.board.src}
                   alt={flow.board.title}
                   width={flow.board.width}

@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "@/lib/motion";
 import Lightbox from "../mededge-screens/Lightbox";
+import Img from "@/components/site/Img";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -62,7 +63,7 @@ function Eyebrow({ children, light = false }) {
 
 function Plate({ src, alt, width, height, priority = false, className = "" }) {
   return (
-    <img
+    <Img
       src={src}
       alt={alt}
       width={width}
@@ -349,7 +350,7 @@ function StyleFrames() {
                   className="mx-auto flex w-full justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
                   style={{ marginInline: "auto" }}
                 >
-                  <img
+                  <Img
                     src={frame.src}
                     alt={`${frame.number} - ${frame.title}`}
                     width={frame.width}

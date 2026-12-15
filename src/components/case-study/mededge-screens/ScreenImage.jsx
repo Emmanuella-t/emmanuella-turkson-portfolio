@@ -1,4 +1,5 @@
 import React from "react";
+import Img from "@/components/site/Img";
 
 /** Sharp Figma export — never stretch beyond natural size. */
 export default function ScreenImage({
@@ -10,7 +11,7 @@ export default function ScreenImage({
   className = "",
 }) {
   return (
-    <img
+    <Img
       src={src}
       alt={alt}
       width={width}

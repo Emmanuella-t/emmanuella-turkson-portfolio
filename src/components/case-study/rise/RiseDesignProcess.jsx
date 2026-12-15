@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "@/lib/motion";
 import Lightbox from "../mededge-screens/Lightbox";
+import Img from "@/components/site/Img";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -42,7 +43,7 @@ export default function RiseDesignProcess() {
           className="group block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14181F]"
           aria-label="Open design process diagram full screen"
         >
-          <img
+          <Img
             src={PROCESS.src}
             alt="Rise design process - Discover, Define, Map, Sketch, Design, Prototype, and Refine"
             width={PROCESS.width}

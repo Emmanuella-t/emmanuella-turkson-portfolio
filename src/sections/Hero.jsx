@@ -5,7 +5,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-import heroPortrait from "../assets/images/hero-portrait.png";
+import { Head } from "vite-react-ssg";
+
+// WebP of hero-portrait.png (same 544x467 cutout, alpha kept): 31 KB instead of 247 KB.
+import heroPortrait from "../assets/images/hero-portrait.webp";
 import { SHELL } from "@/components/site/basics";
 import { Track } from "@/components/site/editorial";
 import { jumpTo } from "@/components/site/SmoothScroll";
@@ -245,6 +248,10 @@ export default function Hero() {
                 data-portrait
                 className="order-1 mt-[2.8vw] flex justify-center lg:order-2 lg:col-span-7 lg:mt-0 lg:justify-end"
               >
+                {/* The portrait is the homepage's largest paint on phones: fetch it with the HTML. */}
+                <Head>
+                  <link rel="preload" as="image" href={heroPortrait} type="image/webp" fetchpriority="high" />
+                </Head>
                 <img
                   data-portrait-img
                   src={heroPortrait}

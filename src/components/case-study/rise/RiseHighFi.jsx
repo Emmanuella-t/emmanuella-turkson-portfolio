@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "@/lib/motion";
+import Img from "@/components/site/Img";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -109,7 +110,7 @@ function Phone({ file, alt, label, delay = 0, shift = false, priority = false })
         {label}
       </p>
       <figure className="m-0 w-full">
-        <img
+        <Img
           src={`${ROOT}/${file}`}
           alt={alt}
           width={852}

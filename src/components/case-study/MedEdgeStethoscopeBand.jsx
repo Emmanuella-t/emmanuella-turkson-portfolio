@@ -1,4 +1,5 @@
 import React from "react";
+import Img from "@/components/site/Img";
 
 /**
  * Shared MedEdge wrapper for sections 03–05.
@@ -16,7 +17,7 @@ export default function MedEdgeStethoscopeBand({ children }) {
         aria-hidden
         className="pointer-events-none absolute inset-0 z-[1] hidden overflow-visible md:block"
       >
-        <img
+        <Img
           src="/case-studies/mededge-stethoscope.png"
           alt=""
           draggable={false}

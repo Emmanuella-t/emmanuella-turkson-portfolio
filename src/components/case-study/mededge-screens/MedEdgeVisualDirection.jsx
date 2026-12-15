@@ -8,6 +8,7 @@ import {
   expandButtonStyle,
 } from "../mededge-journey/journeyData";
 import Lightbox from "./Lightbox";
+import Img from "@/components/site/Img";
 
 /**
  * 11 — Visual Direction
@@ -84,7 +85,7 @@ export default function MedEdgeVisualDirection() {
         viewport={{ once: true, amount: 0.05 }}
         transition={{ duration: 0.5, ease: EASE }}
       >
-        <img
+        <Img
           src={VISUAL_DIRECTION.src}
           alt="MedEdge visual direction - design principles, color, typography, and clinical UI application"
           width={VISUAL_DIRECTION.width}
