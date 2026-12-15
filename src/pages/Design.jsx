@@ -1,27 +1,18 @@
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { useRef } from "react";
 
-import { PageIntro, ResumeLinks, SHELL, Todo } from "@/components/site/basics";
-import { DESIGN_ORDER } from "@/data/site";
-import { Track } from "@/components/site/editorial";
+import { PageIntro, ResumeLinks, SHELL } from "@/components/site/basics";
+import { SectionHeading, TextLink, Track } from "@/components/site/editorial";
+import CaseStudyFeature from "@/components/site/CaseStudyFeature";
+import useSectionMotion from "@/components/site/useSectionMotion";
+import { DESIGN_ORDER, ROUTES } from "@/data/site";
 
-const IMAGES = {
-  mededge: { src: "/case-studies/mededge-thumbnail.png", alt: "MedEdge clinical workspace screens" },
-  zoom: { src: "/case-studies/zoom-thumbnail.png", alt: "Zoom accessibility redesign screens" },
-  rise: {
-    src: "/case-studies/synchrony_rise_case_stucy/assets/01_hero/rise-hero-three-phone.jpg",
-    alt: "Three Rise by Synchrony mobile screens",
-  },
-  "career-match": {
-    src: "/case-studies/career_match_case_study/career-match-case-study-thumbnail.png",
-    alt: "Career Match product screens",
-  },
-};
-
-/** Phase 1 structure; visual design arrives in Phases 2-4. */
+/* Brief, section 5. Case studies only, in the agreed order, each with its context line. */
 export default function Design() {
+  const scope = useRef(null);
+  useSectionMotion(scope);
+
   return (
-    <div className="min-h-screen bg-[#FFEDDA] text-[#401216]">
+    <div ref={scope} className="bg-brand-cream text-brand-ink">
       <PageIntro eyebrow="Product design · UX research" title={<Track kind="design">Design</Track>}>
         <p>
           I design for high-stakes decisions in clinical care, accessibility and money, where clarity and user
@@ -30,35 +21,26 @@ export default function Design() {
         <ResumeLinks which="ux" className="mt-8" />
       </PageIntro>
 
-      <section aria-labelledby="case-studies-heading" className="border-t border-[#D5BCAD]/60 py-16 sm:py-24">
+      <section aria-labelledby="case-studies-title" className="border-t border-brand-ink/10 py-[clamp(80px,11vw,140px)]">
         <div className={SHELL}>
-          <h2 id="case-studies-heading" className="font-display text-4xl font-semibold sm:text-5xl">
-            Case Studies
-          </h2>
-          <ul className="mt-12 space-y-20">
-            {DESIGN_ORDER.map((cs) => {
-              const img = IMAGES[cs.id];
-              const todo = cs.context.match(/\[TODO:[^\]]*\]/);
-              return (
-                <li key={cs.id} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                  <Link to={cs.to} className="block lg:col-span-7" aria-label={`${cs.title} case study`}>
-                    <img src={img.src} alt={img.alt} loading="lazy" decoding="async" className="h-auto w-full" />
-                  </Link>
-                  <div className="lg:col-span-5">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#63333A]">
-                      {cs.context.replace(/\s*·\s*\[TODO:[^\]]*\]/, "")}
-                    </p>
-                    {todo && <Todo className="mt-2">{todo[0]}</Todo>}
-                    <h3 className="mt-4 font-display text-4xl font-semibold">{cs.title}</h3>
-                    {cs.outcome && <p className="mt-4 font-body font-semibold text-[#63333A]">{cs.outcome}</p>}
-                    <Link to={cs.to} className="mt-6 inline-flex items-center gap-1.5 font-body text-sm font-semibold hover:text-[#BC7821]">
-                      Read the case study <ArrowRight size={15} aria-hidden />
-                    </Link>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <SectionHeading eyebrow="Case studies" id="case-studies-title">
+            Selected <Track kind="design">case studies</Track>
+          </SectionHeading>
+
+          <div className="mt-[clamp(56px,8vw,96px)] space-y-[clamp(88px,12vw,150px)]">
+            {DESIGN_ORDER.map((study, i) => (
+              <CaseStudyFeature key={study.id} study={study} index={i} kicker={study.context} />
+            ))}
+          </div>
+
+          <div className="mt-[clamp(72px,10vw,120px)] flex flex-wrap gap-x-10 gap-y-1 border-t border-brand-ink/15 pt-8">
+            <TextLink to={ROUTES.engineering} className="min-h-[44px]">
+              Engineering projects
+            </TextLink>
+            <TextLink to={ROUTES.experience} className="min-h-[44px]">
+              Full experience
+            </TextLink>
+          </div>
         </div>
       </section>
     </div>

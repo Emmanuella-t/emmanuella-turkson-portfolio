@@ -832,3 +832,71 @@ button:focus-visible {
   .marquee-toggle { display: none; }
   .feature-title { transition: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Certificate showcase (Phase 4)                                       */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .cert-spread {
+    display: grid;
+    gap: 1.75rem;
+  }
+  @media (min-width: 640px) {
+    .cert-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .cert-card {
+    border-radius: 6px;
+    background: var(--brand-cream, #FFEDDA);
+    padding: 10px;
+    box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.7);
+    transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+  }
+  .cert-card:focus-visible { outline-offset: 4px; }
+
+  /* Desktop with motion: a layered, slightly rotated spread. */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .cert-spread {
+      display: block;
+      position: relative;
+      aspect-ratio: 3 / 2;
+    }
+    .cert-slot {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 31%;
+    }
+    .cert-slot:hover,
+    .cert-slot:focus-within { z-index: 5; }
+    .cert-card { transform: rotate(var(--r)); }
+    .cert-card:hover,
+    .cert-card:focus-visible {
+      transform: rotate(0deg) translateY(-10px) scale(1.03);
+      box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.8);
+    }
+  }
+
+  .cert-dialog {
+    width: min(92vw, 1100px);
+    max-width: none;
+    max-height: calc(100svh - 3rem);
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--brand-cream, #FFEDDA);
+    color: var(--brand-ink, #401216);
+    overflow: hidden;
+  }
+  .cert-dialog::backdrop {
+    background: rgb(28 10 8 / 0.78);
+    backdrop-filter: blur(4px);
+  }
+  .cert-dialog[open] { animation: cert-in 0.22s var(--ease-out); }
+  @keyframes cert-in {
+    from { opacity: 0; transform: scale(0.96); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cert-dialog[open] { animation: none; }
+  .cert-card { transition: none; }
+}

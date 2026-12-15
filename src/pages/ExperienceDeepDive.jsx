@@ -1,53 +1,86 @@
-import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { useRef } from "react";
 
 import { PageIntro, SHELL, Todo } from "@/components/site/basics";
+import { TextLink, Track } from "@/components/site/editorial";
+import { DocSection } from "@/components/site/engineering";
+import useSectionMotion from "@/components/site/useSectionMotion";
 import { EXPERIENCE, ROUTES } from "@/data/site";
 
 /**
- * Brief section 6: system-design write-up. Flows, tools and decisions come from
- * Emmanuella - until then every architectural section stays a TODO.
+ * Experience deep dive (brief, section 6): a system-design write-up.
+ * Flows, tools and decisions must come from Emmanuella, so every section the
+ * résumé can't support is a TODO. TODO-only sections show in development and are
+ * left out of the production build, so visitors never see an empty heading.
  * Dell stays general: no internal tool names, screenshots, code or data.
  */
+const TODO_SECTIONS = [
+  ["Context", "[TODO: one line on the team and the problem]"],
+  ["What I built", "[TODO: my part, separated from the team's]"],
+  ["System diagram", "[TODO: data flow from Emmanuella, not inferred from résumé bullets]"],
+  ["Key decisions", "[TODO: two or three choices and why]"],
+  ["How I evaluated it", "[TODO: evaluation method]"],
+];
+
 export default function ExperienceDeepDive({ id }) {
   const e = Object.values(EXPERIENCE).find((x) => x.id === id);
-
-  const sections = [
-    ["Context", <Todo key="t">[TODO: one line on the team and the problem]</Todo>],
-    ["What I built", <Todo key="t">[TODO: my part, separated from the team's]</Todo>],
-    ["System diagram", <Todo key="t">[TODO: data flow from Emmanuella - not inferred from résumé bullets]</Todo>],
-    ["Key decisions", <Todo key="t">[TODO: two or three choices and why]</Todo>],
-    ["How I evaluated it", <Todo key="t">[TODO: evaluation method]</Todo>],
-    [
-      "Results",
-      <ul key="r" className="space-y-2 font-body leading-relaxed text-[#401216]/80">
-        {e.bullets.map((b) => (
-          <li key={b}>{b}</li>
-        ))}
-      </ul>,
-    ],
-    ["What I'd do next", <Todo key="t">[TODO: next steps]</Todo>],
-    ["Video", <Todo key="t">[TODO: video] 45-60s talking-head video</Todo>],
-  ];
+  const scope = useRef(null);
+  useSectionMotion(scope);
+  const dev = import.meta.env.DEV;
 
   return (
-    <div className="min-h-screen bg-[#FFEDDA] text-[#401216]">
-      <PageIntro eyebrow={`${e.role} · ${e.dates} · ${e.location}`} title={e.company}>
+    <div ref={scope} className="bg-brand-cream text-brand-ink">
+      <PageIntro eyebrow={`${e.role} · ${e.dates} · ${e.location}`} t="dark" title={e.shortCompany ?? e.company}>
         <p>{e.summary}</p>
         {e.methods && (
-          <p className="mt-4 font-mono text-sm text-[#63333A]">Methods: {e.methods.join(" · ")}</p>
+          <ul aria-label="Methods" className="mt-6 flex flex-wrap gap-2">
+            {e.methods.map((m) => (
+              <li key={m} className="rounded-full border border-brand-vellum/25 px-3 py-1 font-mono text-[12px] text-brand-vellum/90">
+                {m}
+              </li>
+            ))}
+          </ul>
         )}
       </PageIntro>
-      <div className={`${SHELL} space-y-14 border-t border-[#D5BCAD]/60 py-16`}>
-        {sections.map(([title, body]) => (
-          <section key={title} aria-label={title}>
-            <h2 className="mb-4 font-display text-3xl font-semibold">{title}</h2>
-            {body}
-          </section>
-        ))}
-        <Link to={ROUTES.engineering} className="inline-flex items-center gap-1.5 font-body text-sm font-semibold hover:text-[#BC7821]">
-          <ArrowLeft size={15} aria-hidden /> Back to Engineering
-        </Link>
+
+      <div className={`${SHELL} pb-[clamp(72px,10vw,120px)] pt-6`}>
+        {dev &&
+          TODO_SECTIONS.map(([label, todo]) => (
+            <DocSection key={label} label={label} id={label.toLowerCase().replace(/\W+/g, "-")}>
+              <Todo>{todo}</Todo>
+            </DocSection>
+          ))}
+
+        <DocSection label="Results" id="results">
+          <ul className="space-y-3">
+            {e.bullets.map((b) => (
+              <li key={b} className="border-l border-brand-ink/20 pl-4">
+                {b}
+              </li>
+            ))}
+          </ul>
+        </DocSection>
+
+        {dev && (
+          <>
+            <DocSection label="What I'd do next" id="next">
+              <Todo>[TODO: next steps]</Todo>
+            </DocSection>
+            <DocSection label="Video" id="video">
+              <Todo>[TODO: video] 45-60s talking-head video</Todo>
+            </DocSection>
+          </>
+        )}
+
+        <DocSection label="More" id="more">
+          <div className="flex flex-wrap gap-x-8 gap-y-1">
+            <TextLink to={ROUTES.engineering} className="min-h-[44px]">
+              <Track kind="eng">Engineering</Track>
+            </TextLink>
+            <TextLink to={ROUTES.experience} className="min-h-[44px]">
+              Full experience
+            </TextLink>
+          </div>
+        </DocSection>
       </div>
     </div>
   );

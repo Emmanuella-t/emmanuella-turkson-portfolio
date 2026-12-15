@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Download } from "lucide-react";
-import { RESUMES } from "@/data/site";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { RESUMES, ROUTES } from "@/data/site";
 
 export const SHELL = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
 
@@ -74,23 +74,35 @@ export function PageIntro({ eyebrow, title, children, t = "light" }) {
 }
 
 /**
- * One-line context for a case study (type · team · timeline · role), shown above
- * the project's own branded hero so the project styling stays untouched.
+ * Context strip shown above each case study's own branded page (type · team ·
+ * timeline · role), so the project's styling stays untouched below it.
  */
 export function CaseStudyContext({ study, crossLink }) {
   const todo = study.context.match(/\[TODO:[^\]]*\]/);
   const context = study.context.replace(/\s*·\s*\[TODO:[^\]]*\]/, "");
   return (
-    <aside aria-label="Project context" className="border-b border-[#D5BCAD]/60 bg-[#FFEDDA]">
-      <div className={`${SHELL} flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6`}>
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#63333A]">
-          {context}
-          {study.outcome && study.showOutcomeInContext !== false && <span> · {study.outcome}</span>}
-          {todo && <Todo className="ml-2">{todo[0]}</Todo>}
-        </p>
+    <aside aria-label="Project context" className="border-b border-brand-ink/10 bg-brand-cream">
+      <div className={`${SHELL} flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8`}>
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-4">
+          <Link
+            to={ROUTES.design}
+            className="link-draw shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-brand-wine hover:text-brand-ink"
+          >
+            Design
+          </Link>
+          <p className="font-mono text-[11px] uppercase leading-relaxed tracking-[0.14em] text-brand-ink/80">
+            <span aria-hidden="true" className="mr-4 hidden text-brand-ink/30 sm:inline">/</span>
+            {context}
+            {study.outcome && study.showOutcomeInContext !== false && <span> · {study.outcome}</span>}
+            {todo && <Todo className="ml-2">{todo[0]}</Todo>}
+          </p>
+        </div>
         {crossLink && (
-          <Link to={crossLink.to} className="shrink-0 font-body text-sm font-semibold text-[#401216] hover:text-[#BC7821]">
-            {crossLink.label} <span aria-hidden>→</span>
+          <Link
+            to={crossLink.to}
+            className="link-draw inline-flex min-h-[44px] shrink-0 items-center gap-1.5 font-body text-[14px] font-semibold text-brand-ink hover:text-brand-wine"
+          >
+            {crossLink.label} <ArrowRight size={15} aria-hidden className="link-arrow" />
           </Link>
         )}
       </div>

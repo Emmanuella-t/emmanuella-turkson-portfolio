@@ -214,8 +214,9 @@ export const CASE_STUDIES = {
     title: "Zoom Accessibility Redesign",
     to: ROUTES.caseStudies.zoom,
     context: "Concept redesign · Accessibility · Three-person team · November 2024 · UI/UX Designer",
-    strip: { role: "UI/UX Designer", project: "Accessibility redesign · Concept", outcome: null },
-    outcome: null, // [TODO: verified Zoom outcome, if any]
+    strip: { role: "UI/UX Designer", project: "Accessibility redesign · Concept", outcome: "Accessibility · Deaf and hard-of-hearing users" },
+    outcome: "Accessibility · Deaf and hard-of-hearing users", // confirmed by Emmanuella
+    showOutcomeInContext: false, // the context line already says "Accessibility"
   },
   rise: {
     id: "rise",
@@ -265,11 +266,13 @@ export const DESIGN_ORDER = [
 
 export const AWARDS = [
   {
-    group: "Competition wins",
+    group: "Competitions",
+    // `org` keys the organizer's logo (public/logos), shown only once approved.
     items: [
-      { label: "Winner, Synchrony Bank Pitch Competition 2026", to: ROUTES.caseStudies.rise },
-      { label: "Winner, Rewriting the Code Rewrite AI Summer Challenge 2026" },
-      { label: "1st Runner-Up, HBCUFI Innovation Pitch" },
+      { result: "Winner", name: "Synchrony Bank Pitch Competition 2026", org: "synchrony", to: ROUTES.caseStudies.rise, label: "Winner · Synchrony Bank Pitch Competition 2026" },
+      { result: "Winner", name: "Rewriting the Code Rewrite AI Summer Challenge 2026", org: "rewriting-the-code", label: "Winner · Rewriting the Code Rewrite AI Summer Challenge 2026" },
+      { result: "Winner", name: "HBCUFI Data for Good", org: "hbcufi", label: "Winner · HBCUFI Data for Good" },
+      { result: "1st Runner-Up", name: "HBCUFI Innovation Pitch", org: "hbcufi", label: "1st Runner-Up · HBCUFI Innovation Pitch" },
     ],
   },
   {
@@ -285,7 +288,11 @@ export const AWARDS = [
   },
   {
     group: "Affiliations",
-    items: [{ label: "Rewriting the Code" }, { label: "ColorStack" }, { label: "Girls Who Code" }],
+    items: [
+      { label: "Rewriting the Code", org: "rewriting-the-code" },
+      { label: "ColorStack", org: "colorstack" },
+      { label: "Girls Who Code", org: "girls-who-code" },
+    ],
   },
   {
     group: "Leadership",
@@ -315,11 +322,13 @@ export const SKILLS = {
 /* ------------------------------------------------------------------ */
 
 export const CERTIFICATES = [
-  { name: "Building RAG Agents with LLMs", issuer: "NVIDIA Deep Learning Institute", date: "Oct 2026", file: "nvidiapost.png" },
-  { name: "Generative AI Essentials: Using LLMs to Work with Data", issuer: "IBM SkillsBuild", date: "Oct 2026", file: "genAi.png" },
-  { name: "Build an AI Agent", issuer: "IBM SkillsBuild", date: "Jul 2026", file: "ibm ai agent.png" },
-  { name: "Arkansas Summer Research Institute - Certificate of Completion", issuer: "Arkansas NSF EPSCoR", date: "Jun 2023", file: "ASRI 2023 CERT Turkson.pdf.pdf" },
-  // Issuer left off until Emmanuella confirms it.
-  { name: "Introduction to Deep Learning in Python", issuer: null, date: "May 2024", file: "Deep Learning certificate.pdf" },
-  { name: "CI/CD for Machine Learning", issuer: null, date: "Apr 2024", file: "ML certificate.pdf" },
+  { name: "Building RAG Agents with LLMs", issuer: "NVIDIA Deep Learning Institute", date: "Oct 2026", file: "nvidiapost.png", slug: "nvidia-rag-agents", card: [640, 528], full: [802, 662] },
+  { name: "Generative AI Essentials: Using LLMs to Work with Data", issuer: "IBM SkillsBuild", date: "Oct 2026", file: "genAi.png", slug: "ibm-genai-essentials", card: [640, 501], full: [698, 546] },
+  { name: "Build an AI Agent", issuer: "IBM SkillsBuild", date: "Jul 2026", file: "ibm ai agent.png", slug: "ibm-build-ai-agent", card: [640, 489], full: [816, 624] },
+  { name: "Arkansas Summer Research Institute - Certificate of Completion", issuer: "Arkansas NSF EPSCoR", date: "Jun 2023", file: "ASRI 2023 CERT Turkson.pdf.pdf", slug: "asri-2023", card: [640, 495], full: [1600, 1236] },
+  // Issuer left off until Emmanuella confirms it (both certificates show the DataCamp name).
+  // Images: public/certificates/<slug>.webp and <slug>-card.webp, made from the files in
+  // .claude/docs/Supporting-documents.
+  { name: "Introduction to Deep Learning in Python", issuer: null, date: "May 2024", file: "Deep Learning certificate.pdf", slug: "deep-learning-python", card: [640, 369], full: [1600, 923] },
+  { name: "CI/CD for Machine Learning", issuer: null, date: "Apr 2024", file: "ML certificate.pdf", slug: "cicd-for-ml", card: [640, 369], full: [1600, 923] },
 ];

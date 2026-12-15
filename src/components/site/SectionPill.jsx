@@ -4,6 +4,7 @@ import { motion, MotionConfig } from "framer-motion";
 /*
  * Floating pill nav at the bottom of the homepage (brief, section 9).
  * - Appears once the hero is over, so it never sits on the hero's doors.
+ * - Hides while scrolling down and returns when scrolling up.
  * - Highlights the section in view (aria-current="location").
  * - Steps aside while the footer links are on screen, so it never covers them.
  * - Clears the phone's home indicator via the safe-area inset.
@@ -14,14 +15,25 @@ export default function SectionPill({ sections, showAfter, hideOver = "footer-li
 
   useEffect(() => {
     let raf = 0;
+    let lastY = window.scrollY;
+    let goingDown = false;
     const update = () => {
       raf = 0;
+      // Out of the way while reading down the page; back as soon as you scroll up.
+      const y = window.scrollY;
+      const delta = y - lastY;
+      // A jump (a pill or anchor link) is not reading direction: keep the pill as it was.
+      if (Math.abs(delta) > window.innerHeight * 0.8) lastY = y;
+      else if (Math.abs(delta) > 4) {
+        goingDown = delta > 0;
+        lastY = y;
+      }
       const vh = window.innerHeight;
       const start = document.getElementById(showAfter);
       const cover = document.getElementById(hideOver);
       const started = start ? start.getBoundingClientRect().top < vh * 0.6 : false;
       const overFooter = cover ? cover.getBoundingClientRect().top < vh - 8 : false;
-      setShown(started && !overFooter);
+      setShown(started && !overFooter && !goingDown);
 
       // The active section is the last one whose top has passed 40% of the screen.
       let current = null;

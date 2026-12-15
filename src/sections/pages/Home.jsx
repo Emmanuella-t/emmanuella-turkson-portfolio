@@ -1,52 +1,13 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 
 import Hero from "@/sections/Hero";
 import SectionPill from "@/components/site/SectionPill";
+import CaseStudyFeature from "@/components/site/CaseStudyFeature";
+import useSectionMotion from "@/components/site/useSectionMotion";
 import { SHELL, ResumeLinks } from "@/components/site/basics";
-import { Eyebrow, MetaStrip, SectionHeading, TextLink, Track } from "@/components/site/editorial";
+import { SectionHeading, TextLink, Track } from "@/components/site/editorial";
 import { AWARDS, DESIGN_ORDER, FEATURED_EXPERIENCE, ROUTES } from "@/data/site";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-/*
- * Homepage copy for each featured case study. Facts (titles, strips, outcomes)
- * come from site.js; only the headline styling and short description live here.
- * Each headline is set in capitals with one italic serif phrase (brief, section 9).
- */
-const FEATURE = {
-  zoom: {
-    headline: ["Zoom ", { i: "accessibility" }, " redesign"],
-    kicker: "Accessibility · Concept redesign",
-    description:
-      "A redesign of Zoom's accessibility experience for Deaf and hard-of-hearing users, centered on captions, sign-language support and meeting controls.",
-    image: { src: "/home/zoom.webp", w: 1024, h: 768 },
-  },
-  rise: {
-    headline: ["Rise ", { i: "by Synchrony" }],
-    kicker: "Fintech · Student credit",
-    description:
-      "A student credit-building experience that brings guidance to consequential financial decisions while keeping students in control.",
-    image: { src: "/home/rise.webp", w: 1600, h: 900 },
-  },
-  mededge: {
-    headline: ["Med", { i: "Edge" }],
-    kicker: "Pitch competition project · TMCF The Pitch · Healthcare AI",
-    description:
-      "An AI-assisted clinical workspace that helps clinicians review patient context, spot risk and evaluate guidance without losing control of care decisions.",
-    image: { src: "/home/mededge.webp", w: 1600, h: 900 },
-  },
-  "career-match": {
-    headline: ["Career ", { i: "Match" }],
-    kicker: "AI product · Personal project",
-    description:
-      "Explainable resume-to-job matching that moves beyond keyword overlap toward semantic understanding, with honest evaluation and failure analysis.",
-    image: { src: "/home/career-match.webp", w: 1448, h: 1086 },
-  },
-};
 
 const PILL_SECTIONS = [
   { id: "selected-work", label: "Work" },
@@ -56,70 +17,6 @@ const PILL_SECTIONS = [
 ];
 
 const anchorStyle = { scrollMarginTop: "var(--site-header-height)" };
-
-function Headline({ parts }) {
-  return parts.map((p, i) =>
-    typeof p === "string" ? (
-      <React.Fragment key={i}>{p}</React.Fragment>
-    ) : (
-      <em key={i} className="font-medium italic">
-        {p.i}
-      </em>
-    ),
-  );
-}
-
-function CaseStudyFeature({ study, index }) {
-  const f = FEATURE[study.id];
-  const flip = index % 2 === 1;
-  return (
-    <article data-feature className="grid items-center gap-8 md:gap-10 lg:grid-cols-12 lg:gap-14">
-      {/* The picture repeats the title link, so it is skipped by keyboard and screen readers. */}
-      <Link
-        to={study.to}
-        tabIndex={-1}
-        aria-hidden="true"
-        className={`feature-frame group block overflow-hidden rounded-[6px] bg-brand-ink/5 lg:col-span-7 ${flip ? "lg:order-2" : ""}`}
-      >
-        <img
-          data-feature-img
-          src={f.image.src}
-          width={f.image.w}
-          height={f.image.h}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="feature-img block h-auto w-full"
-        />
-      </Link>
-
-      <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
-        <Eyebrow>{f.kicker}</Eyebrow>
-        <h3 className="mt-4 font-display text-[clamp(2.4rem,4.6vw,4.25rem)] font-semibold uppercase leading-[0.92] tracking-[-0.01em]">
-          <span data-mask className="block overflow-hidden pb-[0.08em]">
-            <span data-mask-inner className="block">
-              <Link to={study.to} className="feature-title">
-                <Headline parts={f.headline} />
-              </Link>
-            </span>
-          </span>
-        </h3>
-        <p className="mt-5 max-w-[34rem] font-body text-[16px] leading-relaxed text-brand-ink/80">{f.description}</p>
-        <MetaStrip
-          className="mt-7"
-          items={[
-            { label: "Role", value: study.strip.role },
-            { label: "Project", value: study.strip.project },
-            { label: "Outcome", value: study.strip.outcome },
-          ]}
-        />
-        <TextLink to={study.to} className="mt-7 min-h-[44px]">
-          Read the case study<span className="sr-only">: {study.title}</span>
-        </TextLink>
-      </div>
-    </article>
-  );
-}
 
 function ExperienceRow({ item }) {
   return (
@@ -164,7 +61,17 @@ function Awards() {
         </h3>
         <ul className="mt-4 border-t border-brand-vellum/15">
           {wins.items.map((a) => (
-            <li key={a.label} className="border-b border-brand-vellum/15 py-5 md:py-6">
+            <li
+              key={a.label}
+              className="grid gap-x-8 gap-y-1 border-b border-brand-vellum/15 py-5 md:grid-cols-[9rem_minmax(0,1fr)] md:items-baseline md:py-6"
+            >
+              <p
+                className={`font-mono text-[11px] font-medium uppercase tracking-[0.18em] ${
+                  a.result === "Winner" ? "text-brand-goldlit" : "text-brand-vellum/70"
+                }`}
+              >
+                {a.result}
+              </p>
               <span data-mask className="block overflow-hidden pb-[0.1em]">
                 <span
                   data-mask-inner
@@ -172,11 +79,11 @@ function Awards() {
                 >
                   {a.to ? (
                     <Link to={a.to} className="link-draw transition-colors duration-200 hover:text-brand-goldlit">
-                      {a.label}
+                      {a.name}
                       <span className="sr-only"> (Rise by Synchrony case study)</span>
                     </Link>
                   ) : (
-                    a.label
+                    a.name
                   )}
                 </span>
               </span>
@@ -208,70 +115,7 @@ function Awards() {
 export default function Home() {
   const scope = useRef(null);
 
-  // Section motion (brief, section 10). Content is visible in the HTML; hidden
-  // starting states are set here only, and only when motion is allowed.
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(
-        { motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width: 1024px)" },
-        ({ conditions }) => {
-          if (!conditions.motion) return;
-
-          // Headlines rise through a mask, once.
-          gsap.utils.toArray("[data-mask-inner]").forEach((el) => {
-            gsap.from(el, {
-              yPercent: 105,
-              duration: 0.9,
-              ease: "power3.out",
-              scrollTrigger: { trigger: el.parentElement, start: "top 88%", once: true },
-            });
-          });
-
-          // Case study pictures enter through a clipping reveal, then drift slower than the text.
-          gsap.utils.toArray("[data-feature]").forEach((article) => {
-            const frame = article.querySelector(".feature-frame");
-            const img = article.querySelector("[data-feature-img]");
-            gsap.from(frame, {
-              clipPath: "inset(18% 0% 18% 0%)",
-              duration: 1.1,
-              ease: "power3.inOut",
-              scrollTrigger: { trigger: frame, start: "top 85%", once: true },
-            });
-            if (conditions.desktop) {
-              gsap.fromTo(
-                img,
-                { yPercent: -4, scale: 1.1 },
-                {
-                  yPercent: 4,
-                  scale: 1.1,
-                  ease: "none",
-                  scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true },
-                },
-              );
-            }
-          });
-
-          // Experience rows stagger in.
-          ScrollTrigger.batch("[data-row]", {
-            start: "top 88%",
-            once: true,
-            onEnter: (rows) =>
-              gsap.from(rows, { autoAlpha: 0, y: 24, duration: 0.7, ease: "power2.out", stagger: 0.1 }),
-          });
-
-          // Smaller award groups follow the headline reveal.
-          ScrollTrigger.batch("[data-award-group]", {
-            start: "top 90%",
-            once: true,
-            onEnter: (groups) =>
-              gsap.from(groups, { autoAlpha: 0, y: 18, duration: 0.6, ease: "power2.out", stagger: 0.08 }),
-          });
-        },
-      );
-    },
-    { scope },
-  );
+  useSectionMotion(scope);
 
   return (
     <div ref={scope} className="bg-brand-cream font-body text-brand-ink">
