@@ -761,3 +761,74 @@ button:focus-visible {
     z-index: 30;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Homepage sections (Phase 3)                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Case study title: the whole headline is the link; underline drawn on hover. */
+  .feature-title {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 2px;
+    background-position: 0 92%;
+    background-repeat: no-repeat;
+    transition: background-size 0.45s var(--ease-out), color 0.2s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .feature-title:hover { background-size: 100% 2px; }
+    [data-feature]:has(.feature-frame:hover) .feature-title { background-size: 100% 2px; }
+    .feature-frame .feature-img { transition: transform 0.7s var(--ease-out); }
+  }
+  .feature-title:focus-visible { background-size: 100% 2px; }
+
+  /* Floating section pill. */
+  .section-pill {
+    position: fixed;
+    left: 50%;
+    bottom: calc(1rem + var(--safe-bottom));
+    z-index: 40;
+    transform: translate(-50%, 14px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s var(--ease-out), transform 0.35s var(--ease-out);
+  }
+  .section-pill.is-shown {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Footer marquee. Two identical halves; the track moves by one half. */
+  .marquee {
+    padding-block: 0.06em;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    font-size: clamp(3.5rem, 10vw, 9.5rem);
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    animation: marquee-move 38s linear infinite;
+  }
+  .marquee-track.is-paused { animation-play-state: paused; }
+  .marquee-half { display: flex; }
+  .marquee-phrase { display: inline-flex; align-items: baseline; }
+  .marquee-phrase > .font-mono { font-size: 0.72em; }
+  .marquee-dot {
+    padding-inline: 0.35em;
+    color: rgb(255 237 173 / 0.35);
+    font-family: var(--font-display, "Cormorant Garamond"), serif;
+  }
+  @keyframes marquee-move {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-pill,
+  .section-pill.is-shown { transition: opacity 0.2s linear; transform: translate(-50%, 0); }
+  .marquee-track { animation: none; }
+  .marquee-toggle { display: none; }
+  .feature-title { transition: none; }
+}

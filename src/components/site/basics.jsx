@@ -25,7 +25,7 @@ export function ResumeLinks({ which = "swe", tone = "light", className = "" }) {
   const text =
     tone === "dark" ? "text-brand-vellum hover:text-brand-goldlit" : "text-brand-ink hover:text-brand-wine";
   return (
-    <span className={`inline-flex flex-wrap items-center gap-x-6 gap-y-2 ${className}`}>
+    <span className={`inline-flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6 ${className}`}>
       <a
         href={r.href}
         target="_blank"

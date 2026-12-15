@@ -241,7 +241,7 @@ export default function Hero() {
             <div className="relative z-10 grid grid-cols-1 lg:mt-auto items-end gap-x-10 lg:grid-cols-12">
               <div
                 data-portrait
-                className="order-1 -mt-[7vw] flex justify-center lg:order-2 lg:col-span-7 lg:mt-0 lg:justify-end"
+                className="order-1 mt-[2.8vw] flex justify-center lg:order-2 lg:col-span-7 lg:mt-0 lg:justify-end"
               >
                 <img
                   data-portrait-img

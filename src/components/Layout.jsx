@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Github, Linkedin, Mail, Menu, X } from "lucide-react";
-import { NAV, RESUMES, ROUTES } from "@/data/site";
+import { Menu, X } from "lucide-react";
+import { NAV, ROUTES } from "@/data/site";
+import SiteFooter from "@/components/site/SiteFooter";
 
 /** Parse a CSS color string ("rgb(...)" / "rgba(...)") into channels. */
 function parseColor(str) {
@@ -248,70 +249,7 @@ export default function Layout({ children }) {
         {children}
       </main>
 
-      <footer className="border-t border-[#3A1A10] bg-[#140806] py-12 text-[#FFEDAD]/70">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
-          <div>
-            {/* Footer sits on a dark background → white logo variant. */}
-            <img
-              src="/logo-white.png"
-              alt="Emmanuella Turkson"
-              className="mb-4 h-11 w-auto"
-            />
-            <p className="font-display text-xl font-semibold text-[#FFEDAD]">
-              Emmanuella Turkson
-            </p>
-            <a
-              href="mailto:imturkson@gmail.com"
-              className="mt-2 block font-body text-sm transition-colors hover:text-[#E0A13A]"
-            >
-              imturkson@gmail.com
-            </a>
-            <p className="mt-6 font-body text-xs text-[#FFEDAD]/40">
-              © 2026 Emmanuella Turkson
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5">
-            <a
-              href="https://www.linkedin.com/in/emmanuella-turkson"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-[#E0A13A]"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={18} />
-            </a>
-            <a
-              href="https://github.com/Emmanuella-t"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-[#E0A13A]"
-              aria-label="GitHub"
-            >
-              <Github size={18} />
-            </a>
-            <a
-              href="mailto:imturkson@gmail.com"
-              className="transition-colors hover:text-[#E0A13A]"
-              aria-label="Email"
-            >
-              <Mail size={18} />
-            </a>
-            {[RESUMES.swe, RESUMES.ux].map((r) => (
-              <a
-                key={r.href}
-                href={r.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-body text-xs font-medium uppercase tracking-[0.14em] transition-colors hover:text-[#E0A13A]"
-              >
-                {r.shortLabel}
-                <span className="sr-only"> (PDF, opens in a new tab)</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
