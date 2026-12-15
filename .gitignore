@@ -62,3 +62,8 @@ Desktop.ini
 
 # Claude Code local config and skills
 .claude/
+
+# Private source documents (resumes, certificates) - never commit
+**/docs/SWE_resume/
+**/docs/ux-resume/
+**/docs/Supporting-documents/
