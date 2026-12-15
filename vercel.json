@@ -1,5 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/home", "destination": "/", "statusCode": 301 },
+    { "source": "/work", "destination": "/design", "statusCode": 301 },
+    { "source": "/mededge", "destination": "/case-studies/mededge", "statusCode": 301 },
+    { "source": "/MEDEdge", "destination": "/case-studies/mededge", "statusCode": 301 },
+    { "source": "/zoomredesign", "destination": "/case-studies/zoom-redesign", "statusCode": 301 },
+    { "source": "/ZoomRedesign", "destination": "/case-studies/zoom-redesign", "statusCode": 301 },
+    { "source": "/careermatch", "destination": "/case-studies/career-match", "statusCode": 301 },
+    { "source": "/CareerMatch", "destination": "/case-studies/career-match", "statusCode": 301 },
+    { "source": "/mindmate", "destination": "/design", "statusCode": 301 },
+    { "source": "/swap", "destination": "/case-studies/rise-by-synchrony", "statusCode": 301 },
+    { "source": "/SWAP", "destination": "/case-studies/rise-by-synchrony", "statusCode": 301 }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

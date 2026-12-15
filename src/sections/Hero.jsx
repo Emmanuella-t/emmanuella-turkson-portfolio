@@ -5,8 +5,7 @@ import { Download } from "lucide-react";
 import heroPortrait from "../assets/images/hero-portrait.png";
 
 const EASE = [0.22, 1, 0.36, 1];
-const RESUME_URL =
-  "https://drive.google.com/file/d/14dn2VkynSd9wh2UevfpwyZAGx5UFN3jI/view?usp=sharing";
+import { RESUMES } from "@/data/site";
 
 /**
  * Editorial hero — dark chocolate, oversized name, transparent portrait.
@@ -87,13 +86,14 @@ export default function Hero() {
                 View Selected Work
               </button>
               <a
-                href={RESUME_URL}
+                href={RESUMES.swe.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#BC7821]/70 px-7 font-body text-sm font-semibold text-[#FFEDAD] transition-colors hover:border-[#E0A13A] hover:text-[#E0A13A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0A13A]"
               >
-                View Résumé
+                SWE Résumé
                 <Download size={16} aria-hidden />
+                <span className="sr-only">(PDF, opens in a new tab)</span>
               </a>
             </motion.div>
           </div>

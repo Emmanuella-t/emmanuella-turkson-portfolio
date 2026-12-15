@@ -179,6 +179,9 @@ export default function RiseCaseStudy() {
             <p className="mt-6 font-mono text-xs uppercase tracking-[0.18em]" style={{ color: R.mute }}>
               Rise by Synchrony
             </p>
+            <p className="mt-4 inline-block rounded-full bg-[#FFC500] px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14181F]">
+              Winner · 2026 Synchrony Bank Pitch Competition
+            </p>
             <h1 className="mt-4 font-display text-[clamp(2.6rem,6vw,4.6rem)] font-semibold leading-[0.98] tracking-tight">
               Building credit confidence before costly mistakes happen.
             </h1>
@@ -199,9 +202,9 @@ export default function RiseCaseStudy() {
         <Shell className="grid gap-8 border-t border-[#E6E0D8] py-10 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Role", "Product Designer / UX Designer"],
+            ["Project", "Student credit-building experience · Synchrony Bank Pitch Competition"],
+            ["Outcome", "1st place, 2026 Synchrony Bank Pitch Competition"],
             ["Focus", "UX strategy, interaction design, AI experience design, visual design, prototyping"],
-            ["Product", "Student credit-building experience"],
-            ["Organization", "Synchrony"],
           ].map(([label, value]) => (
             <div key={label}>
               <dt className="font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: R.mute }}>
@@ -220,7 +223,7 @@ export default function RiseCaseStudy() {
             <figure className="m-0 mx-auto w-full max-w-[22rem] sm:max-w-[26rem] lg:mx-0 lg:max-w-none">
               <img
                 src={`${ASSETS}/02_student_problem/new_problem_image.png`}
-                alt="Student weighing a credit decision — phone, card, and the choices that follow"
+                alt="Student weighing a credit decision - phone, card, and the choices that follow"
                 width={1122}
                 height={1402}
                 loading="lazy"
@@ -230,7 +233,7 @@ export default function RiseCaseStudy() {
             </figure>
           </Reveal>
           <Reveal className="order-1 lg:order-2 lg:col-span-7 lg:pl-2 xl:pl-4 lg:self-center">
-            <Eyebrow>02 — The Problem</Eyebrow>
+            <Eyebrow>02 - The Problem</Eyebrow>
             <h2 className="mt-5 max-w-xl font-display text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[1.02]">
               The most important credit lesson may arrive a few seconds too late.
             </h2>
@@ -245,7 +248,7 @@ export default function RiseCaseStudy() {
       <section className="bg-white py-20 sm:py-28">
         <Shell className="grid items-center gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <Eyebrow>03 — The gap</Eyebrow>
+            <Eyebrow>03 - The gap</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.6rem)] font-semibold leading-[1.05]">
               Knowing the rule is not the same as recognizing the moment.
             </h2>
@@ -273,7 +276,7 @@ export default function RiseCaseStudy() {
       <section className="relative overflow-hidden py-24 sm:py-32" style={{ backgroundColor: R.charcoal, color: R.paper }}>
         <Shell className="relative grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-8">
-            <Eyebrow light>04 — The opportunity</Eyebrow>
+            <Eyebrow light>04 - The opportunity</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.3rem,5.2vw,4.4rem)] font-semibold leading-[1.02]">
               What if credit education appeared at the exact moment it became useful?
             </h2>
@@ -304,7 +307,7 @@ export default function RiseCaseStudy() {
       <section className="bg-white py-20 sm:py-28">
         <Shell className="max-w-3xl">
           <Reveal>
-            <Eyebrow>05 — Meet Maya</Eyebrow>
+            <Eyebrow>05 - Meet Maya</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.2rem,4.6vw,3.8rem)] font-semibold leading-[1.05]">
               A student still in the decision, not a statistic after it.
             </h2>
@@ -330,7 +333,7 @@ export default function RiseCaseStudy() {
       <section className="py-20 sm:py-28">
         <Shell>
           <Reveal>
-            <Eyebrow>06 — Product reveal</Eyebrow>
+            <Eyebrow>06 - Product reveal</Eyebrow>
             <h2 className="mt-5 max-w-3xl font-display text-[clamp(2.2rem,4.8vw,4rem)] font-semibold leading-[1.02]">
               One ecosystem. Different kinds of support.
             </h2>
@@ -385,7 +388,7 @@ export default function RiseCaseStudy() {
       <section className="bg-white py-20 sm:py-28">
         <Shell className="grid items-center gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <Eyebrow>07 — Foundation Card</Eyebrow>
+            <Eyebrow>07 - Foundation Card</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.6rem)] font-semibold leading-[1.05]">
               A starting point designed to grow with the student.
             </h2>
@@ -426,7 +429,7 @@ export default function RiseCaseStudy() {
       <section className="relative py-20 sm:py-28" style={{ backgroundColor: R.charcoal, color: R.paper }}>
         <Shell className="grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <Eyebrow light>08 — AI before the damage</Eyebrow>
+            <Eyebrow light>08 - AI before the damage</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.6rem)] font-semibold leading-[1.05]">
               Guidance before the decision. Control after the explanation.
             </h2>
@@ -479,7 +482,7 @@ export default function RiseCaseStudy() {
       <section className="py-20 sm:py-28">
         <Shell>
           <Reveal className="max-w-3xl">
-            <Eyebrow>09 — Making progress visible</Eyebrow>
+            <Eyebrow>09 - Making progress visible</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.6vw,3.8rem)] font-semibold leading-[1.04]">
               Make delayed consequences easier to understand.
             </h2>
@@ -530,7 +533,7 @@ export default function RiseCaseStudy() {
       <section className="bg-white py-20 sm:py-28">
         <Shell className="grid items-center gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <Eyebrow>10 — Resource Stack</Eyebrow>
+            <Eyebrow>10 - Resource Stack</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.6rem)] font-semibold leading-[1.05]">
               Sometimes the problem is not the student's behavior.
             </h2>
@@ -571,12 +574,12 @@ export default function RiseCaseStudy() {
       <section className="bg-white py-20 sm:py-28">
         <Shell>
           <Reveal className="max-w-3xl">
-            <Eyebrow>11 — User journey</Eyebrow>
+            <Eyebrow>11 - User journey</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.6rem)] font-semibold leading-[1.05]">
               Understanding where support matters most.
             </h2>
             <p className="mt-6 text-base leading-relaxed" style={{ color: R.mute }}>
-              The designed student journey maps where support has to show up — not a research deliverable and not a row of screenshots.
+              The designed student journey maps where support has to show up - not a research deliverable and not a row of screenshots.
             </p>
           </Reveal>
           <div className="mt-12 min-w-0">
@@ -589,14 +592,14 @@ export default function RiseCaseStudy() {
       <section className="py-24 sm:py-32" style={{ backgroundColor: "#EDE8DF" }}>
         <Shell className="grid items-end gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-7">
-            <Eyebrow>12 — User flows</Eyebrow>
+            <Eyebrow>12 - User flows</Eyebrow>
             <h2 className="mt-6 font-display text-[clamp(2.4rem,5.2vw,4.35rem)] font-semibold leading-[1.02] tracking-tight">
               Designing the moments where guidance and control meet.
             </h2>
           </Reveal>
           <Reveal className="lg:col-span-5 lg:pb-1" delay={0.06}>
             <p className="max-w-md text-base leading-relaxed sm:text-lg" style={{ color: R.mute }}>
-              These six diagrams are the interaction logic — start and end states, screens, student actions, decisions, branches, system responses, exits, and recovery — with control left with the student at every consequential step.
+              These six diagrams are the interaction logic - start and end states, screens, student actions, decisions, branches, system responses, exits, and recovery - with control left with the student at every consequential step.
             </p>
           </Reveal>
         </Shell>
@@ -609,14 +612,14 @@ export default function RiseCaseStudy() {
       <section className="bg-white py-20 sm:py-28">
         <Shell className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <Eyebrow>13 — Low-fidelity wireframes</Eyebrow>
+            <Eyebrow>13 - Low-fidelity wireframes</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.2vw,3.4rem)] font-semibold leading-[1.05]">
               Testing the structure before polishing the interface.
             </h2>
           </Reveal>
           <Reveal className="lg:col-span-7" delay={0.05}>
             <p className="text-base leading-relaxed" style={{ color: R.mute }}>
-              The low-fidelity work is structural exploration, not a preview of the finished interface. Thirteen hand-drawn screens, grouped into four flows, were used to test where things live, what stays largest, when guidance appears, how progress is shown, and how Maya keeps control — before visual polish.
+              The low-fidelity work is structural exploration, not a preview of the finished interface. Thirteen hand-drawn screens, grouped into four flows, were used to test where things live, what stays largest, when guidance appears, how progress is shown, and how Maya keeps control - before visual polish.
             </p>
             <ul className="mt-8 space-y-5">
               {[
@@ -644,7 +647,7 @@ export default function RiseCaseStudy() {
       <section className="py-20 sm:py-28" style={{ backgroundColor: "#F7F3EA" }}>
         <Shell>
           <Reveal className="max-w-2xl">
-            <Eyebrow>14 — High-fidelity design</Eyebrow>
+            <Eyebrow>14 - High-fidelity design</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.6rem)] font-semibold leading-[1.05]">
               High-Fidelity Design
             </h2>
@@ -662,12 +665,12 @@ export default function RiseCaseStudy() {
       <section className="bg-white py-20 sm:py-28">
         <Shell>
           <Reveal className="max-w-3xl">
-            <Eyebrow>15 — Core student experience</Eyebrow>
+            <Eyebrow>15 - Core student experience</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.6rem)] font-semibold leading-[1.05]">
               From guidance to action to visible progress.
             </h2>
             <p className="mt-6 font-body text-base leading-relaxed" style={{ color: R.mute }}>
-              Foundation, then the dashboard, then guidance, then the student’s choice, then progress, then support. One sequence — not six equal frames.
+              Foundation, then the dashboard, then guidance, then the student’s choice, then progress, then support. One sequence - not six equal frames.
             </p>
           </Reveal>
         </Shell>
@@ -689,7 +692,7 @@ export default function RiseCaseStudy() {
       <section className="py-20 sm:py-28" style={{ backgroundColor: R.charcoal, color: R.paper }}>
         <Shell>
           <Reveal className="max-w-3xl">
-            <Eyebrow light>16 — Product demo</Eyebrow>
+            <Eyebrow light>16 - Product demo</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.6vw,3.8rem)] font-semibold leading-[1.05]">
               Seeing Rise in motion
             </h2>
@@ -724,7 +727,7 @@ export default function RiseCaseStudy() {
       <section className="py-20 sm:py-28">
         <Shell className="grid items-center gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
-            <Eyebrow>18 — Why it works for Synchrony</Eyebrow>
+            <Eyebrow>18 - Why it works for Synchrony</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.2vw,3.4rem)] font-semibold leading-[1.05]">
               A relationship that starts with usefulness, not a claim of results.
             </h2>
@@ -734,7 +737,7 @@ export default function RiseCaseStudy() {
                 "Structured credit education attached to decisions, not only to onboarding.",
                 "Graduated engagement that can evolve with the student’s stage.",
                 "Product familiarity before a later, more consequential relationship.",
-                "Trust built by useful support and visible control — not by taking the choice away.",
+                "Trust built by useful support and visible control - not by taking the choice away.",
               ].map((item) => (
                 <li key={item} className="border-t pt-4" style={{ borderColor: R.line }}>
                   {item}
@@ -762,7 +765,7 @@ export default function RiseCaseStudy() {
       <section className="py-20 sm:py-28" style={{ backgroundColor: "#F7F3EA" }}>
         <Shell>
           <Reveal className="max-w-3xl">
-            <Eyebrow>19 — Pitch outcome and my contribution</Eyebrow>
+            <Eyebrow>19 - Pitch outcome and my contribution</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.05]">
               Pitch Outcome + My Contribution
             </h2>
@@ -862,7 +865,7 @@ export default function RiseCaseStudy() {
       <section className="py-20 sm:py-28">
         <Shell>
           <Reveal className="max-w-3xl">
-            <Eyebrow>20 — What I would validate next</Eyebrow>
+            <Eyebrow>20 - What I would validate next</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.05]">
               What I would test before moving the concept forward.
             </h2>
@@ -907,7 +910,7 @@ export default function RiseCaseStudy() {
         </div>
         <Shell className="max-w-3xl py-20 sm:py-28">
           <Reveal>
-            <Eyebrow light>21 — Reflection</Eyebrow>
+            <Eyebrow light>21 - Reflection</Eyebrow>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.6vw,3.8rem)] font-semibold leading-[1.05]">
               The strongest intervention is not always the one that prevents an action.
             </h2>

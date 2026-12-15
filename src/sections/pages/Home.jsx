@@ -8,15 +8,15 @@ import Hero from "@/sections/Hero";
 import CapabilityMarquee from "@/sections/CapabilityMarquee";
 
 const EASE = [0.22, 1, 0.36, 1];
-const RESUME_URL =
-  "https://drive.google.com/file/d/14dn2VkynSd9wh2UevfpwyZAGx5UFN3jI/view?usp=sharing";
+import { FEATURED_EXPERIENCE } from "@/data/site";
+import { ResumeLinks } from "@/components/site/basics";
 const SHELL = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
 
 const projects = [
   {
     number: "01",
     title: "MedEdge",
-    category: "Product Design · Healthcare",
+    category: "Concept project · Healthcare AI",
     description:
       "An AI-assisted clinical workspace that helps clinicians review patient context, spot risk, and evaluate guidance without losing control of care decisions.",
     impacts: [
@@ -48,6 +48,7 @@ const projects = [
     description:
       "A student credit-building experience that brings guidance to consequential financial decisions while keeping students in control.",
     impacts: [
+      "Won first place at the 2026 Synchrony Bank Pitch Competition",
       "Moved credit guidance to the moment before a costly decision",
       "Kept the student able to review, dismiss, or continue",
       "Connected graduated access, visible progress, and support in one experience",
@@ -61,7 +62,7 @@ const projects = [
     title: "Career Match",
     category: "AI / Product · Matching Systems",
     description:
-      "Explainable resume-to-job matching that moves beyond keyword overlap toward semantic understanding — with honest evaluation and failure analysis.",
+      "Explainable resume-to-job matching that moves beyond keyword overlap toward semantic understanding - with honest evaluation and failure analysis.",
     impacts: [
       "Built TF-IDF, MiniLM, and hybrid matchers with inspectable outputs",
       "Measured ranking quality on a labeled development benchmark",
@@ -99,26 +100,12 @@ const capabilities = [
   },
 ];
 
-const experience = [
-  {
-    company: "Dell Technologies",
-    role: "Software Engineering Intern",
-    year: "2025",
-    impact: "AI-powered CLI log analysis, model evaluation, and LLM testing.",
-  },
-  {
-    company: "Lawrence Berkeley National Laboratory",
-    role: "Data Science Research Intern",
-    year: "2024",
-    impact: "ML models for catalyst selectivity using transfer learning and cheminformatics.",
-  },
-  {
-    company: "Consumer Financial Protection Bureau",
-    role: "Research Fellow / UX Fellow",
-    year: "2024",
-    impact: "Designed CreditBoost and conducted research for financial wellness flows.",
-  },
-];
+const experience = FEATURED_EXPERIENCE.map((e) => ({
+  company: e.company,
+  role: e.role,
+  year: e.dates,
+  impact: e.summary,
+}));
 
 function Reveal({
   children,
@@ -259,7 +246,7 @@ export default function Home() {
             </h2>
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-[#401216]/75 sm:text-lg">
               Emmanuella brings together software engineering, ML/AI, research,
-              and product design — building work that is rigorous in craft and
+              and product design - building work that is rigorous in craft and
               generous in who it serves.
             </p>
           </Reveal>
@@ -381,16 +368,9 @@ export default function Home() {
             ))}
           </ul>
 
-          <Reveal className="mt-10">
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-body text-sm font-semibold text-[#63333A] transition-colors hover:text-[#BC7821]"
-            >
-              View résumé
-              <ArrowUpRight size={16} aria-hidden />
-            </a>
+          <Reveal className="mt-10 flex flex-col gap-4">
+            <ResumeLinks which="swe" />
+            <ResumeLinks which="ux" />
           </Reveal>
         </div>
       </section>

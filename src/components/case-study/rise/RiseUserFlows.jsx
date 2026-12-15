@@ -26,13 +26,13 @@ const LEGEND = {
     src: asset(`${NESTED}/Rise User Flows/User Flows/User Flows/Notation Legend.png`),
     width: 4408,
     height: 180,
-    alt: "Flow notation — start and end, product screen, student action, decision, system response, disclosure, external process, and error or recovery",
+    alt: "Flow notation - start and end, product screen, student action, decision, system response, disclosure, external process, and error or recovery",
   },
   path: {
     src: asset(`${NESTED}/Rise User Flows/User Flows/User Flows/Path Legend.png`),
     width: 4192,
     height: 112,
-    alt: "Path legend — yellow primary success path, charcoal standard flow, red dashed error or recovery",
+    alt: "Path legend - yellow primary success path, charcoal standard flow, red dashed error or recovery",
   },
 };
 
@@ -47,7 +47,7 @@ const FLOWS = [
       src: asset(`${NESTED}/Flow 01 — Enrollment and Foundation Card Setup.png`),
       width: 4416,
       height: 3112,
-      title: "Flow 01 — Enrollment and Foundation Card Setup",
+      title: "Flow 01 - Enrollment and Foundation Card Setup",
     },
   },
   {
@@ -60,7 +60,7 @@ const FLOWS = [
       src: asset(`${NESTED}/Flow 02 — AI Intervention Before a Harmful Purchase.png`),
       width: 4416,
       height: 3860,
-      title: "Flow 02 — AI Intervention Before a Harmful Purchase",
+      title: "Flow 02 - AI Intervention Before a Harmful Purchase",
     },
   },
   {
@@ -73,7 +73,7 @@ const FLOWS = [
       src: asset(`${NESTED}/Flow 03 — Credit Health and Payment Progress.png`),
       width: 4416,
       height: 3140,
-      title: "Flow 03 — Credit Health and Payment Progress",
+      title: "Flow 03 - Credit Health and Payment Progress",
     },
   },
   {
@@ -86,7 +86,7 @@ const FLOWS = [
       src: asset(`${NESTED}/Flow 04 — Rise Points.png`),
       width: 4416,
       height: 2740,
-      title: "Flow 04 — Rise Points",
+      title: "Flow 04 - Rise Points",
     },
   },
   {
@@ -99,7 +99,7 @@ const FLOWS = [
       src: asset(`${NESTED}/Flow 05 — Resource Stack.png`),
       width: 4416,
       height: 3620,
-      title: "Flow 05 — Resource Stack",
+      title: "Flow 05 - Resource Stack",
     },
   },
   {

@@ -141,7 +141,7 @@ export default function MedEdgeUserFlows() {
       >
         <img
           src={FLOWS_SVG.src}
-          alt="MedEdge user flows — clinical review, medication safety, and AI recommendation review"
+          alt="MedEdge user flows - clinical review, medication safety, and AI recommendation review"
           width={FLOWS_SVG.width}
           height={FLOWS_SVG.height}
           loading="eager"

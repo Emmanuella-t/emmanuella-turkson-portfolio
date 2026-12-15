@@ -2,7 +2,7 @@
 
 export default {
   id: "career-match",
-  slug: "CareerMatch",
+  slug: "/case-studies/career-match",
   name: "CAREER MATCH",
   shortName: "Career Match",
   category: "AI / Product · Matching Systems",
@@ -10,7 +10,7 @@ export default {
     "What if job matching understood experience, not just keywords?",
   heroImage: {
     src: "/case-studies/career_match_case_study/career-match-case-study-thumbnail.png",
-    alt: "Career Match — explainable resume-to-job matching",
+    alt: "Career Match - explainable resume-to-job matching",
   },
   overview: {
     product: "Career Match",

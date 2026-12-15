@@ -1,6 +1,6 @@
 export default {
   id: 'mededge',
-  slug: 'MEDEdge',
+  slug: '/case-studies/mededge',
   name: 'MEDEDGE',
   shortName: 'MEDEdge',
   category: 'Healthcare Technology',
@@ -75,7 +75,7 @@ export default {
   role: {
     layout: 'editorial',
     intro:
-      'As the Product Designer, I led the research, product structure, and interface design for MedEdge — translating clinical needs into a clear, testable product experience.',
+      'As the Product Designer, I led the research, product structure, and interface design for MedEdge - translating clinical needs into a clear, testable product experience.',
     groups: [
       {
         title: 'Research & Strategy',
@@ -195,13 +195,13 @@ export default {
   users: {
     layout: 'editorial',
     summary:
-      'Three representative clinician personas synthesized from research and workflow patterns across emergency, ICU, and specialty care — not verified profiles of real individuals.',
+      'Three proto-personas synthesized from research and workflow patterns across emergency, ICU, and specialty care. They are not real participants.',
     personas: [
       {
         name: 'Dr. Sarah Mitchell',
         role: 'Emergency Room Physician',
         quote:
-          'I need the critical details immediately—without searching through several records.',
+          'I need the critical details immediately - without searching through several records.',
         workflow: 'Fast-paced Emergency Department',
         workflowIcon: 'activity',
         image: {
@@ -343,12 +343,12 @@ export default {
   journey: {
     layout: 'editorial',
     explanation:
-      'Mapped how clinicians move from patient intake through risk review and recommendation handling — highlighting where fragmented records and buried alerts interrupt safer, faster decisions.',
+      'Mapped how clinicians move from patient intake through risk review and recommendation handling - highlighting where fragmented records and buried alerts interrupt safer, faster decisions.',
   },
   flows: {
     layout: 'editorial',
     explanation:
-      'Simplified the primary clinician path so urgent risks and AI-assisted suggestions stay visible alongside patient context — without adding extra steps to the care decision.',
+      'Simplified the primary clinician path so urgent risks and AI-assisted suggestions stay visible alongside patient context - without adding extra steps to the care decision.',
   },
   wireframes: {
     layout: 'editorial',
@@ -462,30 +462,33 @@ export default {
   ],
   solution: {
     summary: [
-      'An intelligent clinical decision-support system that reduces errors, streamlines workflows, and supports safer healthcare decisions.',
-      'MEDEdge demonstrates how thoughtful UX design can directly impact patient safety and clinical outcomes. By reducing cognitive load, streamlining decision-making, and providing intelligent error prevention, the platform empowers healthcare professionals to deliver better care.',
-      'This project reinforced that in healthcare design, every pixel matters. Clear visual hierarchy, intuitive interactions, and intelligent information architecture aren\'t just nice-to-haves—they\'re essential tools for saving lives.',
+      'A concept for a clinical decision-support system designed to reduce errors, streamline workflows, and support safer healthcare decisions.',
+      'MEDEdge explores how thoughtful UX design could support patient safety and clinical outcomes. By reducing cognitive load, streamlining decision-making, and adding error prevention, the concept aims to help healthcare professionals deliver better care.',
+      'This project reinforced that in healthcare design, every pixel matters. Clear visual hierarchy, intuitive interactions, and intelligent information architecture aren\'t just nice-to-haves - they\'re essential tools for saving lives.',
     ],
   },
   impact: {
+    title: 'Projected outcomes',
+    eyebrow: 'Projected outcomes',
+    note: 'These are target metrics for future clinical validation. MedEdge has not been clinically tested.',
     metrics: [
-      { value: '35%', label: 'Reduction in prescription errors during pilot testing' },
-      { value: '28%', label: 'Improvement in diagnostic accuracy with AI assistance' },
-      { value: '4.5 min', label: 'Faster average consultation time per patient' },
-      { value: '90%', label: 'Positive feedback from clinicians during user testing' },
+      { value: '35%', label: 'Projected reduction in prescription errors' },
+      { value: '28%', label: 'Projected improvement in diagnostic accuracy with AI assistance' },
+      { value: '4.5 min', label: 'Projected reduction in average consultation time' },
+      { value: '90%', label: 'Target for positive clinician feedback in user testing' },
     ],
     qualitative: [
-      'Patient Safety: The intelligent error detection system successfully caught dangerous drug interactions and allergy conflicts that would have otherwise been missed in fast-paced clinical environments.',
-      'Workflow Efficiency: By consolidating patient data into a single, well-organized dashboard, clinicians spend less time searching across multiple systems and more time focused on patient care.',
-      'Diagnostic Confidence: AI-powered disease prediction with visual probability comparisons gives clinicians additional data points to support evidence-based decision making.',
+      'Patient Safety: The error detection system is intended to catch dangerous drug interactions and allergy conflicts that could otherwise be missed in fast-paced clinical environments.',
+      'Workflow Efficiency: By consolidating patient data into a single, well-organized dashboard, the design aims to help clinicians spend less time searching across multiple systems and more time focused on patient care.',
+      'Diagnostic Confidence: AI-powered disease prediction with visual probability comparisons is designed to give clinicians additional data points to support evidence-based decision making.',
     ],
   },
   reflection: {
     learned: [
-      'Medical UI Must Reduce Cognitive Load — Through user testing, I learned that every extra click, unnecessary label, or unclear icon adds cognitive burden on already overloaded clinicians. The best medical interfaces feel invisible—they surface exactly the right information at exactly the right moment.',
-      'Clarity and Hierarchy Directly Impact Safety — In healthcare design, poor visual hierarchy isn\'t just bad UX—it can be deadly. Clear typography, color-coded alerts, and consistent iconography ensure critical safety warnings are never missed in high-pressure situations.',
-      'Simplicity Must Be Balanced with Clinical Depth — While simplification is crucial, oversimplifying can remove the clinical depth doctors need for complex decision-making. The challenge was creating progressive disclosure—simple at a glance, but with detailed data available when needed.',
-      'Privacy & Security Shape Design Choices — Healthcare data is highly sensitive. Design decisions around authentication, data display, and access controls had to prioritize HIPAA compliance and patient privacy without creating friction in clinical workflows.',
+      'Medical UI Must Reduce Cognitive Load - Designing for clinicians showed me that every extra click, unnecessary label, or unclear icon adds cognitive burden on already overloaded clinicians. The best medical interfaces feel invisible - they surface exactly the right information at exactly the right moment.',
+      'Clarity and Hierarchy Directly Impact Safety - In healthcare design, poor visual hierarchy isn\'t just bad UX - it can be deadly. Clear typography, color-coded alerts, and consistent iconography ensure critical safety warnings are never missed in high-pressure situations.',
+      'Simplicity Must Be Balanced with Clinical Depth - While simplification is crucial, oversimplifying can remove the clinical depth doctors need for complex decision-making. The challenge was creating progressive disclosure - simple at a glance, but with detailed data available when needed.',
+      'Privacy & Security Shape Design Choices - Healthcare data is highly sensitive. Design decisions around authentication, data display, and access controls had to prioritize HIPAA compliance and patient privacy without creating friction in clinical workflows.',
     ],
   },
   nextSteps: {

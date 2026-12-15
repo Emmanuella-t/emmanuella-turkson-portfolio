@@ -1,19 +1,51 @@
+# Vercel is the live host (see vercel.json). Kept in sync in case Netlify is used.
 [build]
   command = "npm run build"
   publish = "dist"
 
 [[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/work"
+  to = "/design"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mededge"
+  to = "/case-studies/mededge"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zoomredesign"
+  to = "/case-studies/zoom-redesign"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/careermatch"
+  to = "/case-studies/career-match"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mindmate"
+  to = "/design"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/swap"
   to = "/case-studies/rise-by-synchrony"
   status = 301
-
-[[redirects]]
-  from = "/SWAP"
-  to = "/case-studies/rise-by-synchrony"
-  status = 301
+  force = true
 
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
-

@@ -1,45 +1,15 @@
 import React from 'react';
-import { Palette, Code, Wrench } from 'lucide-react';
+import { Brain, Code, Palette, Wrench } from 'lucide-react';
+import { SKILLS } from '@/data/site';
 
 export default function SkillsGrid() {
   const skills = {
-    design: {
-      title: 'Design Skills',
-      icon: Palette,
-      items: [
-        'Visual Design',
-        'Wireframing',
-        'User Research',
-        'Usability Testing',
-        'Interaction Design',
-        'Prototyping'
-      ]
-    },
-    technical: {
-      title: 'Technical Skills',
-      icon: Code,
-      items: [
-        'HTML/CSS',
-        'JavaScript',
-        'Python',
-        'C++',
-        'Java',
-        'SQL'
-      ]
-    },
-    tools: {
-      title: 'Design Tools',
-      icon: Wrench,
-      items: [
-        'Figma',
-        'Canva',
-        'Adobe XD',
-        'Adobe Photoshop',
-        'Adobe Illustrator',
-        'Sketch',
-        'Balsamiq'
-      ]
-    }
+    languages: { title: 'Languages', icon: Code, items: SKILLS.languages },
+    fullStack: { title: 'Full-Stack', icon: Code, items: SKILLS.fullStack },
+    ml: { title: 'AI & Machine Learning', icon: Brain, items: SKILLS.ml },
+    tooling: { title: 'Engineering Tools', icon: Wrench, items: SKILLS.tooling },
+    design: { title: 'Design Skills', icon: Palette, items: SKILLS.design },
+    designTools: { title: 'Design Tools', icon: Wrench, items: SKILLS.designTools },
   };
 
   return (

@@ -2,6 +2,7 @@ import React from 'react';
 import { Download, Heart, Lightbulb, Linkedin, Mail, Target, Users } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { RESUMES } from '@/data/site';
 
 export default function About() {
   const values = [
@@ -65,7 +66,7 @@ export default function About() {
 
             <p>
               What started as an interest in visual aesthetics evolved into a passion for solving real
-              problems—especially for people who are often overlooked.
+              problems - especially for people who are often overlooked.
             </p>
 
             <p>
@@ -161,7 +162,7 @@ export default function About() {
         <div className="max-w-4xl mx-auto text-center min-w-0">
           <h2 className="text-[clamp(1.75rem,5vw,2.5rem)] font-bold mb-4 sm:mb-6">Let's Connect</h2>
           <p className="text-base sm:text-lg md:text-xl text-white/80 mb-8 sm:mb-12 leading-relaxed max-w-2xl mx-auto px-2">
-            Whether you have a project in mind, want to collaborate, or just want to chat about design—I'm all ears.
+            Whether you have a project in mind, want to collaborate, or just want to chat about design - I'm all ears.
           </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4 px-2">
@@ -177,16 +178,15 @@ export default function About() {
                 LinkedIn
               </Button>
             </a>
-            <a
-              href="https://drive.google.com/file/d/14dn2VkynSd9wh2UevfpwyZAGx5UFN3jI/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button variant="outline" className="h-12 px-8 bg-[#D5BCAD] hover:bg-white text-[#401216] font-medium text-base">
-                <Download size={18} className="mr-2" />
-                Download Resume
-              </Button>
-            </a>
+            {[RESUMES.swe, RESUMES.ux].map((r) => (
+              <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" className="h-12 px-8 bg-[#D5BCAD] hover:bg-white text-[#401216] font-medium text-base">
+                  <Download size={18} className="mr-2" />
+                  {r.label}
+                  <span className="sr-only"> (PDF, opens in a new tab)</span>
+                </Button>
+              </a>
+            ))}
           </div>
         </div>
       </section>

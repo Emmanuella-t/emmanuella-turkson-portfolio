@@ -20,7 +20,7 @@ const MASTER = {
   src: asset("Master Board.svg"),
   width: 6800,
   height: 3400,
-  title: "Rise user journey — full map",
+  title: "Rise user journey - full map",
 };
 
 const STAGES = [
@@ -156,7 +156,7 @@ export default function RiseUserJourney() {
             />
           </button>
           <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: R.mute }}>
-            Overview — tap to inspect the full map
+            Overview - tap to inspect the full map
           </figcaption>
         </figure>
         <div className="lg:col-span-5">
@@ -262,7 +262,7 @@ export default function RiseUserJourney() {
           <div className="mt-6 overflow-x-auto">
             <img
               src={stage.src}
-              alt={`Stage ${stage.number} — ${stage.title}`}
+              alt={`Stage ${stage.number} - ${stage.title}`}
               width={stage.width}
               height={stage.height}
               loading="lazy"

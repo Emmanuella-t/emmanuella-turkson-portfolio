@@ -37,7 +37,7 @@ export default function TimelineItem({ item, isLast }) {
           )}
         </div>
 
-        {item.description && (
+        {item.description?.length > 0 && (
           <ul className="space-y-2">
             {item.description.map((desc, idx) => (
               <li key={idx} className="flex items-start gap-2 text-[#401216]/80 text-sm">

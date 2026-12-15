@@ -1,6 +1,13 @@
+import { CaseStudyContext } from "@/components/site/basics";
+import { CASE_STUDIES } from "@/data/site";
 import CaseStudyPage from "@/components/case-study/CaseStudyPage";
 import { caseStudyById } from "@/data/caseStudies";
 
 export default function ZoomRedesign() {
-  return <CaseStudyPage study={caseStudyById.zoom} />;
+  return (
+    <>
+      <CaseStudyContext study={CASE_STUDIES.zoom} />
+      <CaseStudyPage study={caseStudyById.zoom} />
+    </>
+  );
 }

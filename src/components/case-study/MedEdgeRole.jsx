@@ -39,7 +39,7 @@ export default function MedEdgeRole({ role }) {
       {/* 1. Intro header — left-weighted so the stethoscope can begin in the top-right whitespace */}
       <motion.header variants={fadeUp} className="relative z-10 max-w-xl lg:max-w-2xl">
         <p className="font-mono text-xs uppercase tracking-[0.22em] text-cs-muted sm:text-[13px]">
-          03 — Role &amp; Collaboration
+          03 - Role &amp; Collaboration
         </p>
         <h2 className="cs-display-serif mt-5 text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold leading-[1.08] tracking-tight text-cs-ink">
           What I owned

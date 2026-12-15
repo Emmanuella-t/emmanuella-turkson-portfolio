@@ -2,7 +2,7 @@
 
 export default {
   id: "rise",
-  slug: "case-studies/rise-by-synchrony",
+  slug: "/case-studies/rise-by-synchrony",
   name: "RISE BY SYNCHRONY",
   shortName: "Rise by Synchrony",
   category: "UX / Product · Student credit",
@@ -20,7 +20,7 @@ export default {
     focus: "UX Strategy, Interaction Design, AI Experience Design, Visual Design, Prototyping",
   },
   seo: {
-    title: "Rise by Synchrony — UX / Product Design Case Study | Emmanuella Turkson",
+    title: "Rise by Synchrony - UX / Product Design Case Study | Emmanuella Turkson",
     description:
       "A UX and product design case study exploring how Rise by Synchrony could help students build credit through graduated access, visible progress, personalized support, and decision-moment AI guidance.",
   },

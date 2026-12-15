@@ -35,12 +35,12 @@ const FLOWS = [
     number: "01",
     title: "Enrollment and Foundation Card",
     caption:
-      "Product structure, navigation, and hierarchy — program, profile, Foundation Card, then a home that holds the rest of the system.",
+      "Product structure, navigation, and hierarchy - program, profile, Foundation Card, then a home that holds the rest of the system.",
     board: {
       src: asset("Rise Low-Fi/Flow A — Enrollment and Foundation Card.png"),
       width: 3936,
       height: 2400,
-      title: "Flow A — Enrollment and Foundation Card",
+      title: "Flow A - Enrollment and Foundation Card",
     },
     screens: [
       screen("Flow A", "LF-01 — Welcome to Rise.png"),
@@ -54,12 +54,12 @@ const FLOWS = [
     number: "02",
     title: "AI Decision Support",
     caption:
-      "Intervention timing and student control — guidance appears before confirmation, and the choice stays open.",
+      "Intervention timing and student control - guidance appears before confirmation, and the choice stays open.",
     board: {
       src: asset("Rise Low-Fi/Flow B — AI Decision Support.png"),
       width: 3936,
       height: 2576,
-      title: "Flow B — AI Decision Support",
+      title: "Flow B - AI Decision Support",
     },
     screens: [
       screen("Flow B", "LF-05 — Card Activity.png"),
@@ -73,12 +73,12 @@ const FLOWS = [
     number: "03",
     title: "Building Progress",
     caption:
-      "Progress visibility — Credit Health, Pip, and Rise Points show change without pretending to be a score.",
+      "Progress visibility - Credit Health, Pip, and Rise Points show change without pretending to be a score.",
     board: {
       src: asset("Rise Low-Fi/Flow C — Building Progress.png"),
       width: 3936,
       height: 2576,
-      title: "Flow C — Building Progress",
+      title: "Flow C - Building Progress",
     },
     screens: [
       screen("Flow C", "LF-06 — Credit Health.png"),
@@ -91,12 +91,12 @@ const FLOWS = [
     number: "04",
     title: "Finding Support",
     caption:
-      "Support when guidance alone is not enough — resources explain themselves and leave the official decision outside Rise.",
+      "Support when guidance alone is not enough - resources explain themselves and leave the official decision outside Rise.",
     board: {
       src: asset("Rise Low-Fi/Flow D — Finding Support.png"),
       width: 3936,
       height: 2400,
-      title: "Flow D — Finding Support",
+      title: "Flow D - Finding Support",
     },
     screens: [
       screen("Flow D", "LF-12 — Resource Stack.png"),

@@ -128,7 +128,7 @@ export default function CareerMatchCaseStudy() {
               style={{ color: "rgba(244,241,236,0.72)" }}
             >
               Career Match is an explainable resume-to-job matching system I built
-              to test how far keyword overlap can go — and what happens when we
+              to test how far keyword overlap can go - and what happens when we
               teach the product to understand meaning instead.
             </p>
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -168,9 +168,9 @@ export default function CareerMatchCaseStudy() {
         <Shell>
           <Reveal>
             <SectionHead
-              eyebrow="02 — The problem"
+              eyebrow="02 - The problem"
               title="The right experience can get lost in the wrong words."
-              intro="A keyword system rewards shared vocabulary — even when the experience underneath is a better match than the words suggest."
+              intro="A keyword system rewards shared vocabulary - even when the experience underneath is a better match than the words suggest."
             />
           </Reveal>
           <Reveal delay={0.08} className="mt-10 lg:-mx-6 xl:-mx-10">
@@ -195,7 +195,7 @@ export default function CareerMatchCaseStudy() {
         <Shell className="grid items-start gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <SectionHead
-              eyebrow="03 — Who this affects"
+              eyebrow="03 - Who this affects"
               title="A strong candidate shouldn't disappear because they phrased something differently."
               intro="I did not invent personas or survey quotes for this project. The stakes are still clear: candidates get filtered by vocabulary, and recruiters inherit rankings they cannot easily inspect."
             />
@@ -209,7 +209,7 @@ export default function CareerMatchCaseStudy() {
                 },
                 {
                   t: "Recruiters & teams",
-                  b: "A score without explanation is hard to trust — especially when keyword tricks inflate rankings.",
+                  b: "A score without explanation is hard to trust - especially when keyword tricks inflate rankings.",
                 },
               ].map((item) => (
                 <div key={item.t} className="border-t pt-5" style={{ borderColor: CM.pale }}>
@@ -231,7 +231,7 @@ export default function CareerMatchCaseStudy() {
         <Shell>
           <Reveal>
             <SectionHead
-              eyebrow="04 — My approach"
+              eyebrow="04 - My approach"
               title="I started with the simplest version I could test."
               intro="A transparent baseline first. Then measure it, and let the failures decide what to build next."
             />
@@ -262,9 +262,9 @@ export default function CareerMatchCaseStudy() {
           <Reveal>
             <SectionHead
               light
-              eyebrow="05 — TF-IDF baseline"
+              eyebrow="05 - TF-IDF baseline"
               title="First, I needed to see how far keywords could take me."
-              intro="The lexical baseline compares one resume and one job with TF-IDF similarity plus catalog skill overlap. The score is a 0–100 relevance signal — not a hire probability. It was transparent, inspectable, and deliberately simple. That made the next question unavoidable: where does this start to fail?"
+              intro="The lexical baseline compares one resume and one job with TF-IDF similarity plus catalog skill overlap. The score is a 0–100 relevance signal - not a hire probability. It was transparent, inspectable, and deliberately simple. That made the next question unavoidable: where does this start to fail?"
             />
           </Reveal>
         </Shell>
@@ -275,16 +275,16 @@ export default function CareerMatchCaseStudy() {
         <Shell>
           <Reveal>
             <SectionHead
-              eyebrow="06 — Where it broke"
+              eyebrow="06 - Where it broke"
               title="Then I found where keyword matching started to fall apart."
-              intro="On synthetic development pairs, the lexical matcher often rewarded surface overlap — including resumes that stuffed the skill catalog without showing real outcomes."
+              intro="On synthetic development pairs, the lexical matcher often rewarded surface overlap - including resumes that stuffed the skill catalog without showing real outcomes."
             />
           </Reveal>
           <Reveal delay={0.05} className="mt-10 grid gap-8 md:grid-cols-3">
             {[
               {
                 t: "Vocabulary mismatch",
-                b: "“REST services” and “REST APIs” mean similar things to a person — and little to a keyword counter.",
+                b: "“REST services” and “REST APIs” mean similar things to a person - and little to a keyword counter.",
               },
               {
                 t: "Keyword stuffing",
@@ -313,9 +313,9 @@ export default function CareerMatchCaseStudy() {
         <Shell className="grid items-center gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <SectionHead
-              eyebrow="07 — Semantic matching"
+              eyebrow="07 - Semantic matching"
               title="So I taught Career Match to look beyond exact words."
-              intro="Semantic Matcher v0.1 encodes the resume and the job with MiniLM, then compares meaning with cosine similarity. Nearby phrasing can match even when the exact tokens differ. It is still a relevance signal — not a hiring decision."
+              intro="Semantic Matcher v0.1 encodes the resume and the job with MiniLM, then compares meaning with cosine similarity. Nearby phrasing can match even when the exact tokens differ. It is still a relevance signal - not a hiring decision."
             />
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-8 lg:-mr-8 xl:-mr-16">
@@ -332,9 +332,9 @@ export default function CareerMatchCaseStudy() {
         <Shell>
           <Reveal>
             <SectionHead
-              eyebrow="08 — How it works"
+              eyebrow="08 - How it works"
               title="Here’s what happens between a resume and a match."
-              intro="Submit a resume and a job. Compare them. Get a score with evidence a person can inspect — not a black-box rank."
+              intro="Submit a resume and a job. Compare them. Get a score with evidence a person can inspect - not a black-box rank."
             />
           </Reveal>
         </Shell>
@@ -353,9 +353,9 @@ export default function CareerMatchCaseStudy() {
         <Shell className="grid items-end gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-4 lg:pb-10">
             <SectionHead
-              eyebrow="09 — Product experience"
+              eyebrow="09 - Product experience"
               title="A match score alone wasn't enough."
-              intro="The number has to be inspectable: matching skills, gaps, and why the score appeared. Scores are relevance signals — not hiring probabilities, and not production models."
+              intro="The number has to be inspectable: matching skills, gaps, and why the score appeared. Scores are relevance signals - not hiring probabilities, and not production models."
             />
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-8 lg:-mr-6">
@@ -384,8 +384,8 @@ export default function CareerMatchCaseStudy() {
               The same decision, narrowed to what fits on a small screen.
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-relaxed" style={{ color: CM.slate }}>
-              This is a responsive exploration of the match analysis — score, missing
-              requirements, and next steps — not a separate native app.
+              This is a responsive exploration of the match analysis - score, missing
+              requirements, and next steps - not a separate native app.
             </p>
           </Reveal>
           <Reveal delay={0.08} className="md:col-span-5 md:col-start-8">
@@ -402,9 +402,9 @@ export default function CareerMatchCaseStudy() {
         <Shell>
           <Reveal>
             <SectionHead
-              eyebrow="10 — Evaluation"
+              eyebrow="10 - Evaluation"
               title="I needed to know if the new approach was actually better."
-              intro="Development benchmark v0.2: 8 roles, 7 resumes judged per role, 56 pairs, 24 unique resumes. Labels are synthetic and not independently validated ground truth. The graphic below is MiniLM on that set — ranking quality, not “90% accurate hiring.”"
+              intro="Development benchmark v0.2: 8 roles, 7 resumes judged per role, 56 pairs, 24 unique resumes. Labels are synthetic and not independently validated ground truth. The graphic below is MiniLM on that set - ranking quality, not “90% accurate hiring.”"
             />
           </Reveal>
           <Reveal delay={0.08} className="mt-8 lg:-mx-4 xl:-mx-8">
@@ -422,9 +422,9 @@ export default function CareerMatchCaseStudy() {
           <Reveal>
             <SectionHead
               light
-              eyebrow="11 — Stress testing"
+              eyebrow="11 - Stress testing"
               title="The numbers looked good. So I tried to break it."
-              intro="I used adversarial-style pairs from the project benchmarks. Good metrics are not the end of the story — they are a reason to look for misleading confidence."
+              intro="I used adversarial-style pairs from the project benchmarks. Good metrics are not the end of the story - they are a reason to look for misleading confidence."
             />
           </Reveal>
           <Reveal delay={0.08} className="mt-8 lg:-mx-6 xl:-mx-12">
@@ -437,7 +437,7 @@ export default function CareerMatchCaseStudy() {
             <p className="text-base leading-relaxed" style={{ color: "rgba(244,241,236,0.72)" }}>
               MiniLM is not a negation model. A line like “I do not have Kubernetes
               experience” can still sit near related skills. Hybrid heuristics help
-              with stuffing and some negation phrases — they do not pretend the
+              with stuffing and some negation phrases - they do not pretend the
               problem is solved.
             </p>
           </Reveal>
@@ -449,7 +449,7 @@ export default function CareerMatchCaseStudy() {
         <Shell className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <SectionHead
-              eyebrow="12 — Iteration"
+              eyebrow="12 - Iteration"
               title="Every weakness gave me something new to improve."
               intro="The path was a sequence of measurements, not a template."
             />
@@ -457,12 +457,12 @@ export default function CareerMatchCaseStudy() {
           <Reveal delay={0.05} className="lg:col-span-6 lg:col-start-7">
             <div className="relative border-l pl-8" style={{ borderColor: CM.pale }}>
               {[
-                "TF-IDF baseline — transparent, measurable, limited",
-                "Semantic MiniLM — better meaning, new failure modes",
-                "Development benchmark — compare matchers on the same pairs",
-                "Stress cases — stuffing and negation as design inputs",
-                "Hybrid heuristics — evidence-aware mix, frozen weights",
-                "Product experience — scores people can inspect",
+                "TF-IDF baseline - transparent, measurable, limited",
+                "Semantic MiniLM - better meaning, new failure modes",
+                "Development benchmark - compare matchers on the same pairs",
+                "Stress cases - stuffing and negation as design inputs",
+                "Hybrid heuristics - evidence-aware mix, frozen weights",
+                "Product experience - scores people can inspect",
               ].map((line, i) => (
                 <div key={line} className="relative pb-7 last:pb-0">
                   <span
@@ -488,7 +488,7 @@ export default function CareerMatchCaseStudy() {
         <Shell className="max-w-3xl">
           <Reveal>
             <SectionHead
-              eyebrow="13 — Current solution"
+              eyebrow="13 - Current solution"
               title="This is where Career Match is today."
               intro="Three development matchers, an explainable product prototype, and honest limits. Live deployment is in progress. This is an evolving system, not a finished hiring engine."
             />
@@ -519,7 +519,7 @@ export default function CareerMatchCaseStudy() {
         <Shell>
           <Reveal>
             <SectionHead
-              eyebrow="14 — Reflection"
+              eyebrow="14 - Reflection"
               title="The biggest lesson wasn't about the model."
             />
           </Reveal>
@@ -527,7 +527,7 @@ export default function CareerMatchCaseStudy() {
             {[
               {
                 t: "Evaluation changes product decisions.",
-                b: "Once stuffing and negation showed up in rankings, the interface and hybrid heuristics had to respond — not just the model card.",
+                b: "Once stuffing and negation showed up in rankings, the interface and hybrid heuristics had to respond - not just the model card.",
               },
               {
                 t: "Semantic similarity is not semantic truth.",
@@ -556,7 +556,7 @@ export default function CareerMatchCaseStudy() {
         <Shell>
           <Reveal>
             <SectionHead
-              eyebrow="15 — What's next"
+              eyebrow="15 - What's next"
               title="There are still a few things I want Career Match to get better at."
               intro="Keep the holdout frozen. Improve negation and stuffing defenses without retuning against it. Keep polishing the live product path."
             />

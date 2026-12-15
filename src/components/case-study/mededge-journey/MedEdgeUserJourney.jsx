@@ -82,7 +82,7 @@ export default function MedEdgeUserJourney() {
         <div className="w-full min-w-0 overflow-x-clip">
           <img
             src={JOURNEY_SVG.previewSrc}
-            alt="MedEdge user journey — early stages from patient access through clinical context"
+            alt="MedEdge user journey - early stages from patient access through clinical context"
             width={JOURNEY_SVG.previewWidth}
             height={JOURNEY_SVG.previewHeight}
             loading="eager"

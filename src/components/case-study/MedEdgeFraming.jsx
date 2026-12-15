@@ -37,7 +37,7 @@ export default function MedEdgeFraming({ framing }) {
     >
       <motion.header variants={fadeUp} className="max-w-2xl">
         <p className="font-mono text-xs uppercase tracking-[0.22em] text-cs-muted sm:text-[13px]">
-          07 — Framing
+          07 - Framing
         </p>
         <h2 className="cs-display-serif mt-5 text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold leading-[1.08] tracking-tight text-cs-ink">
           Turning insight into direction

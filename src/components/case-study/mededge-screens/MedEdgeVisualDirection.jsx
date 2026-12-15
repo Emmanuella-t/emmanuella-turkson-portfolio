@@ -86,7 +86,7 @@ export default function MedEdgeVisualDirection() {
       >
         <img
           src={VISUAL_DIRECTION.src}
-          alt="MedEdge visual direction — design principles, color, typography, and clinical UI application"
+          alt="MedEdge visual direction - design principles, color, typography, and clinical UI application"
           width={VISUAL_DIRECTION.width}
           height={VISUAL_DIRECTION.height}
           loading="eager"

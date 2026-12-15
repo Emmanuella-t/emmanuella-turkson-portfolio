@@ -1,7 +1,7 @@
 export default {
   id: 'zoom',
   theme: 'zoom',
-  slug: 'ZoomRedesign',
+  slug: '/case-studies/zoom-redesign',
   name: 'ZOOM REDESIGN',
   shortName: 'Zoom Redesign',
   category: 'Accessibility Design',
@@ -9,7 +9,7 @@ export default {
     "This project focuses on enhancing Zoom's accessibility by introducing AI sign language avatars. The goal is to create a more inclusive platform, empowering hearing-impaired users to participate equally in virtual meetings.",
   heroImage: {
     src: '/case-studies/zoom-hero.png',
-    alt: 'Zoom Redesign — accessibility case study hero with settings, meeting, and AI sign language avatar',
+    alt: 'Zoom Redesign - accessibility case study hero with settings, meeting, and AI sign language avatar',
     fit: 'contain',
     size: 'hero',
   },
@@ -64,7 +64,7 @@ export default {
     media: [
       {
         src: '/case-studies/zoom-user-research.png',
-        alt: 'User research — primary audience, challenges, and competitive feature comparison',
+        alt: 'User research - primary audience, challenges, and competitive feature comparison',
         fit: 'contain',
         size: 'default',
       },
@@ -93,7 +93,7 @@ export default {
         painPoints: [],
         image: {
           src: '/case-studies/zoom-persona.png',
-          alt: 'User persona — Charlotte, Project Manager with profound hearing loss',
+          alt: 'User persona - Charlotte, Project Manager with profound hearing loss',
           fit: 'contain',
           size: 'compact',
         },
@@ -106,7 +106,7 @@ export default {
     media: [
       {
         src: '/case-studies/zoom-user-journey.png',
-        alt: 'User journey map — before, during, after, and follow-up meeting stages',
+        alt: 'User journey map - before, during, after, and follow-up meeting stages',
         fit: 'contain',
         size: 'default',
       },
@@ -118,7 +118,7 @@ export default {
     media: [
       {
         src: '/case-studies/zoom-empathy-map.png',
-        alt: 'Empathy map — Says, Thinks, Does, and Feels for hearing-impaired Zoom users',
+        alt: 'Empathy map - Says, Thinks, Does, and Feels for hearing-impaired Zoom users',
         fit: 'contain',
         size: 'default',
       },
@@ -130,7 +130,7 @@ export default {
     media: [
       {
         src: '/case-studies/zoom-user-flow.png?v=2',
-        alt: 'User flow — from opening Zoom to customizing accessibility settings and joining a meeting',
+        alt: 'User flow - from opening Zoom to customizing accessibility settings and joining a meeting',
         caption: 'Simplifying the Path to Accessibility',
         fit: 'contain',
         variant: 'sticker',
@@ -144,32 +144,32 @@ export default {
       {
         label: 'Home dashboard',
         src: '/case-studies/zoom-wireframe-01-home.png',
-        alt: 'Wireframe — Home dashboard with accessibility quick actions',
+        alt: 'Wireframe - Home dashboard with accessibility quick actions',
       },
       {
         label: 'Accessibility hub',
         src: '/case-studies/zoom-wireframe-02-accessibility-hub.png',
-        alt: 'Wireframe — Accessibility hub in Settings',
+        alt: 'Wireframe - Accessibility hub in Settings',
       },
       {
         label: 'Caption settings',
         src: '/case-studies/zoom-wireframe-03-captions.png',
-        alt: 'Wireframe — Caption settings and appearance controls',
+        alt: 'Wireframe - Caption settings and appearance controls',
       },
       {
         label: 'Sign-language avatar settings',
         src: '/case-studies/zoom-wireframe-04-sign-language.png',
-        alt: 'Wireframe — Sign-language avatar settings',
+        alt: 'Wireframe - Sign-language avatar settings',
       },
       {
         label: 'Live meeting experience',
         src: '/case-studies/zoom-wireframe-05-live-meeting.png',
-        alt: 'Wireframe — Live meeting with captions and sign language',
+        alt: 'Wireframe - Live meeting with captions and sign language',
       },
       {
         label: 'Meeting transcript',
         src: '/case-studies/zoom-wireframe-06-transcript.png',
-        alt: 'Wireframe — Meeting transcript view',
+        alt: 'Wireframe - Meeting transcript view',
       },
     ],
   },
@@ -179,7 +179,7 @@ export default {
     media: [
       {
         src: '/case-studies/zoom-visual-system.png?v=2',
-        alt: 'Visual system — design principles, color palette, typography, accessibility choices, and icon set',
+        alt: 'Visual system - design principles, color palette, typography, accessibility choices, and icon set',
         fit: 'contain',
         size: 'default',
       },
@@ -260,7 +260,7 @@ export default {
   reflection: {
     learned: [
       'This project reinforced the importance of designing with, not for, users.',
-      "Accessibility isn't an add-on—it's foundational. Every design decision should consider diverse needs from the start.",
+      "Accessibility isn't an add-on - it's foundational. Every design decision should consider diverse needs from the start.",
       "Working on this redesign taught me that true inclusion requires listening deeply to the people you're designing for and being willing to challenge existing systems.",
     ],
   },
@@ -395,11 +395,11 @@ export default {
         note: 'clearer grouping, stronger hierarchy, and faster feature discovery.',
         before: {
           src: '/case-studies/zoom-iteration-01-discovery-before.png',
-          alt: 'Before — accessibility options scattered across general settings',
+          alt: 'Before - accessibility options scattered across general settings',
         },
         after: {
           src: '/case-studies/zoom-iteration-01-discovery-after.png',
-          alt: 'After — a centralized accessibility hub grouping every feature',
+          alt: 'After - a centralized accessibility hub grouping every feature',
         },
       },
       {
@@ -409,11 +409,11 @@ export default {
         note: 'full customization with language, size, position, avatar, and live preview.',
         before: {
           src: '/case-studies/zoom-iteration-02-avatar-before.png',
-          alt: 'Before — a single sign-language interpreter toggle',
+          alt: 'Before - a single sign-language interpreter toggle',
         },
         after: {
           src: '/case-studies/zoom-iteration-02-avatar-after.png',
-          alt: 'After — a dedicated sign-language avatar screen with language, size, position, and preview',
+          alt: 'After - a dedicated sign-language avatar screen with language, size, position, and preview',
         },
       },
       {
@@ -423,11 +423,11 @@ export default {
         note: 'a unified meeting view combining captions, transcript, speaker feedback, and the signing avatar.',
         before: {
           src: '/case-studies/zoom-iteration-03-meeting-before.png',
-          alt: 'Before — accessibility tools separated from the meeting view',
+          alt: 'Before - accessibility tools separated from the meeting view',
         },
         after: {
           src: '/case-studies/zoom-iteration-03-meeting-after.png',
-          alt: 'After — captions, transcript controls, speaker feedback, and signing avatar in one meeting view',
+          alt: 'After - captions, transcript controls, speaker feedback, and signing avatar in one meeting view',
         },
       },
     ],

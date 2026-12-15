@@ -1,10 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { createPageUrl } from "@/utils/routes";
 import { Github, Linkedin, Mail, Menu, X } from "lucide-react";
-
-const RESUME_URL =
-  "https://drive.google.com/file/d/14dn2VkynSd9wh2UevfpwyZAGx5UFN3jI/view?usp=sharing";
+import { NAV, RESUMES, ROUTES } from "@/data/site";
 
 /** Parse a CSS color string ("rgb(...)" / "rgba(...)") into channels. */
 function parseColor(str) {
@@ -89,18 +86,16 @@ export default function Layout({ children }) {
     };
   }, [location.pathname]);
 
-  const navItems = [
-    { name: "Home", path: "Home" },
-    { name: "Work", path: "Work" },
-    { name: "Experience", path: "Experience" },
-    { name: "About", path: "About" },
-    { name: "Contact", path: "Contact" },
-  ];
+  const navItems = NAV.map((n) => ({ name: n.label, path: n.to }));
 
+  // Case studies belong to Design; projects and deep dives belong to Engineering.
   const isActive = (path) => {
-    const currentPath = location.pathname;
-    const targetPath = createPageUrl(path);
-    return currentPath === targetPath || (path === "Home" && currentPath === "/");
+    const current = location.pathname;
+    if (current === path) return true;
+    if (path === ROUTES.design) return current.startsWith("/case-studies/");
+    if (path === ROUTES.engineering)
+      return current.startsWith("/projects/") || current.startsWith("/experience/");
+    return false;
   };
 
   const dark = headerTheme === "dark";
@@ -152,9 +147,9 @@ export default function Layout({ children }) {
         >
           <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 sm:py-3.5">
             <Link
-              to={createPageUrl("Home")}
+              to={ROUTES.home}
               className="shrink-0 transition-opacity duration-300 hover:opacity-80"
-              aria-label="Emmanuella Turkson — Home"
+              aria-label="Emmanuella Turkson - Home"
             >
               <span className="relative block h-9 sm:h-11 md:h-12">
                 <img
@@ -177,7 +172,8 @@ export default function Layout({ children }) {
               {navItems.map((item) => (
                 <Link
                   key={item.path}
-                  to={createPageUrl(item.path)}
+                  to={item.path}
+                  aria-current={isActive(item.path) ? "page" : undefined}
                   className={`group relative font-body text-[13px] font-medium tracking-wide transition-colors duration-300 ${
                     isActive(item.path)
                       ? dark
@@ -217,7 +213,8 @@ export default function Layout({ children }) {
                 {navItems.map((item) => (
                   <Link
                     key={item.path}
-                    to={createPageUrl(item.path)}
+                    to={item.path}
+                    aria-current={isActive(item.path) ? "page" : undefined}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={`rounded-lg px-3 py-3 font-body text-sm font-medium transition-colors ${
                       isActive(item.path)
@@ -291,14 +288,18 @@ export default function Layout({ children }) {
             >
               <Mail size={18} />
             </a>
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-body text-xs font-medium uppercase tracking-[0.14em] transition-colors hover:text-[#E0A13A]"
-            >
-              Résumé
-            </a>
+            {[RESUMES.swe, RESUMES.ux].map((r) => (
+              <a
+                key={r.href}
+                href={r.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-body text-xs font-medium uppercase tracking-[0.14em] transition-colors hover:text-[#E0A13A]"
+              >
+                {r.shortLabel}
+                <span className="sr-only"> (PDF, opens in a new tab)</span>
+              </a>
+            ))}
           </div>
         </div>
       </footer>

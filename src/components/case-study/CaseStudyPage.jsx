@@ -469,7 +469,7 @@ export default function CaseStudyPage({ study }) {
       {/* 2. Overview */}
       <Section
         id="overview"
-        eyebrow="01 — Overview"
+        eyebrow="01 - Overview"
         title="Project overview"
         width={overview.layout === "editorial" ? "wide" : "narrow"}
       >
@@ -530,7 +530,7 @@ export default function CaseStudyPage({ study }) {
             )}
             {!overview.teamOwnership && overview.team === null && (
               <p className="rounded-xl border border-dashed border-cs-muted/40 bg-cs-alt/50 px-4 py-3 font-mono text-xs text-cs-soft sm:text-sm">
-                [CONTENT NEEDED: Team or collaborators — who else worked on this project]
+                [CONTENT NEEDED: Team or collaborators - who else worked on this project]
               </p>
             )}
             {!overview.teamOwnership &&
@@ -551,7 +551,7 @@ export default function CaseStudyPage({ study }) {
             <div className="flex flex-col gap-10 lg:gap-14">
               {/* Large section label */}
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-cs-muted sm:text-[13px]">
-                02 — Challenge
+                02 - Challenge
               </p>
 
               {/* Editorial composition: headline + copy | problem flow */}
@@ -608,7 +608,7 @@ export default function CaseStudyPage({ study }) {
         ) : (
           <Section
             id="challenge"
-            eyebrow="02 — Challenge"
+            eyebrow="02 - Challenge"
             title="The challenge"
             tone="cream"
             width="wide"
@@ -686,7 +686,7 @@ export default function CaseStudyPage({ study }) {
           {study.goals && (
             <Section
               id="goals"
-              eyebrow="04 — Goals"
+              eyebrow="04 - Goals"
               title="Goals and success criteria"
               tone="transparent"
             >
@@ -697,7 +697,7 @@ export default function CaseStudyPage({ study }) {
           {(study.research || study.insights) && (
             <Section
               id="research"
-              eyebrow="05 — Discovery"
+              eyebrow="05 - Discovery"
               title="Research and insights"
               intro={study.research?.summary}
               width="wide"
@@ -749,7 +749,7 @@ export default function CaseStudyPage({ study }) {
         <>
           {/* 4. Role */}
           {study.role && (
-            <Section id="role" eyebrow="03 — Role" title="My role and contributions" width="default">
+            <Section id="role" eyebrow="03 - Role" title="My role and contributions" width="default">
               {study.role.groups?.length > 0 ? (
                 <div className="grid gap-8 sm:grid-cols-2">
                   {study.role.groups.map((group) => (
@@ -820,7 +820,7 @@ export default function CaseStudyPage({ study }) {
           {study.goals && (
             <Section
               id="goals"
-              eyebrow="04 — Goals"
+              eyebrow="04 - Goals"
               title="Goals and success criteria"
               tone="cream"
             >
@@ -832,7 +832,7 @@ export default function CaseStudyPage({ study }) {
           {(study.research || study.insights) && (
             <Section
               id="research"
-              eyebrow="05 — Discovery"
+              eyebrow="05 - Discovery"
               title="Research and insights"
               intro={study.research?.summary}
               width="wide"
@@ -890,7 +890,7 @@ export default function CaseStudyPage({ study }) {
         ) : (
           <Section
             id="users"
-            eyebrow="06 — Users"
+            eyebrow="06 - Users"
             title="Defining the user"
             intro={study.users.summary}
             tone="cream"
@@ -948,7 +948,7 @@ export default function CaseStudyPage({ study }) {
             <MedEdgeFraming framing={study.problemFraming} />
           </Section>
         ) : (
-          <Section id="framing" eyebrow="07 — Framing" title="Problem framing" width="narrow">
+          <Section id="framing" eyebrow="07 - Framing" title="Problem framing" width="narrow">
             {study.problemFraming.statement && (
               <blockquote className="rounded-2xl bg-cs-inkbg px-6 py-8 text-lg leading-relaxed text-cs-onink sm:px-10 sm:py-10 sm:text-xl">
                 {study.problemFraming.statement}
@@ -1019,7 +1019,7 @@ export default function CaseStudyPage({ study }) {
         ) : (
         <Section
           id="journey"
-          eyebrow="08 — Journey"
+          eyebrow="08 - Journey"
           title="User journey"
           intro={
             study.journey.placeholder
@@ -1070,7 +1070,7 @@ export default function CaseStudyPage({ study }) {
       {study.empathyMap && (
         <Section
           id="empathy"
-          eyebrow="08 — Empathy"
+          eyebrow="08 - Empathy"
           title="Empathy map"
           intro={study.empathyMap.explanation}
           tone="cream"
@@ -1100,7 +1100,7 @@ export default function CaseStudyPage({ study }) {
         ) : (
         <Section
           id="flows"
-          eyebrow="09 — Flows"
+          eyebrow="09 - Flows"
           title="User flows"
           intro={study.flows.explanation}
           width="wide"
@@ -1170,7 +1170,7 @@ export default function CaseStudyPage({ study }) {
         ) : (
         <Section
           id="wireframes"
-          eyebrow="10 — Wireframes"
+          eyebrow="10 - Wireframes"
           title="Wireframes"
           intro={study.wireframes.explanation}
           width="wide"
@@ -1229,7 +1229,7 @@ export default function CaseStudyPage({ study }) {
         ) : (
         <Section
           id="visual"
-          eyebrow="11 — Visual direction"
+          eyebrow="11 - Visual direction"
           title="Visual direction"
           intro={study.visualDirection.explanation}
           tone="cream"
@@ -1268,7 +1268,7 @@ export default function CaseStudyPage({ study }) {
       {study.finalInterface && study.wireframes?.layout !== "editorial" && (
         <Section
           id="interface"
-          eyebrow="12 — Solution"
+          eyebrow="12 - Solution"
           title="Final interface"
           intro={study.finalInterface.explanation}
           width="wide"
@@ -1329,7 +1329,7 @@ export default function CaseStudyPage({ study }) {
       {study.features?.length > 0 && (
         <Section
           id="features"
-          eyebrow="13 — Features"
+          eyebrow="13 - Features"
           title="Key feature breakdowns"
           tone="cream"
           width="wide"
@@ -1392,7 +1392,7 @@ export default function CaseStudyPage({ study }) {
 
       {/* 19–22 placeholders / testing / iterations / a11y */}
       {study.testing && (
-        <Section id="testing" eyebrow="14 — Testing" title="Usability testing" tone="cream" width="default">
+        <Section id="testing" eyebrow="14 - Testing" title="Usability testing" tone="cream" width="default">
           {study.testing.contentNeeded || study.testing.placeholder ? (
             <MediaPlaceholder
               label={
@@ -1433,7 +1433,7 @@ export default function CaseStudyPage({ study }) {
       )}
 
       {study.iterations && (
-        <Section id="iterations" eyebrow="15 — Iterations" title="Iterations" width="wide">
+        <Section id="iterations" eyebrow="15 - Iterations" title="Iterations" width="wide">
           {study.iterations.contentNeeded || study.iterations.placeholder ? (
             <MediaPlaceholder
               label={
@@ -1480,7 +1480,7 @@ export default function CaseStudyPage({ study }) {
 
       {/* 23. Final solution */}
       {study.solution && (
-        <Section id="solution" eyebrow="16 — Culmination" title="Final solution" tone="ink">
+        <Section id="solution" eyebrow="16 - Culmination" title="Final solution" tone="ink">
           <div className="space-y-5 text-lg leading-relaxed text-cs-onink/90">
             {(Array.isArray(study.solution.summary)
               ? study.solution.summary
@@ -1498,8 +1498,8 @@ export default function CaseStudyPage({ study }) {
       {study.impact && (
         <Section
           id="impact"
-          eyebrow="17 — Impact"
-          title="Results and impact"
+          eyebrow={`17 - ${study.impact.eyebrow || "Impact"}`}
+          title={study.impact.title || "Results and impact"}
           intro={study.impact.note}
           width="default"
         >
@@ -1571,7 +1571,7 @@ export default function CaseStudyPage({ study }) {
       {study.reflection && (
         <Section
           id="reflection"
-          eyebrow="18 — Reflection"
+          eyebrow="18 - Reflection"
           title="Lessons learned"
           tone="cream"
           width="narrow"
@@ -1638,7 +1638,7 @@ export default function CaseStudyPage({ study }) {
               style={{ width: "min(100%, 760px)" }}
             >
               <p className="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-cs-muted">
-                19 — Next
+                19 - Next
               </p>
               <h2 className="font-display text-3xl font-semibold tracking-tight text-cs-ink sm:text-4xl md:text-[2.75rem]">
                 Next steps

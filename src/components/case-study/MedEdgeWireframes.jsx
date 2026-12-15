@@ -65,7 +65,7 @@ export default function MedEdgeWireframes({ wireframes }) {
       <motion.header variants={fadeUp} className="grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="max-w-xl lg:col-span-7">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-cs-accent sm:text-[13px]">
-            {wireframes.eyebrow || "08 — Wireframes"}
+            {wireframes.eyebrow || "08 - Wireframes"}
           </p>
           <h2 className="cs-display-serif mt-5 text-[clamp(2.25rem,4.4vw,3.4rem)] font-semibold leading-[1.08] tracking-tight text-cs-ink">
             {wireframes.title || "Mapping structure before polish"}

@@ -78,54 +78,54 @@ const MASTER = {
   src: encodeURI(`${ROOT}/Master Board.jpg`),
   width: 4800,
   height: 28280,
-  title: "Rise visual direction — full system",
+  title: "Rise visual direction - full system",
 };
 
 const PRINCIPLES = [
   {
     src: asset("Principle 01/Serious information comes first.png"),
-    alt: "01 — Serious information comes first. Financial status, consequences, dates, and next actions remain more prominent than mascots or decorative elements.",
+    alt: "01 - Serious information comes first. Financial status, consequences, dates, and next actions remain more prominent than mascots or decorative elements.",
     width: 4160,
     height: 700,
     span: true,
   },
   {
     src: asset("Principles/Principle 02/Optimism without false reassurance.png"),
-    alt: "02 — Optimism without false reassurance. Rise should feel encouraging, but it must not minimize risk or imply guaranteed financial outcomes.",
+    alt: "02 - Optimism without false reassurance. Rise should feel encouraging, but it must not minimize risk or imply guaranteed financial outcomes.",
     width: 1640,
     height: 840,
   },
   {
     src: asset("Principles/Principle 03/Risk is clear, not frightening.png"),
-    alt: "03 — Risk is clear, not frightening. Consequences should be stated plainly with an explanation and next step.",
+    alt: "03 - Risk is clear, not frightening. Consequences should be stated plainly with an explanation and next step.",
     width: 2440,
     height: 840,
   },
   {
     src: asset("Principles/Principle 04/AI guidance is transparent and optional.png"),
-    alt: "04 — AI guidance is transparent and optional. The interface must explain why guidance appeared, what information influenced it, and what choices remain available.",
+    alt: "04 - AI guidance is transparent and optional. The interface must explain why guidance appeared, what information influenced it, and what choices remain available.",
     width: 2520,
     height: 1020,
   },
   {
     src: asset("Principles/Principle 05/Progress motivates without becoming a game.png"),
-    alt: "05 — Progress motivates without becoming a game. Pip and Rise Points reinforce understanding without trivializing debt or missed payments.",
+    alt: "05 - Progress motivates without becoming a game. Pip and Rise Points reinforce understanding without trivializing debt or missed payments.",
     width: 1560,
     height: 900,
   },
 ];
 
 const BRAND_COLOR = [
-  { src: asset("02 Core System/Core System/Color/Brand Color/CHARCOAL.png"), alt: "Charcoal — primary text and high-contrast surfaces", width: 1000, height: 740 },
-  { src: asset("02 Core System/Core System/Color/Brand Color/RISE YELLOW.png"), alt: "Rise Yellow #FFC500 — brand recognition, primary actions, selected states, positive emphasis", width: 1400, height: 740 },
-  { src: asset("02 Core System/Core System/Color/Brand Color/WARM IVORY.png"), alt: "Warm Ivory — page and product surfaces", width: 808, height: 740 },
-  { src: asset("02 Core System/Core System/Color/Brand Color/WHITE.png"), alt: "White — cards, sheets, and quiet surfaces", width: 808, height: 740 },
+  { src: asset("02 Core System/Core System/Color/Brand Color/CHARCOAL.png"), alt: "Charcoal - primary text and high-contrast surfaces", width: 1000, height: 740 },
+  { src: asset("02 Core System/Core System/Color/Brand Color/RISE YELLOW.png"), alt: "Rise Yellow #FFC500 - brand recognition, primary actions, selected states, positive emphasis", width: 1400, height: 740 },
+  { src: asset("02 Core System/Core System/Color/Brand Color/WARM IVORY.png"), alt: "Warm Ivory - page and product surfaces", width: 808, height: 740 },
+  { src: asset("02 Core System/Core System/Color/Brand Color/WHITE.png"), alt: "White - cards, sheets, and quiet surfaces", width: 808, height: 740 },
 ];
 
 const FUNCTIONAL_COLOR = [
-  { src: asset("02 Core System/Core System/Functional/Functional Color/INFORMATION.png"), alt: "Information — functional color", width: 800, height: 500 },
-  { src: asset("02 Core System/Core System/Functional/Functional Color/MUTED TEXT.png"), alt: "Muted text — functional color", width: 800, height: 500 },
-  { src: asset("02 Core System/Core System/Functional/Functional Color/SUCCESS.png"), alt: "Success — functional color", width: 800, height: 500 },
+  { src: asset("02 Core System/Core System/Functional/Functional Color/INFORMATION.png"), alt: "Information - functional color", width: 800, height: 500 },
+  { src: asset("02 Core System/Core System/Functional/Functional Color/MUTED TEXT.png"), alt: "Muted text - functional color", width: 800, height: 500 },
+  { src: asset("02 Core System/Core System/Functional/Functional Color/SUCCESS.png"), alt: "Success - functional color", width: 800, height: 500 },
 ];
 
 const PERSONALITY = [
@@ -143,13 +143,13 @@ const PERSONALITY = [
   },
   {
     src: asset("03 Core System/Character Imagery Motion/Photography Direction.png"),
-    alt: "Photography direction — student life should feel lived-in, not staged",
+    alt: "Photography direction - student life should feel lived-in, not staged",
     width: 2200,
     height: 1824,
   },
   {
     src: asset("03 Core System/Character Imagery Motion/Motion Direction.png"),
-    alt: "Motion direction — movement clarifies state, it does not perform emotion",
+    alt: "Motion direction - movement clarifies state, it does not perform emotion",
     width: 1832,
     height: 1824,
   },
@@ -240,7 +240,7 @@ function StyleFrames() {
   };
 
   const lightboxItems = FRAMES.map((item) => ({
-    title: `${item.number} — ${item.title}`,
+    title: `${item.number} - ${item.title}`,
     src: item.src,
     width: item.width,
     height: item.height,
@@ -350,7 +350,7 @@ function StyleFrames() {
                 >
                   <img
                     src={frame.src}
-                    alt={`${frame.number} — ${frame.title}`}
+                    alt={`${frame.number} - ${frame.title}`}
                     width={frame.width}
                     height={frame.height}
                     loading="eager"
@@ -388,7 +388,7 @@ export default function RiseVisualDirection() {
       <section className="py-14 sm:py-16 lg:py-20" style={{ backgroundColor: R.ivory, color: R.ink }}>
         <Canvas className="grid items-end gap-8 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-7">
-            <Eyebrow>17 — Visual Direction</Eyebrow>
+            <Eyebrow>17 - Visual Direction</Eyebrow>
             <h2 className="mt-4 font-display text-[clamp(1.9rem,3.8vw,3.1rem)] font-semibold leading-[1.06] tracking-tight">
               Designing for confidence, clarity, and student control
             </h2>
@@ -409,7 +409,7 @@ export default function RiseVisualDirection() {
           <Reveal className="max-w-sm lg:col-span-5 lg:max-w-none lg:justify-self-end" delay={0.04}>
             <Plate
               src={asset("Header/Header/Product Signal.png")}
-              alt="Foundation Card product signal — a credible starting point, not a shortcut"
+              alt="Foundation Card product signal - a credible starting point, not a shortcut"
               width={1576}
               height={1180}
               priority
@@ -427,7 +427,7 @@ export default function RiseVisualDirection() {
               Financial clarity before visual charm
             </h3>
             <p className="mt-3 max-w-lg text-sm leading-relaxed" style={{ color: R.mute }}>
-              Establish the rules — what stays largest, what yellow may never carry, and where Aaliyah keeps control.
+              Establish the rules - what stays largest, what yellow may never carry, and where Aaliyah keeps control.
             </p>
           </Reveal>
           <div className="mt-8 grid gap-4 sm:gap-5 lg:grid-cols-2">
@@ -448,7 +448,7 @@ export default function RiseVisualDirection() {
               A system where every signal has a job
             </h3>
             <p className="mt-3 max-w-lg text-sm leading-relaxed" style={{ color: R.mute }}>
-              How those rules become visual decisions — color roles, type hierarchy, shape, and labeled navigation.
+              How those rules become visual decisions - color roles, type hierarchy, shape, and labeled navigation.
             </p>
           </Reveal>
 
@@ -470,7 +470,7 @@ export default function RiseVisualDirection() {
           <Reveal className="mt-8">
             <Plate
               src={asset("02 Core System/Core/Typography.png")}
-              alt="Typography — Inter keeps consequential information calm, direct, and scannable"
+              alt="Typography - Inter keeps consequential information calm, direct, and scannable"
               width={4160}
               height={1700}
               className="mx-auto max-h-[min(42vh,26rem)]"
@@ -480,7 +480,7 @@ export default function RiseVisualDirection() {
             <Reveal>
               <Plate
                 src={asset("02 Core System/Core/Shape Language.png")}
-                alt="Shape language — soft enough to welcome, structured enough to trust"
+                alt="Shape language - soft enough to welcome, structured enough to trust"
                 width={1560}
                 height={1688}
                 className="max-h-[22rem]"
@@ -489,7 +489,7 @@ export default function RiseVisualDirection() {
             <Reveal delay={0.04}>
               <Plate
                 src={asset("02 Core System/Core/Iconography.png")}
-                alt="Iconography — recognizable metaphors, reinforced with labels"
+                alt="Iconography - recognizable metaphors, reinforced with labels"
                 width={1580}
                 height={1688}
                 className="max-h-[22rem]"
@@ -507,7 +507,7 @@ export default function RiseVisualDirection() {
               Personality supports the decision. It never becomes the decision.
             </h3>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/55">
-              How the brand gains character — card, Pip, photography, and motion — without overpowering the product.
+              How the brand gains character - card, Pip, photography, and motion - without overpowering the product.
             </p>
           </Reveal>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5">
@@ -528,7 +528,7 @@ export default function RiseVisualDirection() {
               The system earns trust in the moment of choice.
             </h3>
             <p className="mt-3 max-w-lg text-sm leading-relaxed" style={{ color: R.mute }}>
-              Prove the system in real screens — next action first, guidance while the decision can still change, progress without a game, support that leaves the official source in charge.
+              Prove the system in real screens - next action first, guidance while the decision can still change, progress without a game, support that leaves the official source in charge.
             </p>
           </Reveal>
           <div className="mt-8">

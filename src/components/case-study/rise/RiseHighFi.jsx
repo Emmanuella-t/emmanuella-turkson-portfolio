@@ -33,12 +33,12 @@ const MOMENTS = [
       {
         file: "01-welcome.png",
         label: "Welcome",
-        alt: "Rise welcome screen — Your next chapter starts here",
+        alt: "Rise welcome screen - Your next chapter starts here",
       },
       {
         file: "02-home-dashboard.png",
         label: "Home Dashboard",
-        alt: "Rise home dashboard — next action, progress, and tools",
+        alt: "Rise home dashboard - next action, progress, and tools",
       },
     ],
   },
@@ -51,12 +51,12 @@ const MOMENTS = [
       {
         file: "03-foundation-card.png",
         label: "Foundation Card",
-        alt: "Foundation Card screen — starting point and card status",
+        alt: "Foundation Card screen - starting point and card status",
       },
       {
         file: "04-ai-guidance.png",
         label: "Rise Assistant",
-        alt: "Rise Assistant — guidance before a purchase decision",
+        alt: "Rise Assistant - guidance before a purchase decision",
       },
     ],
   },
@@ -69,12 +69,12 @@ const MOMENTS = [
       {
         file: "05-rise-points.png",
         label: "Rise Points",
-        alt: "Rise Points progress — recognition without becoming a scoreboard",
+        alt: "Rise Points progress - recognition without becoming a scoreboard",
       },
       {
         file: "06-resources.png",
         label: "Resource Stack",
-        alt: "Resource Stack — personalized support with a clear next step",
+        alt: "Resource Stack - personalized support with a clear next step",
       },
     ],
   },

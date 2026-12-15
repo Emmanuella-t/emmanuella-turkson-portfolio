@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import RiseCaseStudy from "@/components/case-study/rise/RiseCaseStudy";
 import study from "@/data/caseStudies/rise";
+import { CaseStudyContext } from "@/components/site/basics";
+import { CASE_STUDIES } from "@/data/site";
 
 function setMeta(attr, key, content) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -49,5 +51,10 @@ export default function RiseBySynchrony() {
     };
   }, []);
 
-  return <RiseCaseStudy />;
+  return (
+    <>
+      <CaseStudyContext study={CASE_STUDIES.rise} />
+      <RiseCaseStudy />
+    </>
+  );
 }

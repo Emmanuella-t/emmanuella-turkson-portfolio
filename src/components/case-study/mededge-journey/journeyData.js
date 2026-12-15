@@ -36,7 +36,7 @@ export const JOURNEY_SVG = {
 };
 
 export const JOURNEY_COPY = {
-  eyebrow: "08 — User Journey",
+  eyebrow: "08 - User Journey",
   title: "From patient context to clinical action",
   intro:
     "How MedEdge helps a healthcare professional move from fragmented information toward an evidence-supported, clinician-controlled decision.",
@@ -54,7 +54,7 @@ export const FLOWS_SVG = {
 };
 
 export const FLOWS_COPY = {
-  eyebrow: "09 — User Flows",
+  eyebrow: "09 - User Flows",
   title: "User Flows",
   intro: "From journey stages to clinician-controlled product interactions",
 };
@@ -84,7 +84,7 @@ export const VISUAL_DIRECTION = {
 };
 
 export const VISUAL_DIRECTION_COPY = {
-  eyebrow: "11 — Visual Direction",
+  eyebrow: "11 - Visual Direction",
   title: "Designing for clarity, trust, and clinical control",
   intro:
     "MedEdge’s visual system was designed to reduce cognitive load, distinguish risk from routine information, and make AI-assisted guidance understandable without competing with clinical judgment.",

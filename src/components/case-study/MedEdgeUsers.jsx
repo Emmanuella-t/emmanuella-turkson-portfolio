@@ -71,7 +71,7 @@ function PersonaBlock({ persona, index, reduceMotion }) {
       >
         <motion.div variants={fadeUp}>
           <p className="font-mono text-[11px] tabular-nums tracking-[0.2em] text-cs-accent">
-            {number}
+            {number} · Proto-persona
           </p>
           <h3 className="mt-3 font-body text-[clamp(1.75rem,2.8vw,2.35rem)] font-semibold leading-[1.1] tracking-tight text-cs-ink">
             {persona.name}
@@ -150,7 +150,7 @@ export default function MedEdgeUsers({ users }) {
         transition={{ duration: 0.6, ease: EASE }}
       >
         <p className="font-mono text-xs uppercase tracking-[0.22em] text-cs-muted sm:text-[13px]">
-          06 — Users
+          06 - Users
         </p>
         <h2 className="cs-display-serif mt-5 text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold leading-[1.08] tracking-tight text-cs-ink">
           Defining the user

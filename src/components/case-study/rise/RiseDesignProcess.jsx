@@ -44,7 +44,7 @@ export default function RiseDesignProcess() {
         >
           <img
             src={PROCESS.src}
-            alt="Rise design process — Discover, Define, Map, Sketch, Design, Prototype, and Refine"
+            alt="Rise design process - Discover, Define, Map, Sketch, Design, Prototype, and Refine"
             width={PROCESS.width}
             height={PROCESS.height}
             loading="lazy"
