@@ -33,7 +33,9 @@ function detectHeaderTheme() {
     const cs = getComputedStyle(el);
     // Skip the header and any pinned overlays so we read the real section behind.
     if (tag !== "HTML" && tag !== "BODY") {
-      if (cs.position === "fixed" || cs.position === "sticky") continue;
+      // A section pinned by GSAP is fixed while pinned but is still the page content.
+      const pinned = el.closest && el.closest("[data-pinned]");
+      if ((cs.position === "fixed" || cs.position === "sticky") && !pinned) continue;
       if (el.closest && el.closest("header")) continue;
     }
     const c = parseColor(cs.backgroundColor);
@@ -68,8 +70,13 @@ export default function Layout({ children }) {
       raf = 0;
       setHeaderTheme(detectHeaderTheme());
     };
+    // Re-check once scrolling settles: a pinned section can swap position
+    // (fixed -> relative) on the frame of the last scroll event.
+    let settle = 0;
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
+      clearTimeout(settle);
+      settle = setTimeout(update, 180);
     };
     // Recompute now and after layout settles on route change.
     update();
@@ -83,6 +90,7 @@ export default function Layout({ children }) {
       if (raf) cancelAnimationFrame(raf);
       clearTimeout(t1);
       clearTimeout(t2);
+      clearTimeout(settle);
     };
   }, [location.pathname]);
 
@@ -102,7 +110,7 @@ export default function Layout({ children }) {
 
   const headerBg = dark
     ? isScrolled
-      ? "border-[#3A1A10]/80 bg-[#1C0A08]/92 backdrop-blur-md"
+      ? "border-[#3A1A10]/80 bg-[#1C0A08]/95 backdrop-blur-md"
       : "border-transparent bg-[#1C0A08]"
     : isScrolled
       ? "border-[#D5BCAD]/60 bg-[#FFEDDA]/90 backdrop-blur-md"
@@ -143,9 +151,10 @@ export default function Layout({ children }) {
 
       <div className="fixed left-0 right-0 top-0 z-50">
         <header
-          className={`border-b transition-[background-color,backdrop-filter,border-color] duration-300 ${headerBg}`}
+          style={{ height: "var(--site-header-height)" }}
+          className={`box-border border-b transition-[background-color,backdrop-filter,border-color] duration-300 ${headerBg}`}
         >
-          <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 sm:py-3.5">
+          <nav className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
             <Link
               to={ROUTES.home}
               className="shrink-0 transition-opacity duration-300 hover:opacity-80"

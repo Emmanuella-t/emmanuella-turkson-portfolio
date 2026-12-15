@@ -1,118 +1,201 @@
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Download } from "lucide-react";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 
 import heroPortrait from "../assets/images/hero-portrait.png";
+import { SHELL } from "@/components/site/basics";
+import { Button, Track } from "@/components/site/editorial";
+import { ROUTES } from "@/data/site";
 
-const EASE = [0.22, 1, 0.36, 1];
-import { RESUMES } from "@/data/site";
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-/**
- * Editorial hero — dark chocolate, oversized name, transparent portrait.
- * No mesh / ticker; marquee lives in a separate section below.
+/*
+ * Homepage hero (design plan: the one special moment).
+ *
+ * Three depths: Espresso ground, the name in gold display type, the real
+ * cutout portrait in front. Copy sits in its own column so it can never
+ * cover the face at any width.
+ *
+ * Motion (GSAP, only when motion is allowed):
+ *   - on load, the name rises in line by line, the portrait settles, the
+ *     role line types in;
+ *   - on scroll (1024px and up), the hero pins for 70% of a screen while the
+ *     two halves of the name slide apart and grow behind the portrait, which
+ *     moves at its own slower rate; then it releases;
+ *   - on phones and tablets, no pin: the name drifts apart as the hero scrolls away.
+ * Everything is visible in the HTML; hidden starting states are set by JS.
  */
 export default function Hero() {
-  const reduceMotion = useReducedMotion();
+  const root = useRef(null);
 
-  const scrollToWork = () => {
-    document.getElementById("selected-work")?.scrollIntoView({ behavior: "smooth" });
-  };
+  useGSAP(
+    () => {
+      const q = gsap.utils.selector(root);
+      const headerOffset = () =>
+        parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-header-height")) || 72;
 
-  const reveal = (delay = 0) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 28 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.7, delay, ease: EASE },
-        };
+      const mm = gsap.matchMedia();
+      mm.add(
+        {
+          motion: "(prefers-reduced-motion: no-preference)",
+          desktop: "(min-width: 1024px)",
+        },
+        (ctx) => {
+          const { motion, desktop } = ctx.conditions;
+          if (!motion) return; // Reduced motion: the static layout is the final state.
 
-  const portraitReveal = reduceMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 24 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.85, delay: 0.2, ease: EASE },
-      };
+          // Entrance, once.
+          const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
+          intro
+            .from(q("[data-name-line]"), {
+              clipPath: "inset(100% 0% 0% 0%)",
+              y: 40,
+              duration: 1.1,
+              stagger: 0.12,
+            })
+            .from(q("[data-portrait-img]"), { autoAlpha: 0, y: 28, duration: 1 }, 0.15)
+            .from(q("[data-copy-item]"), { autoAlpha: 0, y: 14, duration: 0.7, stagger: 0.07 }, 0.4)
+            .fromTo(
+              q("[data-role-line]"),
+              { clipPath: "inset(0% 100% 0% 0%)" },
+              { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "steps(36)" },
+              0.6,
+            );
+
+          const [first, last] = q("[data-name-line]");
+
+          if (desktop) {
+            // Pinned intro: at most one screen of scrolling (here 70%).
+            gsap
+              .timeline({
+                defaults: { ease: "none" },
+                scrollTrigger: {
+                  trigger: root.current,
+                  start: () => `top ${headerOffset()}px`,
+                  end: "+=70%",
+                  pin: true,
+                  scrub: 0.6,
+                  anticipatePin: 1,
+                  invalidateOnRefresh: true,
+                },
+              })
+              .to(first, { xPercent: -9, scale: 1.12, transformOrigin: "0% 50%" }, 0)
+              .to(last, { xPercent: 9, scale: 1.12, transformOrigin: "100% 50%" }, 0)
+              // The portrait grows from its base at its own, slower rate.
+              .to(q("[data-portrait]"), { scale: 1.045, transformOrigin: "50% 100%" }, 0);
+          } else {
+            gsap
+              .timeline({
+                defaults: { ease: "none" },
+                scrollTrigger: {
+                  trigger: root.current,
+                  start: () => `top ${headerOffset()}px`,
+                  end: "bottom top",
+                  scrub: 0.4,
+                  invalidateOnRefresh: true,
+                },
+              })
+              .to(first, { xPercent: -6 }, 0)
+              .to(last, { xPercent: 6 }, 0);
+          }
+        },
+      );
+
+      // Fonts change the name's size; recalculate trigger positions once loaded.
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    },
+    { scope: root },
+  );
 
   return (
     <section
+      ref={root}
       id="top"
-      className="relative min-h-[calc(100dvh-var(--site-header-height))] overflow-x-clip bg-[#1C0A08]"
+      data-pinned
+      aria-labelledby="hero-name"
+      className="hero relative isolate overflow-hidden bg-brand-espresso text-brand-vellum"
+      style={{ minHeight: "calc(100svh - var(--site-header-height))" }}
     >
-      <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-var(--site-header-height))] w-full max-w-7xl items-end px-4 sm:px-6 lg:px-8">
-        <div className="grid w-full grid-cols-1 items-end gap-6 pt-8 md:grid-cols-12 md:gap-6 lg:gap-10">
-          {/* Copy */}
-          <div className="relative z-20 min-w-0 pb-6 text-center md:col-span-6 md:pb-16 md:text-left lg:col-span-5 lg:pb-20">
-            <motion.p
-              {...reveal(0)}
-              className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E0A13A] sm:text-[11px]"
-            >
-              Currently open to 2027 internship and new-grad opportunities
-            </motion.p>
+      <div
+        className={`${SHELL} relative flex flex-col`}
+        style={{ minHeight: "calc(100svh - var(--site-header-height))" }}
+      >
+        {/* Top line */}
+        <div className="relative z-20 flex items-start justify-between gap-6 pt-5 sm:pt-7">
+          <p className="max-w-[34ch] md:max-w-none font-mono text-[10.5px] font-medium uppercase leading-relaxed tracking-[0.18em] text-brand-goldlit sm:text-[11px]">
+            Open to 2027 new-grad roles · Software engineering &amp; product design
+          </p>
+          <p className="hidden shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-brand-goldlit md:block">
+            Full-stack · ML/AI · UX research
+          </p>
+        </div>
 
-            <motion.h1
-              {...reveal(0.08)}
-              className="mt-5 font-display text-[clamp(3.5rem,12vw,7.5rem)] font-semibold leading-[0.88] tracking-tight text-[#FFEDAD]"
-            >
-              <span className="block">Emmanuella</span>
-              <span className="block text-[#E0A13A]">Turkson</span>
-            </motion.h1>
+        {/* Depth 2: the name. In flow on phones and tablets, a layer behind everything from 1024px. */}
+        <h1
+          id="hero-name"
+          data-name
+          className="hero-name pointer-events-none relative z-0 mt-6 select-none font-display font-semibold uppercase text-brand-gold lg:absolute lg:mt-0"
+        >
+          <span data-name-line className="block will-change-transform">
+            Emmanuella
+          </span>
+          <span data-name-line className="block text-right will-change-transform">
+            Turkson
+          </span>
+        </h1>
 
-            <motion.p
-              {...reveal(0.18)}
-              className="mt-5 font-body text-base font-medium tracking-wide text-[#FFEDAD]/90 sm:text-lg"
-            >
-              Software Engineer · ML/AI · Product &amp; UX Design
-            </motion.p>
-
-            <motion.p
-              {...reveal(0.26)}
-              className="mx-auto mt-5 max-w-md font-body text-sm leading-relaxed text-[#FFEDAD]/70 sm:text-base md:mx-0"
-            >
-              I design and build thoughtful digital products that connect
-              technology, people, and meaningful impact.
-            </motion.p>
-
-            <motion.div
-              {...reveal(0.36)}
-              className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center md:justify-start"
-            >
-              <button
-                type="button"
-                onClick={scrollToWork}
-                className="inline-flex h-12 items-center justify-center rounded-full bg-[#BC7821] px-7 font-body text-sm font-semibold text-[#1C0A08] transition-colors hover:bg-[#E0A13A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0A13A]"
-              >
-                View Selected Work
-              </button>
-              <a
-                href={RESUMES.swe.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#BC7821]/70 px-7 font-body text-sm font-semibold text-[#FFEDAD] transition-colors hover:border-[#E0A13A] hover:text-[#E0A13A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0A13A]"
-              >
-                SWE Résumé
-                <Download size={16} aria-hidden />
-                <span className="sr-only">(PDF, opens in a new tab)</span>
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Portrait — bottom-right, unframed, native aspect */}
-          <motion.div
-            {...portraitReveal}
-            className="relative z-10 flex w-full min-w-0 items-end justify-center overflow-hidden md:col-span-6 md:justify-end lg:col-span-7"
+        {/* Depth 3 and copy: separate columns so text never covers the face. */}
+        <div className="relative z-10 mt-auto grid grid-cols-1 items-end gap-x-10 lg:grid-cols-12">
+          <div
+            data-portrait
+            className="order-1 -mt-[7vw] flex justify-center lg:order-2 lg:col-span-7 lg:mt-0 lg:justify-end"
           >
             <img
+              data-portrait-img
               src={heroPortrait}
               alt="Portrait of Emmanuella Turkson"
               width={544}
               height={467}
               draggable={false}
-              decoding="async"
-              className="pointer-events-none block h-auto w-[min(82vw,18rem)] max-w-full object-contain object-bottom select-none sm:w-[min(58vw,22rem)] md:w-[min(100%,28rem)] lg:w-[min(100%,34rem)] xl:w-[min(100%,36rem)]"
+              fetchpriority="high"
+              className="hero-portrait pointer-events-none block h-auto select-none object-contain object-bottom"
             />
-          </motion.div>
+          </div>
+
+          <div className="relative z-20 order-2 pb-10 pt-8 md:max-w-[36rem] lg:order-1 lg:col-span-5 lg:max-w-none lg:pb-16 lg:pt-0">
+            <p
+              data-copy-item
+              className="font-body text-[clamp(1.15rem,1.7vw,1.5rem)] leading-tight text-brand-vellum"
+            >
+              <span data-role-line className="inline-block">
+                <Track kind="design" className="text-[1.18em]">Product Designer</Track>
+                <span className="mx-2 font-display text-[1.1em] text-brand-goldlit">&amp;</span>
+                <Track kind="eng" className="text-[0.86em]">Software Engineer</Track>
+              </span>
+            </p>
+            <p
+              data-copy-item
+              className="mt-5 font-display text-[clamp(2.25rem,4.2vw,3.75rem)] font-semibold leading-[0.98] tracking-[-0.015em]"
+            >
+              I design products and build them.
+            </p>
+            <p
+              data-copy-item
+              className="mt-5 max-w-[46ch] font-body text-[16px] leading-relaxed text-brand-vellum/80 sm:text-[17px]"
+            >
+              I build full-stack and ML systems, from LLM security evaluation at Dell to ML research at Berkeley Lab,
+              and I design the products around them, from user research to tested prototype.
+            </p>
+            <div data-copy-item className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button to={ROUTES.engineering} variant="solid">
+                Engineering work
+              </Button>
+              <Button to={ROUTES.design} variant="line" t="dark">
+                Design case studies
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

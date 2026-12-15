@@ -567,3 +567,36 @@ button:focus-visible {
     }
   }
 }
+
+/* Homepage hero: sizes depend on both width and height so the name, portrait
+   and copy keep their places on short and tall screens. */
+@layer components {
+  .hero-name {
+    font-size: min(13.2vw, 24svh);
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+  }
+  .hero-name > span {
+    white-space: nowrap;
+  }
+  .hero-portrait {
+    width: min(86vw, 26rem);
+  }
+  @media (min-width: 768px) {
+    .hero-portrait {
+      width: min(70vw, 30rem);
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-name {
+      /* Same content edges as the shell (lg padding). */
+      left: 2rem;
+      right: 2rem;
+      top: calc(4.5rem + 2svh);
+      font-size: min(12.4vw, 25svh);
+    }
+    .hero-portrait {
+      width: min(100%, 40rem, calc((100svh - var(--site-header-height)) * 0.78 * 544 / 467));
+    }
+  }
+}
