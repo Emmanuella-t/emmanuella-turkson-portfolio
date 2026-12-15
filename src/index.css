@@ -653,9 +653,21 @@ button:focus-visible {
     width: 100%;
     padding: 3rem clamp(1rem, 4vw, 4rem);
   }
+  /* Both titles get the same box, so titles, small lines and arrows sit at
+     the same heights in the two doors even though the faces differ. */
   .door-title {
-    display: block;
+    display: flex;
+    align-items: flex-end;
+    height: clamp(2.75rem, min(5.6vw, 11svh), 5.5rem);
     line-height: 1;
+  }
+  /* The Design door mirrors the Engineering door: right-aligned. */
+  .door-design .door-inner {
+    align-items: flex-end;
+    text-align: right;
+  }
+  .door-design .door-title {
+    justify-content: flex-end;
   }
   @media (hover: hover) and (pointer: fine) {
     .door-eng:hover {
@@ -697,8 +709,9 @@ button:focus-visible {
     .door-inner {
       padding-inline: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
     }
+    /* Same distance from the right edge as Engineering's content from the left. */
     .door-design .door-inner {
-      padding-inline: 4rem;
+      padding-left: 4rem;
     }
   }
 
