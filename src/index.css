@@ -853,19 +853,13 @@ button:focus-visible {
   }
   .cert-card:focus-visible { outline-offset: 4px; }
 
-  /* Desktop with motion: a layered, slightly rotated spread. */
+  /* Desktop with motion (/engineering): a staggered, slightly rotated spread. */
+  @media (min-width: 1024px) {
+    .cert-spread { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.5rem; row-gap: 3rem; }
+  }
   @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-    .cert-spread {
-      display: block;
-      position: relative;
-      aspect-ratio: 3 / 2;
-    }
-    .cert-slot {
-      position: absolute;
-      left: var(--x);
-      top: var(--y);
-      width: 31%;
-    }
+    .cert-slot { position: relative; }
+    .cert-slot:nth-child(3n + 2) { margin-top: 3.5rem; margin-bottom: -3.5rem; }
     .cert-slot:hover,
     .cert-slot:focus-within { z-index: 5; }
     .cert-card { transform: rotate(var(--r)); }
@@ -873,6 +867,45 @@ button:focus-visible {
     .cert-card:focus-visible {
       transform: rotate(0deg) translateY(-10px) scale(1.03);
       box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.8);
+    }
+  }
+
+  /* Homepage certificate deck (Recognition). Tidy row by default; GSAP fans it. */
+  .cert-deck {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+  }
+  @media (min-width: 768px) {
+    .cert-deck { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .cert-deck { grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 1.25rem; }
+  }
+  .deck-slot { position: relative; z-index: var(--z, 1); }
+  .deck-slot:hover,
+  .deck-slot:focus-within { z-index: 40; }
+  .deck-card {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border-radius: 6px;
+    background: var(--brand-cream, #FFEDDA);
+    padding: 7px;
+    box-shadow: 0 16px 36px -20px rgb(0 0 0 / 0.75);
+    transition: box-shadow 0.4s var(--ease-out);
+  }
+  .deck-card:focus-visible { outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .deck-card {
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+    }
+    .deck-card:hover,
+    .deck-card:focus-visible {
+      transform: rotate(0deg) translateY(-14px) scale(1.05);
+      box-shadow: 0 34px 60px -26px rgb(0 0 0 / 0.85);
     }
   }
 
@@ -899,4 +932,6 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .cert-dialog[open] { animation: none; }
   .cert-card { transition: none; }
+  .deck-card:hover,
+  .deck-card:focus-visible { box-shadow: 0 0 0 2px var(--brand-goldlit, #E0A13A); }
 }

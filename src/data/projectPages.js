@@ -10,14 +10,13 @@
 
 export const PROJECT_PAGES = {
   "career-match": {
-    eyebrow: "Full-stack ML product · Personal project",
+    eyebrow: "Full-stack ML product · Personal project · March 2026",
     problem: [
       "Résumé screeners that count shared keywords reward the words a résumé repeats, not the experience behind them, and they rarely say why one résumé ranks above another.",
       "Career Match ranks how well a résumé fits a job and explains the result: matched, missing and weak skills, with safeguards against keyword stuffing and negated claims.",
     ],
     role: {
-      text: "I designed the product and built it end to end: the Python ML package, the FastAPI service and the Next.js app.",
-      todo: "[TODO: team, if any, and project timeline]",
+      text: "Personal project, March 2026. I designed the product and built it end to end: the Python ML package, the FastAPI service and the Next.js app.",
     },
     stack: [
       { group: "Product", items: ["Next.js", "TypeScript", "Clerk (sign-in)"] },
@@ -75,14 +74,13 @@ export const PROJECT_PAGES = {
   },
 
   "decision-debt-tracker": {
-    eyebrow: "Web app + Python CLI · Personal project",
+    eyebrow: "Web app + Python CLI · Personal project · October 2026",
     problem: [
       "Open decisions quietly hold work up, and the longer they stay open the more they cost. Most task tools track the work, not the decisions blocking it.",
       "Decision Debt Tracker gives each open decision a debt score that grows over time, shows what it's blocked on, and suggests the next step.",
     ],
     role: {
-      text: "I designed and built both interfaces: the Next.js web app and the Python command-line tool.",
-      todo: "[TODO: project timeline]",
+      text: "Personal project, October 2026. I designed and built both interfaces: the Next.js web app and the Python command-line tool.",
     },
     stack: [
       { group: "Web app", items: ["Next.js 16", "TypeScript", "Tailwind CSS", "Framer Motion", "Vitest"] },

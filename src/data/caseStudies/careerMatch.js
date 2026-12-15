@@ -15,7 +15,7 @@ export default {
   overview: {
     product: "Career Match",
     role: "Product Designer · ML Engineer · Full-stack builder",
-    timeline: "Ongoing development",
+    timeline: "March 2026 · Personal project",
     tools: "Python, FastAPI, MiniLM, Next.js, Figma",
     status: "Development matchers + product prototype (not a production hiring model)",
   },

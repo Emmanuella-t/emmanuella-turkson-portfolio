@@ -242,7 +242,7 @@ export const CASE_STUDIES = {
     title: "Career Match",
     to: ROUTES.caseStudies.careerMatch,
     project: ROUTES.projects.careerMatch,
-    context: "Personal project · AI product · Ongoing · Product Designer & full-stack builder · [TODO: team]",
+    context: "Personal project · AI product · March 2026 · Product Designer & full-stack builder",
     strip: {
       role: "Product Designer & builder",
       project: "AI career matching",
@@ -263,6 +263,24 @@ export const DESIGN_ORDER = [
 /* ------------------------------------------------------------------ */
 /* Awards (brief section 7)                                            */
 /* ------------------------------------------------------------------ */
+
+/**
+ * Organizer and affiliation logos, keyed by `org`. Each file is the official logo
+ * from the organization's own website, unchanged (approved by Emmanuella 2026-12-15).
+ * Shown on small cream tiles so every logo keeps its own colours.
+ * - synchrony: synchrony.com/syc/img/synchrony_prylogo_twocolor.png
+ * - rewriting-the-code: header logo SVG on rewritingthecode.org
+ * - hbcufi: site logo on hbcufi.org (HBCU Founders Initiative), transparent margin trimmed
+ * - colorstack: header logo on colorstack.org
+ * - girls-who-code: header logo SVG on girlswhocode.com
+ */
+export const LOGOS = {
+  synchrony: { src: "/logos/synchrony.png", w: 669, h: 116, name: "Synchrony" },
+  "rewriting-the-code": { src: "/logos/rewriting-the-code.svg", w: 165, h: 42, name: "Rewriting the Code" },
+  hbcufi: { src: "/logos/hbcufi.png", w: 480, h: 317, name: "HBCU Founders Initiative" },
+  colorstack: { src: "/logos/colorstack.png", w: 422, h: 64, name: "ColorStack" },
+  "girls-who-code": { src: "/logos/girls-who-code.svg", w: 130, h: 55, name: "Girls Who Code" },
+};
 
 export const AWARDS = [
   {
@@ -322,13 +340,21 @@ export const SKILLS = {
 /* ------------------------------------------------------------------ */
 
 export const CERTIFICATES = [
-  { name: "Building RAG Agents with LLMs", issuer: "NVIDIA Deep Learning Institute", date: "Oct 2026", file: "nvidiapost.png", slug: "nvidia-rag-agents", card: [640, 528], full: [802, 662] },
-  { name: "Generative AI Essentials: Using LLMs to Work with Data", issuer: "IBM SkillsBuild", date: "Oct 2026", file: "genAi.png", slug: "ibm-genai-essentials", card: [640, 501], full: [698, 546] },
-  { name: "Build an AI Agent", issuer: "IBM SkillsBuild", date: "Jul 2026", file: "ibm ai agent.png", slug: "ibm-build-ai-agent", card: [640, 489], full: [816, 624] },
-  { name: "Arkansas Summer Research Institute - Certificate of Completion", issuer: "Arkansas NSF EPSCoR", date: "Jun 2023", file: "ASRI 2023 CERT Turkson.pdf.pdf", slug: "asri-2023", card: [640, 495], full: [1600, 1236] },
-  // Issuer left off until Emmanuella confirms it (both certificates show the DataCamp name).
-  // Images: public/certificates/<slug>.webp and <slug>-card.webp, made from the files in
-  // .claude/docs/Supporting-documents.
-  { name: "Introduction to Deep Learning in Python", issuer: null, date: "May 2024", file: "Deep Learning certificate.pdf", slug: "deep-learning-python", card: [640, 369], full: [1600, 923] },
-  { name: "CI/CD for Machine Learning", issuer: null, date: "Apr 2024", file: "ML certificate.pdf", slug: "cicd-for-ml", card: [640, 369], full: [1600, 923] },
-];
+  // Order set by Emmanuella (2026-12-15). Images: public/certificates/<slug>.webp and
+  // <slug>-card.webp, made from .claude/docs/Supporting-documents with every certificate
+  // number, credential ID and verification link painted out. `home` = shown on the homepage.
+  { name: "Building RAG Agents with LLMs", issuer: "NVIDIA Deep Learning Institute", date: "Oct 7, 2026", slug: "nvidia-rag-agents", card: [640, 528], full: [802, 662], home: true },
+  { name: "Generative AI Essentials: Using LLMs to Work with Data", issuer: "IBM SkillsBuild", date: "Oct 8, 2026", slug: "ibm-genai-essentials", card: [640, 501], full: [698, 546], home: true },
+  { name: "Build an AI Agent", issuer: "IBM SkillsBuild", date: "Jul 9, 2026", slug: "ibm-build-ai-agent", card: [640, 489], full: [816, 624], home: true },
+  // Not in Supporting-documents yet: hidden until the file is added and converted.
+  { name: "AI Fundamentals", issuer: "IBM SkillsBuild", date: null, slug: "ibm-ai-fundamentals", card: null, full: null, home: true, pending: true },
+  { name: "CI/CD for Machine Learning", issuer: "DataCamp", date: "Apr 1, 2024", slug: "cicd-for-ml", card: [640, 369], full: [1600, 923], home: true },
+  { name: "Introduction to Deep Learning in Python", issuer: "DataCamp", date: "May 1, 2024", slug: "deep-learning-python", card: [640, 369], full: [1600, 923], home: true },
+  { name: "Introduction to Data Science in Python", issuer: "DataCamp", date: "Apr 30, 2024", slug: "data-science-python", card: [640, 369], full: [1600, 923] },
+  { name: "Introduction to Object-Oriented Programming in Python", issuer: "DataCamp", date: "Apr 30, 2024", slug: "oop-python", card: [640, 369], full: [1600, 923] },
+  { name: "Introduction to Python", issuer: "DataCamp", date: "Apr 17, 2024", slug: "intro-python", card: [640, 369], full: [1600, 923] },
+  { name: "Intermediate Python", issuer: "DataCamp", date: "Feb 29, 2024", slug: "intermediate-python", card: [640, 369], full: [1600, 923] },
+  { name: "Arkansas Summer Research Institute - Certificate of Completion", issuer: "Arkansas NSF EPSCoR", date: "Jun 2023", slug: "asri-2023", card: [640, 495], full: [1600, 1236] },
+].filter((c) => !c.pending);
+
+export const HOME_CERTIFICATES = CERTIFICATES.filter((c) => c.home);

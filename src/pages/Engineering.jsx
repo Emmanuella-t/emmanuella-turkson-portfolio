@@ -9,19 +9,24 @@ import { EXPERIENCE, PROJECTS, ROUTES } from "@/data/site";
 
 /* Brief, section 4: projects first ("View my work"), then experience. No other items. */
 const PROJECTS_SHOWN = [
-  { project: PROJECTS.careerMatch, kicker: "Full-stack ML product", image: { src: "/home/career-match.webp", w: 1448, h: 1086 } },
-  { project: PROJECTS.decisionDebtTracker, kicker: "Web app + Python CLI", image: { src: "/engineering/decision-debt-tracker.webp", w: 1440, h: 900 } },
+  { project: PROJECTS.careerMatch, kicker: "Full-stack ML product · March 2026", image: { src: "/home/career-match.webp", w: 1448, h: 1086 } },
+  { project: PROJECTS.decisionDebtTracker, kicker: "Web app + Python CLI · October 2026", image: { src: "/engineering/decision-debt-tracker.webp", w: 1440, h: 900 } },
   { project: PROJECTS.safeguard, kicker: "Educational website", image: { src: "/engineering/safeguard.webp", w: 1440, h: 900 } },
 ];
-const EXPERIENCE_SHOWN = [EXPERIENCE.dell, EXPERIENCE.berkeleyLab];
+// CFPB restored at Emmanuella's request (2026-12-15), shown with its acronym.
+const EXPERIENCE_SHOWN = [
+  { e: EXPERIENCE.dell },
+  { e: EXPERIENCE.berkeleyLab },
+  { e: EXPERIENCE.cfpb, name: "Consumer Financial Protection Bureau (CFPB)" },
+];
 
-function ExperienceEntry({ e }) {
+function ExperienceEntry({ e, name }) {
   return (
     <li data-row className="grid gap-x-10 gap-y-4 py-10 md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1.3fr)] md:py-12">
       <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-brand-goldlit md:pt-2">{e.dates}</p>
       <div>
         <h3 className="font-display text-[clamp(1.7rem,2.8vw,2.4rem)] font-semibold leading-[1.05] text-brand-vellum">
-          {e.company}
+          {name ?? e.company}
         </h3>
         <p className="mt-2 font-body text-[15px] text-brand-vellum/75">
           {e.role} · {e.location}
@@ -44,9 +49,11 @@ function ExperienceEntry({ e }) {
             ))}
           </ul>
         )}
-        <TextLink t="dark" to={e.deepDive} className="mt-5 min-h-[44px]">
-          Read the deep dive<span className="sr-only">: {e.shortCompany ?? e.company}</span>
-        </TextLink>
+        {e.deepDive && (
+          <TextLink t="dark" to={e.deepDive} className="mt-5 min-h-[44px]">
+            Read the deep dive<span className="sr-only">: {e.shortCompany ?? e.company}</span>
+          </TextLink>
+        )}
       </div>
     </li>
   );
@@ -86,8 +93,8 @@ export default function Engineering() {
             Engineering <Track kind="eng">experience</Track>
           </SectionHeading>
           <ul className="mt-10 divide-y divide-brand-vellum/15 border-y border-brand-vellum/15">
-            {EXPERIENCE_SHOWN.map((e) => (
-              <ExperienceEntry key={e.id} e={e} />
+            {EXPERIENCE_SHOWN.map((x) => (
+              <ExperienceEntry key={x.e.id} {...x} />
             ))}
           </ul>
           <div className="mt-10 flex flex-wrap gap-x-10">

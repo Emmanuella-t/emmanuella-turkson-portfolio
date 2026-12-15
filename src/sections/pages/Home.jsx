@@ -4,10 +4,11 @@ import { Link } from "react-router-dom";
 import Hero from "@/sections/Hero";
 import SectionPill from "@/components/site/SectionPill";
 import CaseStudyFeature from "@/components/site/CaseStudyFeature";
+import CertificateDeck from "@/components/site/CertificateDeck";
 import useSectionMotion from "@/components/site/useSectionMotion";
 import { SHELL, ResumeLinks } from "@/components/site/basics";
 import { SectionHeading, TextLink, Track } from "@/components/site/editorial";
-import { AWARDS, DESIGN_ORDER, FEATURED_EXPERIENCE, ROUTES } from "@/data/site";
+import { AWARDS, DESIGN_ORDER, FEATURED_EXPERIENCE, LOGOS, ROUTES } from "@/data/site";
 
 const PILL_SECTIONS = [
   { id: "selected-work", label: "Work" },
@@ -42,6 +43,18 @@ function ExperienceRow({ item }) {
   );
 }
 
+/* An organization's official logo on a small cream tile, unchanged. The text beside it names the org. */
+function LogoTile({ org, size = "md" }) {
+  const logo = LOGOS[org];
+  if (!logo) return null;
+  const box = size === "sm" ? "h-10 w-[6.5rem] px-2.5 py-2" : "h-14 w-[9.5rem] px-4 py-3";
+  return (
+    <span className={`inline-flex shrink-0 items-center justify-center rounded-[6px] bg-brand-cream ${box}`}>
+      <img src={logo.src} width={logo.w} height={logo.h} alt="" loading="lazy" decoding="async" className="max-h-full max-w-full object-contain" />
+    </span>
+  );
+}
+
 function Awards() {
   const [wins, ...rest] = AWARDS;
   return (
@@ -49,7 +62,7 @@ function Awards() {
       id="awards"
       style={anchorStyle}
       aria-labelledby="awards-title"
-      className="bg-brand-espresso py-[clamp(88px,12vw,150px)] text-brand-vellum"
+      className="overflow-x-clip bg-brand-espresso py-[clamp(88px,12vw,150px)] text-brand-vellum"
     >
       <div className={SHELL}>
         <SectionHeading t="dark" eyebrow="Awards & honors" id="awards-title">
@@ -63,10 +76,10 @@ function Awards() {
           {wins.items.map((a) => (
             <li
               key={a.label}
-              className="grid gap-x-8 gap-y-1 border-b border-brand-vellum/15 py-5 md:grid-cols-[9rem_minmax(0,1fr)] md:items-baseline md:py-6"
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-2 border-b border-brand-vellum/15 py-5 md:grid-cols-[9rem_minmax(0,1fr)_auto] md:gap-x-8 md:py-6"
             >
               <p
-                className={`font-mono text-[11px] font-medium uppercase tracking-[0.18em] ${
+                className={`col-span-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] md:col-span-1 ${
                   a.result === "Winner" ? "text-brand-goldlit" : "text-brand-vellum/70"
                 }`}
               >
@@ -87,6 +100,7 @@ function Awards() {
                   )}
                 </span>
               </span>
+              <LogoTile org={a.org} />
             </li>
           ))}
         </ul>
@@ -99,13 +113,19 @@ function Awards() {
               </h3>
               <ul className="mt-4 space-y-2.5 border-t border-brand-vellum/15 pt-4">
                 {g.items.map((a) => (
-                  <li key={a.label} className="font-body text-[16px] leading-snug text-brand-vellum/90">
+                  <li key={a.label} className="flex items-center gap-4 font-body text-[16px] leading-snug text-brand-vellum/90">
+                    {a.org && <LogoTile org={a.org} size="sm" />}
                     {a.label}
                   </li>
                 ))}
               </ul>
             </div>
           ))}
+        </div>
+
+        <div className="mt-16 lg:mt-20">
+          <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-brand-goldlit">Certificates</h3>
+          <CertificateDeck />
         </div>
       </div>
     </section>
