@@ -54,7 +54,6 @@ const GROUPS = [
         points: [
           "Led the redesign of Zoom's accessibility features for hearing-impaired users",
           "Designed AI sign language avatar feature",
-          "Conducted user research and usability testing with deaf community",
           "Created comprehensive design system and documentation",
         ],
       },

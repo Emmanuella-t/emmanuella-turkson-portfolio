@@ -208,7 +208,7 @@ export default function Hero() {
         <div className={`story-controls ${SHELL} relative z-40 pt-3`}>
           {/* Fixed lines: visible on load, not part of the beats. */}
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pt-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-brand-goldlit sm:text-[11px]">
-            <p>Open to 2027 new-grad roles</p>
+            <p>Open to full-time roles · Starting 2027</p>
             <p>Full-stack · ML/AI · UX research</p>
           </div>
           <div className="flex items-center justify-between gap-6">

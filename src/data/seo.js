@@ -15,7 +15,7 @@ export const SEO = {
   [ROUTES.home]: {
     title: `${NAME} - Software Engineer & Product Designer`,
     description:
-      "Computer Science student at Philander Smith University (May 2027). I build full-stack and ML systems and design for high-stakes decisions in clinical care, accessibility and money. Open to 2027 new-grad roles.",
+      "Computer Science student at Philander Smith University (May 2027). I build full-stack and ML systems and design for high-stakes decisions in clinical care, accessibility and money. Open to full-time roles · Starting 2027.",
   },
   [ROUTES.engineering]: {
     title: t("Engineering"),

@@ -372,7 +372,7 @@ export default {
       },
       {
         label: 'Participants',
-        text: '4 participants who regularly use virtual meeting platforms, including 3 Deaf or hard-of-hearing participants.',
+        text: '4 participants who regularly use virtual meeting platforms.',
       },
       {
         label: 'Tasks',

@@ -100,7 +100,7 @@ export default function SiteFooter() {
       <div id="footer-links" className={`${SHELL} mt-[clamp(56px,8vw,96px)]`}>
         <div className="grid gap-12 border-t border-brand-vellum/15 pt-10 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-6">
-            <Eyebrow t="dark">Open to 2027 new-grad roles</Eyebrow>
+            <Eyebrow t="dark">Open to full-time roles · Starting 2027</Eyebrow>
             <a
               href={`mailto:${PERSON.email}`}
               className="link-draw mt-4 inline-block font-display text-[clamp(1.75rem,3.6vw,3rem)] font-medium leading-tight text-brand-vellum transition-colors duration-200 hover:text-brand-goldlit"
