@@ -21,7 +21,7 @@ export default {
     why: "To create a more inclusive Zoom experience where users can follow conversations, contribute confidently, and review important information without depending entirely on external tools.",
     teamOwnership:
       "This was a three-person team project. I worked as the UI/UX Designer alongside Anyomi Selasi, Project Manager, and Olaoluwa James, Software Developer. I owned the user experience and interface design for the accessibility concept. I did not own project management or engineering implementation.",
-    duration: "November 2024",
+    duration: "June 2024",
     role: "UX/UI Designer and Accessibility Advocate",
     team: null,
     tools: "Figma, User Research",

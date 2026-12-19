@@ -213,7 +213,7 @@ export const CASE_STUDIES = {
     id: "zoom",
     title: "Zoom Accessibility Redesign",
     to: ROUTES.caseStudies.zoom,
-    context: "Concept redesign · Accessibility · Three-person team · November 2024 · UI/UX Designer",
+    context: "Concept redesign · Accessibility · Three-person team · June 2024 · UI/UX Designer",
     strip: { role: "UI/UX Designer", project: "Accessibility redesign · Concept", outcome: "Accessibility · Deaf and hard-of-hearing users" },
     outcome: "Accessibility · Deaf and hard-of-hearing users", // confirmed by Emmanuella
     showOutcomeInContext: false, // the context line already says "Accessibility"
