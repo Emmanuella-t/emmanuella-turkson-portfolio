@@ -12,6 +12,8 @@
     "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/league-spartan": "^5.3.1",
+    "@fontsource-variable/montserrat": "^5.3.1",
     "@gsap/react": "^2.1.2",
     "@hello-pangea/dnd": "^17.0.0",
     "@hookform/resolvers": "^4.1.2",

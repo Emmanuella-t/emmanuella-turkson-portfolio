@@ -5,6 +5,7 @@ import PageNotFound from "@/components/PageNotFound";
 import ScrollToTop from "@/components/ScrollToTop";
 import Seo from "@/components/Seo";
 import SmoothScroll from "@/components/site/SmoothScroll";
+import CareerMatchTransition from "@/components/career-match-project/CareerMatchTransition";
 import { MotionHydration } from "@/lib/motion";
 
 import { LEGACY_REDIRECTS, ROUTES } from "@/data/site";
@@ -15,6 +16,7 @@ function Root() {
       <Seo />
       <ScrollToTop />
       <SmoothScroll />
+      <CareerMatchTransition />
       <Layout>
         <MotionHydration>
           <Outlet />
@@ -40,7 +42,7 @@ export const PAGES = [
   [ROUTES.experience, page(() => import("@/sections/pages/Experience"))],
   [ROUTES.about, page(() => import("@/sections/pages/About"))],
   [ROUTES.contact, page(() => import("@/sections/pages/Contact"))],
-  [ROUTES.projects.careerMatch, page(() => import("@/pages/ProjectPage"), { id: "career-match" })],
+  [ROUTES.projects.careerMatch, page(() => import("@/pages/CareerMatchProject"))],
   [ROUTES.projects.decisionDebtTracker, page(() => import("@/pages/ProjectPage"), { id: "decision-debt-tracker" })],
   [ROUTES.caseStudies.zoom, page(() => import("@/pages/ZoomRedesign"))],
   [ROUTES.caseStudies.rise, page(() => import("@/pages/RiseBySynchrony"))],

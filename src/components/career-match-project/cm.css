@@ -1,0 +1,312 @@
+/*
+ * Career Match project page. Fonts and colours from the Career Match brand
+ * (frontend/CareerMatch_Logo_Kit); the portfolio header and footer keep their own.
+ * Everything is visible by default; hidden starting states are set from JS only.
+ */
+@import "@fontsource-variable/league-spartan/wght.css";
+@import "@fontsource-variable/montserrat/wght.css";
+
+.cm {
+  --cm-ever: #173f35;
+  --cm-green: #2ebb68;
+  --cm-mint: #8fdfc4;
+  --cm-tangerine: #f28c52;
+  --cm-ivory: #faf8f2;
+  --cm-sage: #e8f2ec;
+  --cm-ink: #202724;
+  --cm-stone: #68716c;
+  --cm-line: rgb(23 63 53 / 0.14);
+  --cm-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--cm-ivory);
+  color: var(--cm-ink);
+  font-family: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+/* Stone Gray reaches 4.4:1 on Sage Mist; one step darker there keeps small labels at AA. */
+.cm-sage-ground,
+.cm-row[aria-pressed="true"] {
+  --cm-stone: #636c67;
+}
+.cm p {
+  text-wrap: pretty;
+}
+.cm-display {
+  font-family: "League Spartan Variable", "Montserrat Variable", ui-sans-serif, sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.cm-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--cm-stone);
+  font-variant-ligatures: none;
+}
+.cm-dark .cm-tech {
+  color: var(--cm-mint);
+}
+.cm-dark {
+  background: var(--cm-ever);
+  color: var(--cm-ivory);
+}
+
+/* Controls: pills and segments. */
+.cm-pill {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--cm-line);
+  padding: 0 18px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 160ms var(--cm-ease), color 160ms var(--cm-ease), border-color 160ms var(--cm-ease),
+    transform 160ms var(--cm-ease);
+}
+.cm-pill:active {
+  transform: scale(0.97);
+}
+.cm-pill[aria-pressed="true"] {
+  background: var(--cm-ever);
+  border-color: var(--cm-ever);
+  color: var(--cm-ivory);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cm-pill[aria-pressed="false"]:hover {
+    border-color: var(--cm-ever);
+  }
+}
+.cm-seg {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--cm-sage);
+  gap: 2px;
+}
+.cm-seg button {
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0 14px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--cm-ever);
+  transition: background-color 180ms var(--cm-ease), color 180ms var(--cm-ease), transform 160ms var(--cm-ease);
+}
+.cm-seg button:active {
+  transform: scale(0.97);
+}
+.cm-seg button[aria-pressed="true"] {
+  background: var(--cm-ever);
+  color: var(--cm-ivory);
+}
+
+.cm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: transform 160ms var(--cm-ease), background-color 200ms var(--cm-ease), color 200ms var(--cm-ease);
+}
+.cm-btn:active {
+  transform: scale(0.97);
+}
+.cm-btn-solid {
+  background: var(--cm-ever);
+  color: var(--cm-ivory);
+}
+.cm-btn-line {
+  border: 1.5px solid currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cm-btn-solid:hover {
+    background: #0f2c25;
+  }
+  .cm-btn-line:hover {
+    background: var(--cm-ever);
+    color: var(--cm-ivory);
+    border-color: var(--cm-ever);
+  }
+  .cm-dark .cm-btn-line:hover {
+    background: var(--cm-ivory);
+    color: var(--cm-ever);
+    border-color: var(--cm-ivory);
+  }
+}
+
+.cm-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 160ms var(--cm-ease);
+}
+.cm-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.cm :focus-visible {
+  outline: 2px solid var(--cm-green);
+  outline-offset: 3px;
+}
+.cm-dark :focus-visible {
+  outline-color: var(--cm-mint);
+}
+
+/* Ranked rows. */
+.cm-row {
+  position: relative;
+  border-radius: 14px;
+  transition: background-color 160ms var(--cm-ease), box-shadow 160ms var(--cm-ease);
+}
+.cm-row[aria-pressed="true"] {
+  background: var(--cm-sage);
+  box-shadow: inset 0 0 0 1.5px var(--cm-ever);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cm-row[aria-pressed="false"]:hover {
+    background: rgb(23 63 53 / 0.05);
+  }
+}
+.cm-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(23 63 53 / 0.1);
+  overflow: hidden;
+}
+.cm-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left;
+  transition: transform 500ms var(--cm-ease);
+}
+
+/* Paper: the practice résumé in the cheat section. */
+.cm-paper {
+  background: var(--cm-ivory);
+  color: var(--cm-ink);
+  border-radius: 18px;
+}
+.cm-paper ins {
+  text-decoration: none;
+  background: color-mix(in srgb, var(--cm-green) 24%, transparent);
+  box-shadow: inset 0 -2px 0 var(--cm-green);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* Rank track: eight slots, a ghost node where the résumé started, a node where it is now. */
+.cm-track {
+  position: relative;
+  height: 28px;
+}
+.cm-track-line {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: rgb(250 248 242 / 0.18);
+}
+.cm-track-slot {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: rgb(250 248 242 / 0.35);
+}
+.cm-track-move {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--cm-mint);
+  transition: left 600ms var(--cm-ease), width 600ms var(--cm-ease);
+}
+.cm-track-node {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  transition: left 600ms var(--cm-ease);
+}
+
+/* Pipeline: the trace and its nodes. */
+.cm-node {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cm-green);
+  box-shadow: 0 0 0 4px var(--cm-sage), 0 0 0 5.5px var(--cm-ever);
+  flex: none;
+}
+.cm-seg-line {
+  background: var(--cm-ever);
+  transform-origin: left center;
+}
+@media (max-width: 1023px) {
+  .cm-seg-line {
+    transform-origin: center top;
+  }
+}
+
+@keyframes cm-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.cm-draw {
+  animation: cm-draw 520ms var(--cm-ease) both;
+}
+
+/* Scroll-scrubbed finding: words start full ink; JS dims them only when motion is allowed. */
+.cm-words span {
+  transition: none;
+}
+
+.cm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm *,
+  .cm *::before,
+  .cm *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The transition in: one evergreen panel, fixed above the header. */
+.cm-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #173f35;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+.cm-veil svg {
+  width: min(42vw, 260px);
+  height: auto;
+  overflow: visible;
+}
