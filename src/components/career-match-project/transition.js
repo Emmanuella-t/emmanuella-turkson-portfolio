@@ -55,6 +55,7 @@ function buildMark() {
 
 function cleanup() {
   clearTimeout(safety);
+  fast = false;
   veil?.remove();
   veil = mark = drawn = null;
 }
@@ -84,6 +85,34 @@ export function coverAndGo(go) {
   safety = setTimeout(() => land(null), 3000);
 }
 
+/*
+ * Touch: no cover before the route change (a phone spends that time rendering anyway).
+ * The tap marks an arrival; the page shows the panel on its first frame, mark already drawn,
+ * then lifts it in about 0.3 s.
+ */
+let arrival = false;
+export const markArrival = () => (arrival = true);
+
+/** Called by the page before its first paint: true when a touch arrival should show the panel. */
+export function startArrival() {
+  if (!arrival) return false;
+  arrival = false;
+  veil = document.createElement("div");
+  veil.className = "cm-veil";
+  veil.setAttribute("aria-hidden", "true");
+  veil.style.clipPath = "inset(0% 0% 0% 0%)";
+  const built = buildMark();
+  built.rect.setAttribute("width", String(ICON_BOX.w));
+  mark = built.svg;
+  veil.appendChild(mark);
+  document.body.appendChild(veil);
+  drawn = null;
+  fast = true;
+  safety = setTimeout(() => land(null), 1500);
+  return true;
+}
+let fast = false;
+
 /** Lift the panel and fly the mark onto the page's own logo (the lockup <svg>). */
 export function land(logoEl, onDone) {
   if (!veil) return onDone?.();
@@ -97,6 +126,14 @@ export function land(logoEl, onDone) {
         onDone?.();
       },
     });
+    const quick = fast;
+    fast = false;
+    if (quick) {
+      // Touch arrival: the mark fades as the panel lifts; total about 0.3 s.
+      if (mark) tl.to(mark, { opacity: 0, y: -12, duration: 0.18, ease: "power2.in" }, 0);
+      tl.to(v, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.3, ease: "power3.inOut" }, 0.02);
+      return;
+    }
     const r = logoEl?.getBoundingClientRect();
     if (mark && r && r.width > 0 && r.bottom > 0) {
       const m = mark.getBoundingClientRect();

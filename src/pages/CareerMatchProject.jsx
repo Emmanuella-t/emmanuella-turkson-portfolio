@@ -14,7 +14,7 @@ import Cheat from "@/components/career-match-project/Cheat";
 import Pipeline from "@/components/career-match-project/Pipeline";
 import Evaluation from "@/components/career-match-project/Evaluation";
 import { DECISIONS, NEXT, REPO } from "@/components/career-match-project/content";
-import { land, veilActive } from "@/components/career-match-project/transition";
+import { land, startArrival, veilActive } from "@/components/career-match-project/transition";
 import useSectionMotion from "@/components/site/useSectionMotion";
 import { useReducedMotion } from "@/lib/motion";
 import { ROUTES } from "@/data/site";
@@ -38,6 +38,7 @@ export default function CareerMatchProject() {
 
   // Arriving through the transition: lift the panel onto the logo, then reveal the headline.
   useIso(() => {
+    startArrival();
     if (!veilActive()) {
       setAutoplay(true);
       return;
