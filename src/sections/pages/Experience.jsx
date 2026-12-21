@@ -61,7 +61,6 @@ const GROUPS = [
         org: "Safe G Mobile App",
         date: "Aug 2024",
         points: [
-          "Led UI/UX design for a campus safety and student wellness app with mental-health and self-care features",
           "Presented at UNCF Innovate for Impact",
           "Designed campus safety features alongside mental-health and self-care tools for students",
           "Developed user flows and interactive prototypes",
