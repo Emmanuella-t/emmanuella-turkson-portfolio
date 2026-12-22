@@ -175,11 +175,11 @@ export const PROJECTS = {
     title: "Decision Debt Tracker",
     to: ROUTES.projects.decisionDebtTracker,
     // Repo: Next.js + TypeScript web app (browser localStorage), plus a separate
-    // Python CLI with SQLite. Tests: 86 Vitest (web/lib) + 13 Python unittest.
+    // Python CLI with SQLite. Tests at commit 434ada2: 92 Vitest (web/lib) + 16 Python unittest.
     stack: ["Next.js", "TypeScript", "Python", "SQLite", "Vitest"],
     summary:
       "Helps teams find blocked decisions, diagnose what they depend on and pick the next step, with weighted scoring and rule-based recommendations.",
-    result: "86 Vitest tests + 13 Python unit tests",
+    result: "92 Vitest tests + 16 Python unit tests",
     repo: "https://github.com/Emmanuella-t/decision-debt-tracker",
     live: "https://decision-debt-tracker.vercel.app",
   },

@@ -1,0 +1,3 @@
+# Byte-for-byte copies of the Decision Debt Tracker logic: scripts/ddt-check.mjs compares SHA-256
+# hashes, so Git must never change their line endings.
+src/vendor/** -text

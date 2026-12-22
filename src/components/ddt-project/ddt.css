@@ -1,0 +1,403 @@
+/*
+ * Decision Debt Tracker project page. Same type and colours as the redesigned app (pairing C):
+ * Castoro for headlines, Host Grotesk for everything else, its tabular figures for every score.
+ * The portfolio header and footer keep their own. Content is visible by default; hidden starting
+ * states are set from JS only, and only when motion is allowed.
+ */
+@import "@fontsource/castoro/latin-400.css";
+@import "@fontsource-variable/host-grotesk/wght.css";
+
+.ddt {
+  --ink: #1b2238;
+  --canvas: #f2f4f8;
+  --muted: #596179;
+  --accent: #3e64d8;
+  --ember: #d9482b;
+  --ember-text: #b13a20;
+  --line: rgb(27 34 56 / 0.12);
+  --night-line: rgb(242 244 248 / 0.14);
+  --night-muted: #a9b0c4;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.ddt p {
+  text-wrap: pretty;
+}
+.ddt-display {
+  font-family: Castoro, Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+/* Short labels, the app's column-label style: 13px, semibold, tracked out. */
+.ddt-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.ddt-num {
+  font-family: "Host Grotesk Variable", ui-sans-serif, sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ddt-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  font-variant-ligatures: none;
+}
+.ddt-night {
+  background: var(--ink);
+  color: var(--canvas);
+}
+.ddt-night .ddt-tech {
+  color: var(--night-muted);
+}
+.ddt-muted {
+  color: var(--muted);
+}
+.ddt-night .ddt-muted {
+  color: var(--night-muted);
+}
+.ddt-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+/* Buttons. */
+.ddt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  transition: transform 160ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease),
+    border-color 200ms var(--ease);
+}
+.ddt-btn:active {
+  transform: scale(0.97);
+}
+.ddt-btn-solid {
+  background: var(--accent);
+  color: #fff;
+}
+.ddt-btn-line {
+  border: 1.5px solid currentColor;
+}
+.ddt-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ddt-btn-solid:hover:not(:disabled) {
+    background: #2f52bf;
+  }
+  .ddt-btn-line:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--canvas);
+    border-color: var(--ink);
+  }
+  .ddt-night .ddt-btn-line:hover:not(:disabled) {
+    background: var(--canvas);
+    color: var(--ink);
+    border-color: var(--canvas);
+  }
+}
+
+/* Two-way toggles (chart/table, map/list). */
+.ddt-seg {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(27 34 56 / 0.07);
+  gap: 2px;
+}
+.ddt-night .ddt-seg {
+  background: rgb(242 244 248 / 0.1);
+}
+.ddt-seg button {
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0 16px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 160ms var(--ease);
+}
+.ddt-seg button:active {
+  transform: scale(0.97);
+}
+.ddt-seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--canvas);
+}
+.ddt-night .ddt-seg button[aria-pressed="true"] {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.ddt-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 160ms var(--ease);
+}
+.ddt-link:hover {
+  text-decoration-color: currentColor;
+}
+/* Inline links that stand alone get a full touch target. */
+.ddt-link-tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.ddt :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.ddt-night :focus-visible {
+  outline-color: #8fa8f5;
+}
+
+/* Score bars: the fill colour is the heat ramp, the number is always printed beside it. */
+.ddt-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgb(27 34 56 / 0.08);
+  overflow: hidden;
+}
+.ddt-night .ddt-bar {
+  background: rgb(242 244 248 / 0.12);
+}
+.ddt-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left;
+}
+
+/* Form fields. */
+.ddt-field {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid rgb(27 34 56 / 0.22);
+  background: #fff;
+  padding: 10px 14px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.ddt-field::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.ddt-field:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.ddt-field[aria-invalid="true"] {
+  border-color: var(--ember-text);
+}
+.ddt-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgb(27 34 56 / 0.16);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.ddt-choice:has(input:checked) {
+  border-color: var(--ink);
+  background: rgb(62 100 216 / 0.07);
+}
+.ddt-choice:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ddt-rate {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.ddt-rate label {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid rgb(27 34 56 / 0.16);
+  background: #fff;
+  font-weight: 600;
+  font-size: 18px;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.ddt-rate label:has(input:checked) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--canvas);
+}
+.ddt-rate label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ddt-error {
+  color: var(--ember-text);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* The time slider: a 44px thumb on a track painted with the heat ramp up to the current day. */
+.ddt-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+.ddt-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--fill) var(--pct), rgb(242 244 248 / 0.16) var(--pct));
+}
+.ddt-range::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--fill) var(--pct), rgb(242 244 248 / 0.16) var(--pct));
+}
+.ddt-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--canvas);
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--canvas);
+}
+.ddt-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--canvas);
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--canvas);
+}
+.ddt-range:focus-visible {
+  outline: 2px solid #8fa8f5;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Map nodes. */
+.ddt-node {
+  text-align: left;
+  border-radius: 16px;
+  border: 1.5px solid var(--night-line);
+  background: transparent;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease), transform 160ms var(--ease);
+}
+.ddt-node[aria-pressed="true"] {
+  border-color: var(--canvas);
+  box-shadow: inset 0 0 0 1px var(--canvas);
+}
+.ddt-node:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ddt-node[aria-pressed="false"]:hover {
+    border-color: rgb(242 244 248 / 0.4);
+  }
+}
+.ddt-node[data-done="true"] {
+  border-style: dashed;
+}
+
+/* Terminal. */
+.ddt-term {
+  background: #0f1424;
+  color: #e4e8f2;
+  border-radius: 18px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  font-variant-ligatures: none;
+}
+.ddt-term pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ddt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Phones: body and UI text never below 16px (the app does the same). Mono technical terms and
+   tracked uppercase labels keep their small size. */
+@media (max-width: 640px) {
+  .ddt .text-\[13px\],
+  .ddt .text-\[14px\],
+  .ddt .text-\[15px\] {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .ddt .ddt-label {
+    font-size: 13px;
+  }
+  .ddt .ddt-seg button {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ddt *,
+  .ddt *::before,
+  .ddt *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The transition in: a Night Ledger panel with the closing ring drawing round. */
+.ddt-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #1b2238;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+.ddt-veil svg {
+  width: min(28vw, 132px);
+  height: auto;
+  overflow: visible;
+}

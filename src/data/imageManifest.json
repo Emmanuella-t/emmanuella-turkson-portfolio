@@ -1420,5 +1420,111 @@
    480,
    780
   ]
+ },
+ "/projects/decision-debt-tracker/desktop-board.png": {
+  "w": 2880,
+  "h": 1800,
+  "b": "/opt/desktop-board-2539f1",
+  "v": [
+   480,
+   800,
+   1200,
+   1600,
+   2000,
+   2560
+  ]
+ },
+ "/projects/decision-debt-tracker/desktop-decision.png": {
+  "w": 2880,
+  "h": 1800,
+  "b": "/opt/desktop-decision-dd307d",
+  "v": [
+   480,
+   800,
+   1200,
+   1600,
+   2000,
+   2560
+  ]
+ },
+ "/projects/decision-debt-tracker/desktop-first-visit.png": {
+  "w": 2880,
+  "h": 1800,
+  "b": "/opt/desktop-first-visit-0e21a1",
+  "v": [
+   480,
+   800,
+   1200,
+   1600,
+   2000,
+   2560
+  ]
+ },
+ "/projects/decision-debt-tracker/desktop-map.png": {
+  "w": 2880,
+  "h": 1800,
+  "b": "/opt/desktop-map-602367",
+  "v": [
+   480,
+   800,
+   1200,
+   1600,
+   2000,
+   2560
+  ]
+ },
+ "/projects/decision-debt-tracker/phone-board.png": {
+  "w": 780,
+  "h": 1688,
+  "b": "/opt/phone-board-f3df35",
+  "v": [
+   480,
+   780
+  ]
+ },
+ "/projects/decision-debt-tracker/phone-card.png": {
+  "w": 780,
+  "h": 1688,
+  "b": "/opt/phone-card-c7cbcf",
+  "v": [
+   480,
+   780
+  ]
+ },
+ "/projects/decision-debt-tracker/phone-decision.png": {
+  "w": 780,
+  "h": 1688,
+  "b": "/opt/phone-decision-396b6c",
+  "v": [
+   480,
+   780
+  ]
+ },
+ "/projects/decision-debt-tracker/phone-first-visit.png": {
+  "w": 780,
+  "h": 1688,
+  "b": "/opt/phone-first-visit-87cbe2",
+  "v": [
+   480,
+   780
+  ]
+ },
+ "/projects/decision-debt-tracker/phone-rate.png": {
+  "w": 780,
+  "h": 1688,
+  "b": "/opt/phone-rate-a31b34",
+  "v": [
+   480,
+   780
+  ]
+ },
+ "/projects/decision-debt-tracker/first-visit-phone-poster.png": {
+  "w": 780,
+  "h": 1688,
+  "b": "/opt/first-visit-phone-poster-a7ba79",
+  "v": [
+   480,
+   780
+  ]
  }
 }

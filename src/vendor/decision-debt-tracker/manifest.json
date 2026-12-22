@@ -1,0 +1,20 @@
+{
+  "repo": "Emmanuella-t/decision-debt-tracker",
+  "commit": "f160bcb7e14ad26c51ae0b838356f349c76af7b5",
+  "note": "Byte-for-byte copies of web/lib at this commit. scripts/ddt-check.mjs fails the build if any differs.",
+  "files": {
+    "web/lib/analytics.ts": "083459da519ce7911fd237039d0351371aac09e5f483dc42b9e9052be8b54206",
+    "web/lib/blockers.ts": "9848ac088a318b3dda77fd4149a665497abb100f57fd19fc64889b0c95eb56fd",
+    "web/lib/constants.ts": "063f1b2d1e8d06d2fc0028e65955697b0d03efaf0e87f7ee0576445bd7ce35ab",
+    "web/lib/data/decisions.ts": "b7243a2d174391afd9eea03a97c7a913d799c541b7ea16f63d7557883cd4d226",
+    "web/lib/dates.ts": "b1f535f6e3971d3380022a4a203fe511b59bca59bba94ddef58482f1755825dd",
+    "web/lib/guidance.ts": "a74d2e8897485f05a07c95947b1f7800ea0d92b50f01a942ffb9fdd3eed7f95a",
+    "web/lib/preferences.ts": "788b553d14e06720a30cc11cff51b9eb9d79cb28ff7eb4292b50fdd1fdd3faa4",
+    "web/lib/quickstart.ts": "fdde2ee6b932a21b5539ea8acef9b89c501d5714afaa0b0dec704fadd9049893",
+    "web/lib/readiness.ts": "55820b7365585210b4f19eaee8cf9bd5c62e5067494353784e6193cebac30d18",
+    "web/lib/sample-team.ts": "520a4c4e0d0751c4b427137a71235440062a99329b6e0b26d3dc3bd5b6a1fa90",
+    "web/lib/scoring.ts": "8e963252aaa44da0072e44d2548723b2edde202d4382440540ea4fdb100fc9e8",
+    "web/lib/types.ts": "26f8d1b11fde7cfd79017355d5046f4ffcb1eabefe18ecb63f1c484f42e9f43d",
+    "web/lib/validation.ts": "5e7cf57838b958a8364877dd28b299e45c147b6f1740596dcab817bc30ad2dfe"
+  }
+}
